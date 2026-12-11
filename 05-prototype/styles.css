@@ -1,0 +1,9 @@
+/* Note: Use only tokens defined in design-system.md. Keep the two in sync. */
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --space-2: 8px;
+  --space-4: 16px;
+}
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--color-bg); color: var(--color-text); }
+#app { max-width: 420px; margin: 0 auto; padding: var(--space-4); }

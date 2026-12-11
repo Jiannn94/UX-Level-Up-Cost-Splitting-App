@@ -1,0 +1,12 @@
+# Private research data: never push (see 01-context/data-rules.md)
+**/raw/
+
+# Recordings
+*.m4a
+*.mp3
+*.wav
+*.mp4
+*.mov
+
+# System files
+.DS_Store
