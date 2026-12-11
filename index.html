@@ -1,28 +1,423 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chia tiền nhóm đi chơi</title>
-<!-- Note: Live page on GitHub Pages. Start as a list of links; later turn it into a showcase with your best artefacts and the prototype link. -->
+<title>Group Trip Expense Splitting · Knowledge Hub</title>
+<meta name="description" content="A 6-week UX project: designing a simple way for a group on a trip to log shared costs, split them fairly and settle up quickly.">
+<!--
+  Note: Live page on GitHub Pages. This is the project's knowledge hub.
+  To update progress each Sunday, edit the HUB object in the <script> at the bottom:
+  currentWeek, each stage's status ("todo" | "doing" | "done"), and the research counts.
+
+  Design: minimal and accessible. One accent colour, neutral greys,
+  all text meets WCAG AA contrast, visible keyboard focus, no motion.
+-->
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 680px; margin: 3rem auto; padding: 0 1rem; line-height: 1.6; color: #1a1a1a; }
-  h1 { margin-bottom: .25rem; }
-  .sub { color: #666; margin-top: 0; }
-  li { margin: .4rem 0; }
+  :root {
+    /* Palette: neutrals + one accent. Contrast ratios are against --bg. */
+    --bg: #ffffff;
+    --surface: #f7f7f8;
+    --text: #18181b;        /* 17.7:1 */
+    --muted: #52525b;       /* 7.7:1  */
+    --line: #e4e4e7;
+    --accent: #1d4ed8;      /* 6.7:1  */
+    --accent-soft: #eef2ff;
+    --done: #15803d;        /* 5.0:1  */
+    --done-soft: #ecfdf3;
+
+    --radius: 12px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113;
+      --surface: #1a1a1d;
+      --text: #f4f4f5;      /* 17:1  */
+      --muted: #a1a1aa;     /* 7.6:1 */
+      --line: #2e2e33;
+      --accent: #8fb0ff;    /* 8.6:1 */
+      --accent-soft: #1b2440;
+      --done: #4ade80;      /* 10:1  */
+      --done-soft: #10261a;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.6;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  code { font-family: var(--mono); font-size: .9em; background: var(--surface); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Skip link */
+  .skip { position: fixed; left: 16px; top: -48px; background: var(--text); color: var(--bg); padding: 10px 14px; border-radius: 8px; z-index: 20; }
+  .skip:focus { top: 12px; }
+
+  /* ---------- Header / nav ---------- */
+  .site-header { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+  .brand { font-weight: 700; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .brand-mark { width: 12px; height: 12px; border-radius: 3px; background: var(--accent); }
+  .nav-links { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .nav-links a { display: block; padding: 10px 12px; color: var(--muted); text-decoration: none; font-size: 15px; border-radius: 8px; }
+  .nav-links a:hover { color: var(--text); background: var(--surface); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+    padding: 0 16px; border-radius: 8px; border: 1px solid var(--line);
+    color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px;
+  }
+  .btn:hover { background: var(--surface); }
+  .btn svg { width: 18px; height: 18px; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 80px 0 64px; border-bottom: 1px solid var(--line); }
+  .eyebrow { font-size: 15px; font-weight: 600; color: var(--accent); margin: 0; }
+  h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.08; letter-spacing: -.03em; font-weight: 750; margin: 12px 0 20px; max-width: 16ch; }
+  h1 .accent { color: var(--accent); }
+  .lede { font-size: 19px; color: var(--muted); max-width: 58ch; margin: 0 0 32px; }
+
+  .progress { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .progress-text { font-weight: 600; }
+  .segments { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .seg { width: 32px; height: 8px; border-radius: 4px; background: var(--line); }
+  .seg.doing { background: var(--accent); }
+  .seg.done { background: var(--done); }
+
+  /* ---------- Sections ---------- */
+  section { padding: 64px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 64px; }
+  .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: end; margin-bottom: 32px; }
+  .kicker { font-family: var(--mono); font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+  h2 { font-size: clamp(26px, 3.4vw, 34px); line-height: 1.2; letter-spacing: -.02em; margin: 0; }
+  .section-head p { color: var(--muted); margin: 0; }
+  h3 { font-size: 19px; line-height: 1.3; margin: 0; letter-spacing: -.01em; }
+
+  .grid { display: grid; gap: 16px; list-style: none; margin: 0; padding: 0; }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; height: 100%; }
+  .card.soft { background: var(--surface); }
+
+  /* Goals */
+  .goal { display: flex; gap: 16px; align-items: flex-start; }
+  .goal .icon { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+  .goal .icon svg { width: 22px; height: 22px; }
+  .goal p { margin: 4px 0 0; color: var(--muted); }
+
+  /* Scenarios */
+  .scenarios { margin-top: 16px; }
+  .who { font-size: 13px; font-weight: 600; color: var(--accent); margin: 0 0 6px; }
+  .scenario h4 { margin: 0; font-size: 16px; line-height: 1.35; }
+  .scenario p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+
+  /* Journey */
+  .stage { display: flex; flex-direction: column; gap: 10px; }
+  .stage.current { border: 2px solid var(--accent); padding: 23px; }
+  .stage-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .week-no { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .badge { font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .badge.doing { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .badge.done { background: var(--done-soft); color: var(--done); border-color: transparent; }
+  .lesson { margin: -4px 0 0; color: var(--muted); font-size: 15px; }
+  .purpose { margin: 0; }
+  .files { display: flex; flex-wrap: wrap; gap: 8px; margin: auto 0 0; padding: 8px 0 0; list-style: none; }
+  .chip {
+    display: inline-flex; align-items: center; min-height: 32px; padding: 4px 10px;
+    font-family: var(--mono); font-size: 13px; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--text); text-decoration: none;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Research */
+  .stat .label { margin: 0; font-size: 15px; color: var(--muted); }
+  .stat .value { font-size: 40px; font-weight: 750; letter-spacing: -.03em; line-height: 1.1; margin: 6px 0 12px; }
+  .stat .value small { font-size: 18px; color: var(--muted); font-weight: 600; }
+  .bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--accent); }
+  .stat .hint { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+
+  .privacy { margin-top: 16px; display: flex; gap: 16px; align-items: flex-start; }
+  .privacy .icon { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--text); color: var(--bg); }
+  .privacy .icon svg { width: 20px; height: 20px; }
+  .privacy ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+  .privacy li { margin: 4px 0; }
+
+  /* Resources */
+  .res { display: block; text-decoration: none; color: var(--text); }
+  .res:hover { border-color: var(--accent); }
+  .res .path { display: block; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .res .title { display: flex; justify-content: space-between; align-items: center; margin: 6px 0 4px; font-weight: 650; color: var(--accent); }
+  .res .title svg { width: 18px; height: 18px; flex: none; }
+  .res p { margin: 0; font-size: 15px; color: var(--muted); }
+
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 15px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .section-head { grid-template-columns: 1fr; gap: 12px; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 560px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .hero { padding: 48px 0 40px; }
+    section { padding: 48px 0; }
+  }
 </style>
 </head>
 <body>
-  <h1>Chia tiền nhóm đi chơi</h1>
-  <p class="sub">6-week UX project</p>
-  <ol>
-    <li><a href="01-context/product-draft.md">Week 1 – Context</a></li>
-    <li><a href="02-research/insights.md">Week 2 – Research</a></li>
-    <li><a href="03-define/problem-brief.md">Week 3 – Define</a></li>
-    <li><a href="04-ideate/decision.md">Week 4 – Ideate</a></li>
-    <li><a href="05-prototype/index.html">Week 5 – Prototype</a></li>
-    <li><a href="06-test/changes.md">Week 6 – Test</a></li>
-    <li><a href="handoff/README.md">Handoff</a></li>
-  </ol>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true"></span>Knowledge Hub</a>
+    <nav aria-label="Sections">
+      <ul class="nav-links">
+        <li><a href="#purpose">Purpose</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#resources">Resources</a></li>
+      </ul>
+    </nav>
+    <a class="btn" id="repo-link" href="#">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+      Repo<span class="sr-only"> on GitHub</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" id="top">
+    <div class="wrap">
+      <p class="eyebrow" id="eyebrow-text">6-week UX project</p>
+      <h1>Split the trip, <span class="accent">not the friendship.</span></h1>
+      <p class="lede">A 6-week UX project designing a simple way for a group on a trip to log shared costs as they happen, split them fairly and settle up quickly, while keeping each person's spending private.</p>
+      <div class="progress">
+        <span class="progress-text" id="progress-value">Week 1 of 6</span>
+        <ul class="segments" id="segments" aria-hidden="true"></ul>
+      </div>
+    </div>
+  </div>
+
+  <section id="purpose" aria-labelledby="purpose-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">01 · Purpose</p>
+          <h2 id="purpose-title">What the product should do</h2>
+        </div>
+        <p>On a group trip one or two people pay at the counter and nobody writes it down. By the end, working out who owes whom is slow and causes friction.</p>
+      </div>
+      <ul class="grid grid-2" id="goals"></ul>
+      <h3 class="sr-only">Key scenarios</h3>
+      <ul class="grid grid-4 scenarios" id="scenarios"></ul>
+    </div>
+  </section>
+
+  <section id="journey" aria-labelledby="journey-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">02 · Journey</p>
+          <h2 id="journey-title">Six weeks, one project</h2>
+        </div>
+        <p>Each stage has its own folder. One step = one file. Select a file to open it.</p>
+      </div>
+      <ol class="grid grid-3" id="stages"></ol>
+    </div>
+  </section>
+
+  <section id="research" aria-labelledby="research-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">03 · Research data</p>
+          <h2 id="research-title">Evidence, traced to source</h2>
+        </div>
+        <p>Every insight cites interview IDs <code>[P01]</code>. Every finding cites test IDs <code>[T01]</code>.</p>
+      </div>
+      <ul class="grid grid-4" id="stats"></ul>
+
+      <div class="card soft privacy">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </div>
+        <div>
+          <h3>Privacy first</h3>
+          <ul>
+            <li>Participants are referred to by ID only, never by name.</li>
+            <li>Recordings and full transcripts stay in <code>raw/</code> folders and are never published.</li>
+            <li>No real names, phone numbers or bank details appear anywhere on this site.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resources" aria-labelledby="resources-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">04 · Resources</p>
+          <h2 id="resources-title">Start here</h2>
+        </div>
+      </div>
+      <ul class="grid grid-3" id="resource-list"></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Group Trip Expense Splitting · UX Level Up</span>
+    <span id="footer-week"></span>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   HUB DATA: update this each Sunday.
+   status: "todo" | "doing" | "done"
+   ============================================================ */
+const HUB = {
+  repo: "https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App",
+  currentWeek: 1,
+  research: {
+    interviews: { done: 0, target: 3 },
+    insights:   { count: 0 },
+    tests:      { done: 0, target: 5 },
+    findings:   { count: 0 }
+  },
+  stages: [
+    { week: "Week 1", name: "Context",   lesson: "Set Up Your AI Workspace", status: "doing",
+      purpose: "The brief, a first product draft and data rules.",
+      files: ["01-context/brief.md", "01-context/project-context.md", "01-context/product-draft.md", "01-context/data-rules.md"] },
+    { week: "Week 2", name: "Research",  lesson: "Discover the problem", status: "todo",
+      purpose: "Interview people who travelled recently and pull out insights.",
+      files: ["02-research/business-question.md", "02-research/interview-guide.md", "02-research/insights.md"] },
+    { week: "Week 3", name: "Define",    lesson: "Research you can trust", status: "todo",
+      purpose: "Turn insights into a persona, journey map and problem brief.",
+      files: ["03-define/persona.md", "03-define/journey-map.md", "03-define/problem-brief.md"] },
+    { week: "Week 4", name: "Ideate",    lesson: "Explore ideas", status: "todo",
+      purpose: "Three solutions, two concepts, one direction and a user flow.",
+      files: ["04-ideate/solutions.md", "04-ideate/decision.md", "04-ideate/user-flow.md"] },
+    { week: "Week 5", name: "Prototype", lesson: "AI prototyping", status: "todo",
+      purpose: "A clickable flow in the browser with a minimal design system.",
+      files: ["05-prototype/index.html", "05-prototype/design-system.md", "05-prototype/rules.md"] },
+    { week: "Week 6", name: "Test",      lesson: "Test with real users", status: "todo",
+      purpose: "Audit, test with 3–5 people and fix the right layer.",
+      files: ["06-test/test-plan.md", "06-test/findings.md", "06-test/changes.md"] },
+    { week: "Final",  name: "Handoff",   lesson: "For whoever builds it", status: "todo",
+      purpose: "Specs, states and open questions for the build team.",
+      files: ["handoff/README.md", "handoff/specs.md", "handoff/open-questions.md"] }
+  ]
+};
+
+const GOALS = [
+  { title: "Log in seconds", text: "Record an expense right when it happens, even a taxi at midnight.",
+    icon: '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/>' },
+  { title: "Split fairly", text: "Equally, only among who took part, or by dish.",
+    icon: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h9"/>' },
+  { title: "Settle fast", text: "See who owes whom and finish in one round of transfers.",
+    icon: '<path d="M4 7h13l-3-3M20 17H7l3 3"/>' },
+  { title: "Keep it private", text: "Each person sees their own share without exposing everyone else's spending.",
+    icon: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>' }
+];
+
+const SCENARIOS = [
+  { who: "The payer",  moment: "Taxi at midnight",              need: "Log it in a few seconds so it isn't forgotten." },
+  { who: "Bookkeeper", moment: "Shared meal, different dishes", need: "Split by dish so nobody pays for someone else's food." },
+  { who: "Bookkeeper", moment: "Back home",                     need: "See who owes whom and settle in one go." },
+  { who: "Any member", moment: "Checking own spending",         need: "See their share without seeing everyone else's." }
+];
+
+const RESOURCES = [
+  { title: "README",          path: "README.md",                      text: "Overview, folder guide and progress." },
+  { title: "Project brief",   path: "01-context/brief.md",            text: "The problem statement and scenarios." },
+  { title: "Project context", path: "01-context/project-context.md",  text: "Background, current methods, hard cases." },
+  { title: "Product draft",   path: "01-context/product-draft.md",    text: "First assumptions to test in research." },
+  { title: "Data rules",      path: "01-context/data-rules.md",       text: "Consent, anonymisation, storage, deletion." }
+];
+
+/* ============================================================ */
+const fileUrl = (p) => p.endsWith(".html") ? p : `${HUB.repo}/blob/main/${p}`;
+const fileName = (p) => p.split("/").pop();
+const STATUS = { todo: "Not started", doing: "In progress", done: "Done" };
+const svg = (paths) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+const $ = (id) => document.getElementById(id);
+const totalWeeks = 6;
+const current = HUB.stages[HUB.currentWeek - 1];
+
+$("repo-link").href = HUB.repo;
+$("eyebrow-text").textContent = `6-week UX project · Week ${HUB.currentWeek}: ${current.name}`;
+$("progress-value").textContent = `Week ${HUB.currentWeek} of ${totalWeeks}`;
+$("footer-week").textContent = `Currently: ${current.week} · ${current.name}`;
+$("segments").innerHTML = HUB.stages.slice(0, totalWeeks).map(s => `<li class="seg ${s.status}"></li>`).join("");
+
+$("goals").innerHTML = GOALS.map(g => `
+  <li class="card goal">
+    <span class="icon">${svg(g.icon)}</span>
+    <div><h3>${g.title}</h3><p>${g.text}</p></div>
+  </li>`).join("");
+
+$("scenarios").innerHTML = SCENARIOS.map(s => `
+  <li class="card soft scenario">
+    <p class="who">${s.who}</p>
+    <h4>${s.moment}</h4>
+    <p>${s.need}</p>
+  </li>`).join("");
+
+$("stages").innerHTML = HUB.stages.map(s => `
+  <li class="card stage ${s.status === "doing" ? "current" : ""}" ${s.status === "doing" ? 'aria-current="step"' : ""}>
+    <div class="stage-top">
+      <span class="week-no">${s.week}</span>
+      <span class="badge ${s.status}">${STATUS[s.status]}</span>
+    </div>
+    <h3>${s.name}</h3>
+    <p class="lesson">${s.lesson}</p>
+    <p class="purpose">${s.purpose}</p>
+    <ul class="files" aria-label="${s.name} files">${s.files.map(f => `<li><a class="chip" href="${fileUrl(f)}">${fileName(f)}</a></li>`).join("")}</ul>
+  </li>`).join("");
+
+const r = HUB.research;
+const stats = [
+  { label: "Interviews",      value: r.interviews.done, of: r.interviews.target, hint: "People who travelled recently · P01…" },
+  { label: "Insights",        value: r.insights.count,  hint: "Each cites at least one P-ID" },
+  { label: "Usability tests", value: r.tests.done,      of: r.tests.target,      hint: "Real testers in Week 6 · T01…" },
+  { label: "Findings",        value: r.findings.count,  hint: "Tagged by layer: flow, content, UI, concept" }
+];
+$("stats").innerHTML = stats.map(s => `
+  <li class="card stat">
+    <p class="label">${s.label}</p>
+    <p class="value">${s.value}${s.of ? `<small> / ${s.of}</small>` : ""}</p>
+    ${s.of ? `<div class="bar" aria-hidden="true"><span style="width:${Math.min(100, s.value / s.of * 100)}%"></span></div>` : ""}
+    <p class="hint">${s.hint}</p>
+  </li>`).join("");
+
+$("resource-list").innerHTML = RESOURCES.map(x => `
+  <li>
+    <a class="card res" href="${fileUrl(x.path)}">
+      <span class="path">${x.path}</span>
+      <span class="title">${x.title}${svg('<path d="M7 17 17 7M8 7h9v9"/>')}</span>
+      <p>${x.text}</p>
+    </a>
+  </li>`).join("");
+</script>
 </body>
 </html>
