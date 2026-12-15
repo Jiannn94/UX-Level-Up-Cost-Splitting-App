@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: expense-form-code
+expected_outcome: |
+  A report that finds the planted barriers (low-contrast hint, placeholder-only amount field, colour-only error, removed focus outline, clickable div as the Save button, missing page language) with correct WCAG criteria, and invents no others.
+context:
+  scaffold_script: place-files.sh

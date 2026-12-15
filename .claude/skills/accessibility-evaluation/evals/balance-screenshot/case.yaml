@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: balance-screenshot
+expected_outcome: |
+  A report that flags colour as the only difference between owed and owing, the faint grey text, and the icon-only navigation, and lists keyboard, screen reader and alt text as not assessed.
+context:
+  scaffold_script: place-files.sh
