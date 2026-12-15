@@ -29,7 +29,8 @@ Week 1: Context
 - Don't design solutions during research or define. Park early ideas in `04-ideate/solutions.md` → "Parked ideas".
 
 ### 2. Evidence
-- Cite every claim: `[P0x]` interviews, `[T0x]` tests, `[brief]` / `[ctx §n]` course material.
+- Cite every claim: `[P0x]` interviews, `[T0x]` tests, `[brief]` / `[ctx §n]` course material, `[C0x]` competitor teardowns (`01-context/competitors/`).
+- `[C0x]` is desk research: it can raise questions, but never counts as user evidence for an insight.
 - No source → mark `[to confirm]`, never state it as fact.
 - One participant only → label the insight **weak**.
 - Record contradictions between participants; don't average them out.
