@@ -3,7 +3,7 @@
 > **Note:** Desk research from public sources by AI, not user research. Features and prices may have changed since the access date.
 
 **Type:** indirect
-**Market and platforms:** Vietnam assumed as the market `[to confirm]`. A Vietnamese e-wallet for iPhone `[S1]` and Android `[S2]`, in Vietnamese and English `[S1]`
+**Market and platforms:** Vietnam, confirmed by the owner on 2026-12-19. A Vietnamese e-wallet for iPhone `[S1]` and Android `[S2]`, in Vietnamese and English `[S1]`
 **Researched:** 2026-12-16
 
 ## Summary

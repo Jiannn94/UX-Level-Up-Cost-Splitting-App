@@ -3,7 +3,7 @@
 > **Note:** Desk research from public sources by AI, not user research. Features and prices may have changed since the access date.
 
 **Type:** direct
-**Market and platforms:** Vietnam assumed as the market `[to confirm]`. iPhone and Android, listed in the Vietnam App Store `[S1]` and Google Play `[S2]`. Sources disagree on whether the web version is fully usable (see Conflicting sources)
+**Market and platforms:** Vietnam, confirmed by the owner on 2026-12-19. iPhone and Android, listed in the Vietnam App Store `[S1]` and Google Play `[S2]`. Sources disagree on whether the web version is fully usable (see Conflicting sources)
 **Researched:** 2026-12-16
 
 ## Summary

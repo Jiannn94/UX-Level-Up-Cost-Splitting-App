@@ -24,7 +24,7 @@ If the request names them, use that list. Otherwise choose 4: two direct, one in
 
 Give a one-line reason for each choice, and list those you considered but left out. You can't ask the user anything mid-run, so mark your selection `[to confirm]`.
 
-Check `01-context/competitors/` for existing teardowns. Reuse their IDs, and give new competitors the next free number.
+Check `02-research/desk-research/competitor-research/competitors/` for existing teardowns. Reuse their IDs, and give new competitors the next free number.
 
 ## 3. Study them one at a time
 
@@ -44,7 +44,7 @@ If screenshots are supplied and the request asks for a usability review, also fo
 
 ## 5. Write the report
 
-Save `01-context/competitor-research.md`, or where the request says. If the name is taken, use `competitor-research-YYYY-MM-DD.md`, then add `-2`, `-3`. Never overwrite.
+Save `02-research/desk-research/competitor-research/competitor-research.md`, or where the request says. If the name is taken, use `competitor-research-YYYY-MM-DD.md`, then add `-2`, `-3`. Never overwrite.
 
 ```
 # Competitor research

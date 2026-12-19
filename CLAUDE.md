@@ -6,7 +6,7 @@
 A 6-week UX course project: helping a group split shared costs on a trip (logging expenses on the go, splitting fairly, settling fast, keeping each person's spending private).
 
 ## Users
-_TBD (friends / colleagues / family) [to confirm]_
+Friends (owner's decision, 2026-12-19). Reason: [to confirm]. Proto-personas: `02-research/desk-research/proto-personas.md`.
 
 ## Current week
 Week 1: Context
@@ -29,8 +29,8 @@ Week 1: Context
 - Don't design solutions during research or define. Park early ideas in `04-ideate/solutions.md` → "Parked ideas".
 
 ### 2. Evidence
-- Cite every claim: `[P0x]` interviews, `[T0x]` tests, `[brief]` / `[ctx §n]` course material, `[C0x]` competitor teardowns (`01-context/competitors/`).
-- `[C0x]` is desk research: it can raise questions, but never counts as user evidence for an insight.
+- Cite every claim: `[P0x]` interviews, `[T0x]` tests, `[brief]` / `[ctx §n]` course material, `[C0x]` competitor teardowns (`02-research/desk-research/competitor-research/competitors/`), `[W0x]` other web sources (listed in the file that cites them).
+- `[C0x]` and `[W0x]` are desk research: they can raise questions, but never count as user evidence for an insight.
 - No source → mark `[to confirm]`, never state it as fact.
 - One participant only → label the insight **weak**.
 - Record contradictions between participants; don't average them out.

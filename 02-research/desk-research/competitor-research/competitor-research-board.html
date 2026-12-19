@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competitor research board · SWOT</title>
+<meta name="description" content="FigJam-style board summarising desk research on four ways groups split trip costs: Splitwise, Tricount, MoMo and a shared spreadsheet.">
+<meta name="author" content="AI desk research for the UX Level Up course project">
+<meta name="date" content="2026-12-19">
+<meta name="source-file" content="02-research/desk-research/competitor-research/competitor-research.md">
+<style>
+:root{
+  --canvas:#f4f4f2; --dot:#d6d6d1; --ink:#1e1e1e; --muted:#555; --frame:#fff; --line:#e3e3df;
+  --green:#c7f0d2; --green-ink:#0f5a2a; --pink:#ffd4d4; --pink-ink:#8a1c1c;
+  --yellow:#fff1a8; --yellow-ink:#6b5200; --violet:#e3d9ff; --violet-ink:#41258f;
+  --blue:#d6e8ff; --blue-ink:#123f7a; --focus:#0d66d0;
+  --radius:12px; --shadow:0 1px 2px rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:16px/1.45 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--canvas);overflow:hidden}
+a{color:var(--blue-ink)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-40px;background:#fff;padding:8px 12px;z-index:20;border-radius:8px}
+.skip:focus{top:8px}
+
+/* toolbar (FigJam-like top bar) */
+.topbar{position:fixed;inset:12px 12px auto 12px;z-index:10;display:flex;gap:10px;align-items:center;flex-wrap:nowrap;
+  background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:8px 12px}
+.topbar .file{font-weight:700;margin-right:6px;white-space:nowrap}
+.topbar .file small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.topbar nav{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;white-space:nowrap}
+.topbar nav a{text-decoration:none;color:var(--ink);font-size:14px;padding:6px 10px;border-radius:8px}
+.topbar nav a:hover{background:#efefec}
+.zoom{margin-left:auto;flex:none;display:flex;gap:4px;align-items:center}
+.zoom button{font:inherit;font-size:14px;min-width:36px;min-height:36px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer}
+.zoom button:hover{background:#efefec}
+.zoom output{min-width:48px;text-align:center;font-size:14px;color:var(--muted)}
+.hint{position:fixed;left:12px;bottom:12px;z-index:10;background:#fff;border-radius:10px;box-shadow:var(--shadow);padding:6px 10px;font-size:13px;color:var(--muted)}
+
+/* canvas */
+.viewport{position:fixed;inset:0;overflow:auto;cursor:grab;
+  background-color:var(--canvas);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-size:24px 24px}
+.viewport.dragging{cursor:grabbing;user-select:none}
+.board{width:3560px;padding:120px 80px 120px;display:grid;gap:56px 48px;
+  grid-template-columns:repeat(4,800px);
+  grid-template-areas:
+    "intro intro glance glance"
+    "C01 C02 C03 C04"
+    "cmp cmp across gaps"
+    "limits qs sources sources";}
+.frame{background:var(--frame);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 28px 24px;position:relative;cursor:auto;align-self:start}
+.frame-label{position:absolute;top:-26px;left:4px;font-size:13px;font-weight:600;color:var(--muted)}
+h1{font-size:44px;line-height:1.1;margin:0 0 12px}
+h2{font-size:28px;margin:0 0 6px}
+h3{font-size:18px;margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h3 small{font-weight:400;color:var(--muted);font-size:13px}
+.lede{color:#333;margin:0 0 16px;font-size:17px}
+#intro{grid-area:intro} #glance{grid-area:glance} #C01{grid-area:C01} #C02{grid-area:C02} #C03{grid-area:C03} #C04{grid-area:C04}
+#cmp{grid-area:cmp} #across{grid-area:across} #gaps{grid-area:gaps} #limits{grid-area:limits} #qs{grid-area:qs} #sources{grid-area:sources}
+
+/* intro */
+.meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.meta-grid div{background:#f7f7f5;border-radius:10px;padding:10px 12px;font-size:14px}
+.meta-grid dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.meta-grid dd{margin:2px 0 0;font-weight:600}
+.callout{background:var(--blue);color:var(--blue-ink);border-radius:10px;padding:12px 14px;font-size:15px;margin:0 0 14px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:14px;margin:10px 0 0;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:6px}
+.sw{width:22px;height:22px;border-radius:4px;display:inline-grid;place-items:center;font-weight:700;font-size:12px}
+
+/* glance cards */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:#f7f7f5;border-radius:12px;padding:10px;font-size:14px;border:2px solid transparent}
+.card:hover{border-color:var(--line)}
+.card img{width:100%;height:210px;object-fit:cover;object-position:top;border-radius:8px;background:#e9e9e6}
+.card-id{font-size:12px;color:var(--muted)} .card strong{font-size:16px}
+.card-kind{font-size:12px;font-weight:600;color:var(--blue-ink)}
+
+/* SWOT */
+.shots{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px}
+.shot{margin:0;flex:0 0 auto;width:150px}
+.shot img{width:150px;height:300px;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);background:#e9e9e6;display:block}
+#C03 .shot:nth-child(2){width:330px} #C03 .shot:nth-child(2) img{width:330px;height:160px;object-fit:cover}
+.shot figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.shot-src{font-size:12px;color:var(--muted);margin:6px 0 16px}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.q{border-radius:12px;padding:12px;border:2px dashed var(--line)}
+.q ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.qicon{width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;font-size:14px;color:#fff}
+.q-s .qicon{background:var(--green-ink)} .q-w .qicon{background:var(--pink-ink)} .q-o .qicon{background:var(--yellow-ink)} .q-t .qicon{background:var(--violet-ink)}
+.sticky{position:relative;padding:12px 12px 10px 40px;border-radius:4px;font-size:15px;box-shadow:0 2px 0 rgba(0,0,0,.06),0 3px 8px rgba(0,0,0,.07)}
+.sticky:nth-child(odd){transform:rotate(-.6deg)} .sticky:nth-child(even){transform:rotate(.5deg)}
+.sticky .tag{position:absolute;left:10px;top:11px;width:22px;height:22px;border-radius:4px;display:grid;place-items:center;font-weight:700;font-size:12px;background:rgba(255,255,255,.7)}
+.green{background:var(--green)} .green .tag{color:var(--green-ink)}
+.pink{background:var(--pink)} .pink .tag{color:var(--pink-ink)}
+.yellow{background:var(--yellow)} .yellow .tag{color:var(--yellow-ink)}
+.violet{background:var(--violet)} .violet .tag{color:var(--violet-ink)}
+.cite{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.75);color:#333;border:1px solid rgba(0,0,0,.12);white-space:nowrap;vertical-align:1px}
+.bestfor{margin:16px 0 0;background:#f7f7f5;border-radius:10px;padding:10px 12px;font-size:15px}
+
+/* comparison */
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+th,td{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{font-size:13px;color:var(--muted);font-weight:600}
+tbody th{font-weight:600;width:190px}
+.pill{display:inline-flex;gap:4px;align-items:center;padding:2px 10px;border-radius:999px;font-weight:600;font-size:13px}
+.pill.yes{background:var(--green);color:var(--green-ink)} .pill.partly{background:var(--yellow);color:var(--yellow-ink)}
+.pill.no{background:var(--pink);color:var(--pink-ink)} .pill.unknown{background:#e8e8e4;color:#3d3d3d}
+.note{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.small{font-size:13px;color:var(--muted)}
+
+/* across / gaps / questions */
+.big-sticky{padding:16px 16px 14px;border-radius:4px;margin:0 0 14px;box-shadow:0 2px 0 rgba(0,0,0,.06),0 3px 8px rgba(0,0,0,.07);font-size:15px}
+.big-sticky h3{margin-bottom:6px}
+.big-sticky p{margin:0}
+.gap{display:grid;grid-template-columns:52px 1fr;gap:12px;background:var(--yellow);padding:14px;border-radius:4px;margin-bottom:12px;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.gap .gid{font-weight:800;font-size:22px;color:var(--yellow-ink)}
+.gap p{margin:4px 0 0;font-size:14px}
+.warn{background:#fff;border:2px solid var(--pink-ink);color:var(--pink-ink);border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 14px}
+ol.qs{padding-left:22px;margin:0} ol.qs li{margin-bottom:10px}
+ul.plain{padding-left:20px;margin:0} ul.plain li{margin-bottom:8px}
+
+/* sources */
+.srcgroup{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px}
+.srcgroup summary{cursor:pointer;font-size:15px}
+.srcgroup ul{columns:2;column-gap:28px;padding-left:0;list-style:none;margin:10px 0 0;font-size:13px}
+.srcgroup li{break-inside:avoid;margin-bottom:8px}
+.sid{font-weight:700;font-size:12px;color:var(--muted);margin-right:2px}
+.meta{display:block;color:var(--muted);font-size:12px}
+
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media (max-width:700px){.topbar nav{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#intro">Skip to the board</a>
+
+<header class="topbar" role="banner">
+  <div class="file">Competitor research · SWOT<small>02-research/desk-research · revised 2026-12-19</small></div>
+  <nav aria-label="Jump to a frame">
+    <a href="#intro">Start here</a><a href="#C01">Splitwise</a><a href="#C02">Tricount</a><a href="#C03">MoMo</a><a href="#C04">Spreadsheet</a><a href="#cmp">Compare</a><a href="#gaps">Gaps</a><a href="#qs">Interview questions</a><a href="#sources">Sources</a>
+  </nav>
+  <div class="zoom" role="group" aria-label="Zoom">
+    <button type="button" id="zout" aria-label="Zoom out">−</button>
+    <output id="zval" aria-live="polite">100%</output>
+    <button type="button" id="zin" aria-label="Zoom in">+</button>
+    <button type="button" id="zfit">Fit</button>
+    <button type="button" id="z100">100%</button>
+  </div>
+</header>
+
+<div class="viewport" id="vp">
+<main class="board" id="board">
+
+<section class="frame" id="intro" aria-labelledby="intro-h">
+  <header class="frame-label">Start here</header>
+  <h1 id="intro-h">How groups split trip costs today</h1>
+  <p class="lede">We looked at four things people already use to split shared costs on a trip, and sorted what we found into a <strong>SWOT</strong>: what each one does well, where it falls short, what openings it leaves for us, and why people might stick with it.</p>
+  <p class="callout"><strong>Heads-up:</strong> this is desk research from public web pages, done by AI. Nobody was interviewed and no app was opened. Use it to sharpen interview questions, not as proof of what users need.</p>
+  <dl class="meta-grid">
+    <div><dt>Project stage</dt><dd>Week 1 · Context</dd></div>
+    <div><dt>Researched</dt><dd>2026-12-16</dd></div>
+    <div><dt>Revised</dt><dd>2026-12-19 (SWOT)</dd></div>
+    <div><dt>Market</dt><dd>Vietnam (confirmed)</dd></div>
+    <div><dt>Competitors</dt><dd>4 (2 direct, 1 indirect, 1 workaround)</dd></div>
+    <div><dt>Sources</dt><dd>71 + 1 extra link</dd></div>
+    <div><dt>Store reviews read</dt><dd>36</dd></div>
+    <div><dt>Confidence</dt><dd>Medium on features, low on real use</dd></div>
+    <div><dt>Full write-up</dt><dd><a href="competitor-research.md">competitor-research.md</a></dd></div>
+  </dl>
+  <h3>How to read the stickies</h3>
+  <ul class="legend">
+    <li><span class="sw green" aria-hidden="true">S</span> Strength: what the product does well</li>
+    <li><span class="sw pink" aria-hidden="true">W</span> Weakness: where it falls short</li>
+    <li><span class="sw yellow" aria-hidden="true">O</span> Opportunity: an opening for our project (our guess)</li>
+    <li><span class="sw violet" aria-hidden="true">T</span> Threat: why people might stay with it (our guess)</li>
+    <li><span class="cite">C01 S4</span> Source tag: competitor 01, source 4. Full list in the Sources frame</li>
+  </ul>
+</section>
+
+<section class="frame" id="glance" aria-labelledby="glance-h">
+  <header class="frame-label">The four at a glance</header>
+  <h2 id="glance-h">Who we looked at</h2>
+  <p class="lede">Select a card to jump to its SWOT.</p>
+  <div class="cards"><a class="card" href="#C01"><img src="competitors/screenshots/C01-splitwise-1.webp" alt="" loading="lazy"><span class="card-id">C01</span><strong>Splitwise</strong><span class="card-kind">Direct competitor</span><span>An app for logging shared costs and splitting them in lots of ways.</span></a><a class="card" href="#C02"><img src="competitors/screenshots/C02-tricount-1.webp" alt="" loading="lazy"><span class="card-id">C02</span><strong>Tricount</strong><span class="card-kind">Direct competitor</span><span>A free app for a shared list of trip costs, owned by the bank bunq.</span></a><a class="card" href="#C03"><img src="competitors/screenshots/C03-momo-chia-tien-qr.jpg" alt="" loading="lazy"><span class="card-id">C03</span><strong>MoMo (Chia tiền and Quỹ)</strong><span class="card-kind">Indirect competitor</span><span>Vietnam’s big e-wallet. Chia tiền splits one bill; Quỹ is a shared pot people pay into first.</span></a><a class="card" href="#C04"><img src="competitors/screenshots/C04-sheets-1.webp" alt="" loading="lazy"><span class="card-id">C04</span><strong>Shared spreadsheet (Google Sheets)</strong><span class="card-kind">Workaround</span><span>A group builds its own table of costs in one shared file.</span></a></div>
+  <p class="small" style="margin-top:14px">Also out there but not studied: Settle Up, Splid, Kittysplit, Billmate (a Vietnamese splitting app) and bill splitting inside Vietnamese bank apps <span class="cite" title="Source C03 S9">C03 S9</span>.</p>
+</section>
+
+
+<section class="frame swot-frame" id="C01" aria-labelledby="C01-h">
+  <header class="frame-label">C01 · Direct competitor</header>
+  <h2 id="C01-h">Splitwise</h2>
+  <p class="lede">An app for logging shared costs and splitting them in lots of ways.</p>
+  <div class="shots" role="group" aria-label="Screenshots of Splitwise"><figure class="shot"><img src="competitors/screenshots/C01-splitwise-1.webp" alt="Splitwise App Store screenshot: a list of balances showing who owes you and whom you owe" loading="lazy"><figcaption>Track balances</figcaption></figure><figure class="shot"><img src="competitors/screenshots/C01-splitwise-2.webp" alt="Splitwise App Store screenshot: a group&#x27;s expense list with a Settle up button" loading="lazy"><figcaption>Group expenses</figcaption></figure><figure class="shot"><img src="competitors/screenshots/C01-splitwise-3.webp" alt="Splitwise App Store screenshot: the Add an expense screen with a description, amount and &#x27;Paid by you and split equally&#x27;" loading="lazy"><figcaption>Add an expense</figcaption></figure></div>
+  <p class="shot-src">Screenshots: the company’s own store listing or page <span class="cite" title="Source C01 S10">C01 S10</span>. Marketing images, not tested by us.</p>
+  <div class="quad">
+    <div class="q q-s"><h3><span class="qicon" aria-hidden="true">S</span> Strengths <small>what it does well</small></h3><ul><li class="sticky green"><span class="tag" aria-hidden="true">S</span><span class="sr">Strength: </span>Many ways to split: equally, by who took part, by amount, percentage, shares or item <span class="cite" title="Source C01 S4">C01 S4</span></li><li class="sticky green"><span class="tag" aria-hidden="true">S</span><span class="sr">Strength: </span>Cuts the number of repayments automatically (“Simplify Debts”) <span class="cite" title="Source C01 S5">C01 S5</span></li><li class="sticky green"><span class="tag" aria-hidden="true">S</span><span class="sr">Strength: </span>One person can keep the books; friends don’t have to sign up <span class="cite" title="Source C01 S12">C01 S12</span></li><li class="sticky green"><span class="tag" aria-hidden="true">S</span><span class="sr">Strength: </span>You can add costs without internet <span class="cite" title="Source C01 S10">C01 S10</span></li></ul></div>
+    <div class="q q-w"><h3><span class="qicon" aria-hidden="true">W</span> Weaknesses <small>where it falls short</small></h3><ul><li class="sticky pink"><span class="tag" aria-hidden="true">W</span><span class="sr">Weakness: </span>Everyone in a group can see, edit and delete every cost. On purpose. <span class="cite" title="Source C01 S6">C01 S6</span></li><li class="sticky pink"><span class="tag" aria-hidden="true">W</span><span class="sr">Weakness: </span>Free plan: only 4 costs a day <span class="cite" title="Source C01 S3">C01 S3</span></li><li class="sticky pink"><span class="tag" aria-hidden="true">W</span><span class="sr">Weakness: </span>No way to pay inside the app in Vietnam <span class="cite" title="Source C01 S8, S9">C01 S8, S9</span></li><li class="sticky pink"><span class="tag" aria-hidden="true">W</span><span class="sr">Weakness: </span>No Vietnamese <span class="cite" title="Source C01 S10">C01 S10</span></li><li class="sticky pink"><span class="tag" aria-hidden="true">W</span><span class="sr">Weakness: </span>Currency conversion needs the paid plan <span class="cite" title="Source C01 S13">C01 S13</span></li></ul></div>
+    <div class="q q-o"><h3><span class="qicon" aria-hidden="true">O</span> Opportunities <small>openings for us · our guess</small></h3><ul><li class="sticky yellow"><span class="tag" aria-hidden="true">O</span><span class="sr">Opportunity: </span>People who want to see their own share without showing everyone’s spending <span class="cite" title="Source C01 S6">C01 S6</span></li><li class="sticky yellow"><span class="tag" aria-hidden="true">O</span><span class="sr">Opportunity: </span>Busy travel days with more than 4 shared costs <span class="cite" title="Source C01 S3">C01 S3</span></li><li class="sticky yellow"><span class="tag" aria-hidden="true">O</span><span class="sr">Opportunity: </span>Friends who aren’t comfortable in English <span class="cite" title="Source C01 S10">C01 S10</span></li></ul></div>
+    <div class="q q-t"><h3><span class="qicon" aria-hidden="true">T</span> Threats <small>why people might stay · our guess</small></h3><ul><li class="sticky violet"><span class="tag" aria-hidden="true">T</span><span class="sr">Threat: </span>Well known; press calls it easy to use <span class="cite" title="Source C01 S15, S17">C01 S15, S17</span></li><li class="sticky violet"><span class="tag" aria-hidden="true">T</span><span class="sr">Threat: </span>A Trip Pass gives a whole trip group paid features for 30 days <span class="cite" title="Source C01 S3">C01 S3</span></li></ul></div>
+  </div>
+  <p class="bestfor"><strong>Best suited to:</strong> Groups that need detailed splits (like by dish) and are fine using English.</p>
+</section>
+<section class="frame swot-frame" id="C02" aria-labelledby="C02-h">
+  <header class="frame-label">C02 · Direct competitor</header>
+  <h2 id="C02-h">Tricount</h2>
+  <p class="lede">A free app for a shared list of trip costs, owned by the bank bunq.</p>
+  <div class="shots" role="group" aria-label="Screenshots of Tricount"><figure class="shot"><img src="competitors/screenshots/C02-tricount-1.webp" alt="Tricount App Store screenshot: marketing image, &#x27;The easiest way to split bills&#x27;" loading="lazy"><figcaption>Store intro</figcaption></figure><figure class="shot"><img src="competitors/screenshots/C02-tricount-2.webp" alt="Tricount App Store screenshot: an expense list with &#x27;Taxi home, 54 euros, split 3 ways&#x27;" loading="lazy"><figcaption>Expense list</figcaption></figure><figure class="shot"><img src="competitors/screenshots/C02-tricount-3.webp" alt="Tricount App Store screenshot: choosing who shares a cost and how many shares each person takes" loading="lazy"><figcaption>Split by shares</figcaption></figure></div>
+  <p class="shot-src">Screenshots: the company’s own store listing or page <span class="cite" title="Source C02 S1">C02 S1</span>. Marketing images, not tested by us.</p>
+  <div class="quad">
+    <div class="q q-s"><h3><span class="qicon" aria-hidden="true">S</span> Strengths <small>what it does well</small></h3><ul><li class="sticky green"><span class="tag" aria-hidden="true">S</span><span class="sr">Strength: </span>Free, with no limit on costs or groups <span class="cite" title="Source C02 S7">C02 S7</span></li><li class="sticky green"><span class="tag" aria-hidden="true">S</span><span class="sr">Strength: </span>Works without internet, syncs later <span class="cite" title="Source C02 S6">C02 S6</span></li><li class="sticky green"><span class="tag" aria-hidden="true">S</span><span class="sr">Strength: </span>Converts foreign currency for free <span class="cite" title="Source C02 S8">C02 S8</span></li><li class="sticky green"><span class="tag" aria-hidden="true">S</span><span class="sr">Strength: </span>Suggests the fewest repayments <span class="cite" title="Source C02 S4">C02 S4</span></li><li class="sticky green"><span class="tag" aria-hidden="true">S</span><span class="sr">Strength: </span>Try it without signing up; join from a link <span class="cite" title="Source C02 S3, S5">C02 S3, S5</span></li></ul></div>
+    <div class="q q-w"><h3><span class="qicon" aria-hidden="true">W</span> Weaknesses <small>where it falls short</small></h3><ul><li class="sticky pink"><span class="tag" aria-hidden="true">W</span><span class="sr">Weakness: </span>Built so everyone sees who paid for what; no private option found <span class="cite" title="Source C02 S5">C02 S5</span></li><li class="sticky pink"><span class="tag" aria-hidden="true">W</span><span class="sr">Weakness: </span>Payment links only work in 4 European countries <span class="cite" title="Source C02 S9">C02 S9</span></li><li class="sticky pink"><span class="tag" aria-hidden="true">W</span><span class="sr">Weakness: </span>No Vietnamese; 2 of 11 reviews ask for it <span class="cite" title="Source C02 S10, S1">C02 S10, S1</span></li><li class="sticky pink"><span class="tag" aria-hidden="true">W</span><span class="sr">Weakness: </span>Splitting by dish isn’t described <span class="cite" title="Source C02 S3">C02 S3</span></li><li class="sticky pink"><span class="tag" aria-hidden="true">W</span><span class="sr">Weakness: </span>3 of 11 reviews mention lost data or wrong balances <span class="cite" title="Source C02 S1, S2, S15">C02 S1, S2, S15</span></li></ul></div>
+    <div class="q q-o"><h3><span class="qicon" aria-hidden="true">O</span> Opportunities <small>openings for us · our guess</small></h3><ul><li class="sticky yellow"><span class="tag" aria-hidden="true">O</span><span class="sr">Opportunity: </span>Getting from “who owes whom” to actually paying, in Vietnam (G2) <span class="cite" title="Source C02 S9">C02 S9</span></li><li class="sticky yellow"><span class="tag" aria-hidden="true">O</span><span class="sr">Opportunity: </span>Vietnamese-speaking groups (G4) <span class="cite" title="Source C02 S1">C02 S1</span></li><li class="sticky yellow"><span class="tag" aria-hidden="true">O</span><span class="sr">Opportunity: </span>Splitting by dish with service charge and tax (G3) <span class="cite" title="Source C02 S3">C02 S3</span></li></ul></div>
+    <div class="q q-t"><h3><span class="qicon" aria-hidden="true">T</span> Threats <small>why people might stay · our guess</small></h3><ul><li class="sticky violet"><span class="tag" aria-hidden="true">T</span><span class="sr">Threat: </span>Free with no cap: hard to undercut <span class="cite" title="Source C02 S7">C02 S7</span></li><li class="sticky violet"><span class="tag" aria-hidden="true">T</span><span class="sr">Threat: </span>Backed by a bank with resources to add features <span class="cite" title="Source C02 S14">C02 S14</span></li><li class="sticky violet"><span class="tag" aria-hidden="true">T</span><span class="sr">Threat: </span>Its Vietnam store page is already in Vietnamese <span class="cite" title="Source C02 S1">C02 S1</span></li></ul></div>
+  </div>
+  <p class="bestfor"><strong>Best suited to:</strong> Trips with lots of small costs or several currencies.</p>
+</section>
+<section class="frame swot-frame" id="C03" aria-labelledby="C03-h">
+  <header class="frame-label">C03 · Indirect competitor</header>
+  <h2 id="C03-h">MoMo (Chia tiền and Quỹ)</h2>
+  <p class="lede">Vietnam’s big e-wallet. Chia tiền splits one bill; Quỹ is a shared pot people pay into first.</p>
+  <div class="shots" role="group" aria-label="Screenshots of MoMo (Chia tiền and Quỹ)"><figure class="shot"><img src="competitors/screenshots/C03-momo-home.webp" alt="MoMo App Store screenshot: the MoMo home screen with payment and transfer shortcuts" loading="lazy"><figcaption>MoMo home</figcaption></figure><figure class="shot"><img src="competitors/screenshots/C03-momo-chia-tien-qr.jpg" alt="MoMo banner for Chia tiền với QR: a QR code to collect money, with 200.000đ of 1.000.000đ collected" loading="lazy"><figcaption>Chia tiền với QR</figcaption></figure></div>
+  <p class="shot-src">Screenshots: the company’s own store listing or page <span class="cite" title="Source C03 S1, C03 S4">C03 S1, C03 S4</span>. Marketing images, not tested by us.</p>
+  <div class="quad">
+    <div class="q q-s"><h3><span class="qicon" aria-hidden="true">S</span> Strengths <small>what it does well</small></h3><ul><li class="sticky green"><span class="tag" aria-hidden="true">S</span><span class="sr">Strength: </span>Split and pay in the same app <span class="cite" title="Source C03 S3, S10">C03 S3, S10</span></li><li class="sticky green"><span class="tag" aria-hidden="true">S</span><span class="sr">Strength: </span>With a QR code, people can pay from any bank app <span class="cite" title="Source C03 S4">C03 S4</span></li><li class="sticky green"><span class="tag" aria-hidden="true">S</span><span class="sr">Strength: </span>Shows who has paid and sends reminders <span class="cite" title="Source C03 S4, S10">C03 S4, S10</span></li><li class="sticky green"><span class="tag" aria-hidden="true">S</span><span class="sr">Strength: </span>Quỹ: nobody has to pay up front for planned costs <span class="cite" title="Source C03 S9">C03 S9</span></li><li class="sticky green"><span class="tag" aria-hidden="true">S</span><span class="sr">Strength: </span>In Vietnamese; Quỹ is free <span class="cite" title="Source C03 S1, S9">C03 S1, S9</span></li></ul></div>
+    <div class="q q-w"><h3><span class="qicon" aria-hidden="true">W</span> Weaknesses <small>where it falls short</small></h3><ul><li class="sticky pink"><span class="tag" aria-hidden="true">W</span><span class="sr">Weakness: </span>No record of who owes whom across a whole trip was found <span class="cite" title="Source C03">C03</span></li><li class="sticky pink"><span class="tag" aria-hidden="true">W</span><span class="sr">Weakness: </span>Everyone in a Quỹ sees all its transactions <span class="cite" title="Source C03 S11">C03 S11</span></li><li class="sticky pink"><span class="tag" aria-hidden="true">W</span><span class="sr">Weakness: </span>Cash costs fall outside the pot <span class="cite" title="Source C03 S5">C03 S5</span></li><li class="sticky pink"><span class="tag" aria-hidden="true">W</span><span class="sr">Weakness: </span>A Quỹ needs a budget agreed in advance <span class="cite" title="Source C03 S9">C03 S9</span></li><li class="sticky pink"><span class="tag" aria-hidden="true">W</span><span class="sr">Weakness: </span>Chia tiền info is from 2022–2024 and may be out of date <span class="cite" title="Source C03 S3, S4, S9">C03 S3, S4, S9</span></li></ul></div>
+    <div class="q q-o"><h3><span class="qicon" aria-hidden="true">O</span> Opportunities <small>openings for us · our guess</small></h3><ul><li class="sticky yellow"><span class="tag" aria-hidden="true">O</span><span class="sr">Opportunity: </span>A trip-long record of many costs paid by different people (G2) <span class="cite" title="Source C03 S3, S4">C03 S3, S4</span></li><li class="sticky yellow"><span class="tag" aria-hidden="true">O</span><span class="sr">Opportunity: </span>Costs paid in cash, outside the pot <span class="cite" title="Source C03 S5">C03 S5</span></li><li class="sticky yellow"><span class="tag" aria-hidden="true">O</span><span class="sr">Opportunity: </span>Personal costs people may not want the group to see (G1) <span class="cite" title="Source C03 S11">C03 S11</span></li></ul></div>
+    <div class="q q-t"><h3><span class="qicon" aria-hidden="true">T</span> Threats <small>why people might stay · our guess</small></h3><ul><li class="sticky violet"><span class="tag" aria-hidden="true">T</span><span class="sr">Threat: </span>Widely used in Vietnam: #3 in Finance on the App Store (viewed 2026-12-19) <span class="cite" title="Source C03 S1">C03 S1</span></li><li class="sticky violet"><span class="tag" aria-hidden="true">T</span><span class="sr">Threat: </span>MoMo is actively promoting Quỹ for groups <span class="cite" title="Source C03 S9">C03 S9</span></li><li class="sticky violet"><span class="tag" aria-hidden="true">T</span><span class="sr">Threat: </span>Still adding features, e.g. paying by VietQR from a Quỹ (Jan 2026) <span class="cite" title="Source C03 S16">C03 S16</span></li></ul></div>
+  </div>
+  <p class="bestfor"><strong>Best suited to:</strong> Collecting money for one bill, or a trip with a budget agreed in advance.</p>
+</section>
+<section class="frame swot-frame" id="C04" aria-labelledby="C04-h">
+  <header class="frame-label">C04 · Workaround</header>
+  <h2 id="C04-h">Shared spreadsheet (Google Sheets)</h2>
+  <p class="lede">A group builds its own table of costs in one shared file.</p>
+  <div class="shots" role="group" aria-label="Screenshots of Shared spreadsheet (Google Sheets)"><figure class="shot"><img src="competitors/screenshots/C04-sheets-1.webp" alt="Google Sheets App Store screenshot: a budget sheet with comments from collaborators" loading="lazy"><figcaption>Working together</figcaption></figure><figure class="shot"><img src="competitors/screenshots/C04-sheets-2.webp" alt="Google Sheets App Store screenshot: editing cells and a formula on a phone keyboard" loading="lazy"><figcaption>Editing on a phone</figcaption></figure></div>
+  <p class="shot-src">Screenshots: the company’s own store listing or page <span class="cite" title="Source C04 S1">C04 S1</span>. Marketing images, not tested by us.</p>
+  <div class="quad">
+    <div class="q q-s"><h3><span class="qicon" aria-hidden="true">S</span> Strengths <small>what it does well</small></h3><ul><li class="sticky green"><span class="tag" aria-hidden="true">S</span><span class="sr">Strength: </span>Opens from a link, no account needed <span class="cite" title="Source C04 S3">C04 S3</span></li><li class="sticky green"><span class="tag" aria-hidden="true">S</span><span class="sr">Strength: </span>Any split is possible, if someone builds it <span class="cite" title="Source C04 S4">C04 S4</span></li><li class="sticky green"><span class="tag" aria-hidden="true">S</span><span class="sr">Strength: </span>The maths is visible, so anyone can check it <span class="cite" title="Source C04 S5">C04 S5</span></li><li class="sticky green"><span class="tag" aria-hidden="true">S</span><span class="sr">Strength: </span>Works offline and in Vietnamese <span class="cite" title="Source C04 S1, S2">C04 S1, S2</span></li><li class="sticky green"><span class="tag" aria-hidden="true">S</span><span class="sr">Strength: </span>Old versions can be restored <span class="cite" title="Source C04 S13">C04 S13</span></li></ul></div>
+    <div class="q q-w"><h3><span class="qicon" aria-hidden="true">W</span> Weaknesses <small>where it falls short</small></h3><ul><li class="sticky pink"><span class="tag" aria-hidden="true">W</span><span class="sr">Weakness: </span>Depends on one person who knows formulas <span class="cite" title="Source C04 S4, S5">C04 S4, S5</span></li><li class="sticky pink"><span class="tag" aria-hidden="true">W</span><span class="sr">Weakness: </span>Working out who pays whom is the hardest part <span class="cite" title="Source C04 S4, S5">C04 S4, S5</span></li><li class="sticky pink"><span class="tag" aria-hidden="true">W</span><span class="sr">Weakness: </span>No way to pay or remind people <span class="cite" title="Source C04 S5">C04 S5</span></li><li class="sticky pink"><span class="tag" aria-hidden="true">W</span><span class="sr">Weakness: </span>Everyone sees the whole file; hidden tabs can be revealed <span class="cite" title="Source C04 S7">C04 S7</span></li><li class="sticky pink"><span class="tag" aria-hidden="true">W</span><span class="sr">Weakness: </span>Small cells may be hard on a phone (sources disagree) <span class="cite" title="Source C04 S5, S6">C04 S5, S6</span></li></ul></div>
+    <div class="q q-o"><h3><span class="qicon" aria-hidden="true">O</span> Opportunities <small>openings for us · our guess</small></h3><ul><li class="sticky yellow"><span class="tag" aria-hidden="true">O</span><span class="sr">Opportunity: </span>Flexible splits without building formulas <span class="cite" title="Source C04 S4">C04 S4</span></li><li class="sticky yellow"><span class="tag" aria-hidden="true">O</span><span class="sr">Opportunity: </span>Logging costs on the go, which is awkward in a sheet <span class="cite" title="Source C04 S5">C04 S5</span></li></ul></div>
+    <div class="q q-t"><h3><span class="qicon" aria-hidden="true">T</span> Threats <small>why people might stay · our guess</small></h3><ul><li class="sticky violet"><span class="tag" aria-hidden="true">T</span><span class="sr">Threat: </span>Free, familiar and fully in the group’s control <span class="cite" title="Source C04 S1, S3">C04 S1, S3</span></li><li class="sticky violet"><span class="tag" aria-hidden="true">T</span><span class="sr">Threat: </span>Add-ons like SplitSheet already work out who pays whom <span class="cite" title="Source C04 S6">C04 S6</span></li></ul></div>
+  </div>
+  <p class="bestfor"><strong>Best suited to:</strong> Groups with someone willing to build and look after it.</p>
+</section>
+
+<section class="frame" id="cmp" aria-labelledby="cmp-h">
+  <header class="frame-label">Side by side</header>
+  <h2 id="cmp-h">How each one handles the four key tasks</h2>
+  <p class="lede">“Unknown” means we found no source, not that the feature is missing.</p>
+  <table>
+    <thead><tr><th scope="col">Task</th><th scope='col'>C01<br>Splitwise</th><th scope='col'>C02<br>Tricount</th><th scope='col'>C03<br>MoMo</th><th scope='col'>C04<br>Shared spreadsheet</th></tr></thead>
+    <tbody><tr><th scope='row'>Log a cost on the go</th><td><span class="pill partly"><span aria-hidden="true">◐</span> Partly</span><span class="note">Offline; 4 a day free</span></td><td><span class="pill yes"><span aria-hidden="true">✓</span> Yes</span><span class="note">Offline; no limit</span></td><td><span class="pill partly"><span aria-hidden="true">◐</span> Partly</span><span class="note">MoMo payments only</span></td><td><span class="pill partly"><span aria-hidden="true">◐</span> Partly</span><span class="note">Typed by hand</span></td></tr><tr><th scope='row'>Split fairly</th><td><span class="pill yes"><span aria-hidden="true">✓</span> Yes</span><span class="note">Many ways</span></td><td><span class="pill yes"><span aria-hidden="true">✓</span> Yes</span><span class="note">Equal, shares, amounts</span></td><td><span class="pill partly"><span aria-hidden="true">◐</span> Partly</span><span class="note">Total ÷ people</span></td><td><span class="pill yes"><span aria-hidden="true">✓</span> Yes</span><span class="note">If someone builds it</span></td></tr><tr><th scope='row'>Settle fast</th><td><span class="pill partly"><span aria-hidden="true">◐</span> Partly</span><span class="note">No payment in Vietnam</span></td><td><span class="pill partly"><span aria-hidden="true">◐</span> Partly</span><span class="note">No payment in Vietnam</span></td><td><span class="pill partly"><span aria-hidden="true">◐</span> Partly</span><span class="note">Pays, but no netting found</span></td><td><span class="pill partly"><span aria-hidden="true">◐</span> Partly</span><span class="note">Who pays whom is hard</span></td></tr><tr><th scope='row'>Keep spending private</th><td><span class="pill partly"><span aria-hidden="true">◐</span> Partly</span><span class="note">Not inside a group</span></td><td><span class="pill unknown"><span aria-hidden="true">?</span> Unknown</span><span class="note">Shared list</span></td><td><span class="pill partly"><span aria-hidden="true">◐</span> Partly</span><span class="note">Quỹ visible to all</span></td><td><span class="pill no"><span aria-hidden="true">✕</span> No</span><span class="note">Not within one file</span></td></tr><tr><th scope='row'>Vietnamese</th><td><span class="pill no"><span aria-hidden="true">✕</span> No</span><span class="note">Not listed</span></td><td><span class="pill no"><span aria-hidden="true">✕</span> No</span><span class="note">Not supported</span></td><td><span class="pill yes"><span aria-hidden="true">✓</span> Yes</span><span class="note">Yes</span></td><td><span class="pill yes"><span aria-hidden="true">✓</span> Yes</span><span class="note">Yes</span></td></tr><tr><th scope='row'>Cost</th><td><span class="pill partly"><span aria-hidden="true">◐</span> Partly</span><span class="note">Free with limits</span></td><td><span class="pill yes"><span aria-hidden="true">✓</span> Yes</span><span class="note">Free</span></td><td><span class="pill yes"><span aria-hidden="true">✓</span> Yes</span><span class="note">Quỹ free</span></td><td><span class="pill yes"><span aria-hidden="true">✓</span> Yes</span><span class="note">Free</span></td></tr></tbody>
+  </table>
+  <p class="small">Sources for every cell are in the four teardowns <span class="cite" title="Source C01">C01</span> <span class="cite" title="Source C02">C02</span> <span class="cite" title="Source C03">C03</span> <span class="cite" title="Source C04">C04</span>.</p>
+</section>
+
+<section class="frame" id="across" aria-labelledby="across-h">
+  <header class="frame-label">Across all four</header>
+  <h2 id="across-h">The big picture</h2>
+  <div class="big-sticky green"><h3>Strength they share</h3><p>Writing costs down and splitting them is well covered <span class="cite" title="Source C01 S4">C01 S4</span> <span class="cite" title="Source C02 S3">C02 S3</span> <span class="cite" title="Source C04 S4">C04 S4</span>. The two dedicated apps also cut the number of repayments for you <span class="cite" title="Source C01 S5">C01 S5</span> <span class="cite" title="Source C02 S4">C02 S4</span>.</p></div>
+  <div class="big-sticky pink"><h3>Weakness they share</h3><p>In all four, the group sees shared costs by default <span class="cite" title="Source C01 S6">C01 S6</span> <span class="cite" title="Source C02 S5">C02 S5</span> <span class="cite" title="Source C03 S11">C03 S11</span> <span class="cite" title="Source C04 S7">C04 S7</span>. None was shown to keep a trip-long record <em>and</em> pay in Vietnam <span class="cite" title="Source C01 S8">C01 S8</span> <span class="cite" title="Source C02 S9">C02 S9</span> <span class="cite" title="Source C03">C03</span>. Nobody explains how to handle someone treating the group.</p></div>
+  <div class="big-sticky yellow"><h3>Openings (our guess)</h3><p>Privacy, paying in Vietnam, splitting by dish, and Vietnamese language. See the Gaps frame.</p></div>
+  <div class="big-sticky violet"><h3>Threats (our guess)</h3><p>Vietnamese splitting apps already exist <span class="cite" title="Source C03 S9">C03 S9</span>, MoMo already moves the money <span class="cite" title="Source C03">C03</span>, and Tricount is free with no cap <span class="cite" title="Source C02 S7">C02 S7</span>. Groups may also be happy with what they use now: we won’t know until interviews.</p></div>
+</section>
+
+<section class="frame" id="gaps" aria-labelledby="gaps-h">
+  <header class="frame-label">Gaps to check</header>
+  <h2 id="gaps-h">What these four don’t cover well</h2>
+  <p class="warn">A gap is not proof that people want it, or that no other product does it.</p>
+  <div class="gap"><span class="gid">G1</span><div><strong>See your own share without everyone seeing your spending</strong><p>Group members see everything in Splitwise, MoMo Quỹ and a sheet <span class="cite" title="Source C01 S6">C01 S6</span> <span class="cite" title="Source C03 S11">C03 S11</span> <span class="cite" title="Source C04 S7">C04 S7</span>.</p><p><em>Ask:</em> has being seen ever caused a problem, or made you leave a cost out?</p></div></div>
+  <div class="gap"><span class="gid">G2</span><div><strong>One path from logging costs to paying, in Vietnam</strong><p>Splitwise and Tricount calculate but can’t pay here <span class="cite" title="Source C01 S8">C01 S8</span> <span class="cite" title="Source C02 S9">C02 S9</span>; MoMo pays but no trip-long record was found <span class="cite" title="Source C03">C03</span>.</p><p><em>Ask:</em> how did you get from final numbers to transfers last trip?</p></div></div>
+  <div class="gap"><span class="gid">G3</span><div><strong>Split by dish, with service charge and tax, without extra cost</strong><p>Splitwise does it, but free access is unclear <span class="cite" title="Source C01 S3">C01 S3</span> <span class="cite" title="Source C01 S4">C01 S4</span>; others need manual work <span class="cite" title="Source C02 S3">C02 S3</span> <span class="cite" title="Source C04 S9">C04 S9</span>.</p><p><em>Ask:</em> how often do groups split by dish rather than equally?</p></div></div>
+  <div class="gap"><span class="gid">G4</span><div><strong>Vietnamese in the dedicated apps</strong><p>Not in Splitwise or Tricount <span class="cite" title="Source C01 S10">C01 S10</span> <span class="cite" title="Source C02 S10">C02 S10</span>. Not a market gap: Vietnamese apps exist <span class="cite" title="Source C03 S9">C03 S9</span>.</p><p><em>Ask:</em> was anyone left out of an app because of language?</p></div></div>
+</section>
+
+<section class="frame" id="limits" aria-labelledby="limits-h">
+  <header class="frame-label">Limits</header>
+  <h2 id="limits-h">How far to trust this</h2>
+  <ul class="plain">
+    <li><strong>No app was opened.</strong> Steps, speed and ease of use weren’t checked, so “log in a few seconds” is untested.</li>
+    <li><strong>Few reviews:</strong> 11 Splitwise, 11 Tricount, 7 MoMo, 7 Google Sheets. None of the MoMo or Sheets ones were about splitting.</li>
+    <li><strong>MoMo’s Chia tiền may have changed:</strong> its sources date from 2022–2024 <span class="cite" title="Source C03 S3">C03 S3</span> <span class="cite" title="Source C03 S4">C03 S4</span>.</li>
+    <li><strong>Spreadsheet evidence is weak,</strong> and none of it is from Vietnam <span class="cite" title="Source C04">C04</span>.</li>
+    <li><strong>Possible bias:</strong> most sources are the companies themselves; several others sell a competing product.</li>
+    <li><strong>Screenshots</strong> are the companies’ marketing images, not screens we tested.</li>
+    <li><strong>Conflicting sources:</strong> Splitwise’s daily limit (4 or 5) <span class="cite" title="Source C01 S3">C01 S3</span> <span class="cite" title="Source C01 S15">C01 S15</span>, Tricount and ads <span class="cite" title="Source C02 S4">C02 S4</span> <span class="cite" title="Source C02 S2">C02 S2</span>, MoMo’s Quỹ limit (2 or 10) <span class="cite" title="Source C03 S22">C03 S22</span> <span class="cite" title="Source C03 S5">C03 S5</span>.</li>
+  </ul>
+</section>
+
+<section class="frame" id="qs" aria-labelledby="qs-h">
+  <header class="frame-label">Next step</header>
+  <h2 id="qs-h">Questions to take into interviews</h2>
+  <ol class="qs">
+    <li>Walk me through what happened after your last trip, from the last expense to the last transfer. Who did what, with which apps? <span class="small">(G2)</span></li>
+    <li>When were costs noted down, who did it, and which ones were forgotten or added later?</li>
+    <li>Tell me about a time someone in the group saw, or asked about, what you had spent. Was there a cost you chose not to share? <span class="small">(G1)</span></li>
+    <li>If your group has tried an app or spreadsheet, who used it, who didn’t, and why did you stop or continue? <span class="small">(G4)</span></li>
+    <li>Think of the last meal where people ordered very different things. How was it split, and who decided? <span class="small">(G3)</span></li>
+  </ol>
+</section>
+
+<section class="frame" id="sources" aria-labelledby="sources-h">
+  <header class="frame-label">Sources</header>
+  <h2 id="sources-h">Every source behind this board</h2>
+  <p class="lede">71 sources, all accessed 2026-12-16. Open a group to see each link, who published it, and when. “Official” means the company itself.</p>
+  <details class="srcgroup"><summary><strong>C01 Splitwise</strong> · 18 sources · <a href="competitors/C01-splitwise.md">full teardown</a></summary><ul><li><span class="sid">C01 S1</span> <a href="https://www.splitwise.com/" target="_blank" rel="noopener noreferrer">Splitwise home page</a> <span class="meta">official · unknown</span></li><li><span class="sid">C01 S2</span> <a href="https://www.splitwise.com/pro" target="_blank" rel="noopener noreferrer">Splitwise Pro</a> <span class="meta">official · unknown</span></li><li><span class="sid">C01 S3</span> <a href="https://kb.splitwise.com/pro/what-is-splitwise-pro" target="_blank" rel="noopener noreferrer">Help: What is Splitwise Pro?</a> <span class="meta">official · unknown</span></li><li><span class="sid">C01 S4</span> <a href="https://kb.splitwise.com/balances-and-expenses/what-are-different-ways-i-can-split-an-expense" target="_blank" rel="noopener noreferrer">Help: Ways to split an expense</a> <span class="meta">official · unknown</span></li><li><span class="sid">C01 S5</span> <a href="https://kb.splitwise.com/balances-and-expenses/what-is-simplify-debts" target="_blank" rel="noopener noreferrer">Help: What is Simplify Debts?</a> <span class="meta">official · unknown</span></li><li><span class="sid">C01 S6</span> <a href="https://kb.splitwise.com/groups/can-i-prevent-group-members-from-changing-expenses-or-set-permissions" target="_blank" rel="noopener noreferrer">Help: Group permissions</a> <span class="meta">official · unknown</span></li><li><span class="sid">C01 S7</span> <a href="https://www.splitwise.com/privacy" target="_blank" rel="noopener noreferrer">Privacy statement</a> <span class="meta">official · 2026-11-30</span></li><li><span class="sid">C01 S8</span> <a href="https://kb.splitwise.com/payment-integrations/how-do-i-send-money-to-someone-on-splitwise" target="_blank" rel="noopener noreferrer">Help: Sending money</a> <span class="meta">official · unknown</span></li><li><span class="sid">C01 S9</span> <a href="https://kb.splitwise.com/payment-integrations/can-i-link-my-bank-account-to-pay-friends-directly-uk-eu" target="_blank" rel="noopener noreferrer">Help: Pay by Bank countries</a> <span class="meta">official · unknown</span></li><li><span class="sid">C01 S10</span> <a href="https://apps.apple.com/vn/app/splitwise/id458023433?l=vi" target="_blank" rel="noopener noreferrer">App Store, Vietnam</a> <span class="meta">official, reviews · Version 26.12.1, about 2026-12-10</span></li><li><span class="sid">C01 S11</span> <a href="https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&amp;hl=en&amp;gl=VN" target="_blank" rel="noopener noreferrer">Google Play, Vietnam</a> <span class="meta">official, reviews · 2026-12-10</span></li><li><span class="sid">C01 S12</span> <a href="https://kb.splitwise.com/getting-started/can-i-add-a-friend-without-adding-their-email-address-or-phone-number" target="_blank" rel="noopener noreferrer">Help: Adding a friend without contact details</a> <span class="meta">official · unknown</span></li><li><span class="sid">C01 S13</span> <a href="https://kb.splitwise.com/balances-and-expenses/how-can-i-manage-a-friendship-or-group-with-multiple-currencies" target="_blank" rel="noopener noreferrer">Help: Multiple currencies</a> <span class="meta">official · unknown</span></li><li><span class="sid">C01 S14</span> <a href="https://kb.splitwise.com/groups/why-do-i-have-a-non-group-expenses-group" target="_blank" rel="noopener noreferrer">Help: Non-group expenses</a> <span class="meta">official · unknown</span></li><li><span class="sid">C01 S15</span> <a href="https://www.androidcentral.com/apps-software/the-app-splitwise-is-the-best-hack-to-split-group-trip-expenses-in-2026" target="_blank" rel="noopener noreferrer">Android Central: Splitwise for group trips</a> <span class="meta">independent (site earns affiliate commission) · 2026-04-28</span></li><li><span class="sid">C01 S16</span> <a href="https://apps.apple.com/us/app/splitwise/id458023433" target="_blank" rel="noopener noreferrer">App Store, US</a> <span class="meta">official, reviews · Version 26.12.1, about 2026-12-10</span></li><li><span class="sid">C01 S17</span> <a href="https://www.vpbank.com.vn/bi-kip-va-chia-se/retail-story-and-tips/others/app-chia-tien-nhom" target="_blank" rel="noopener noreferrer">VPBank: Group expense apps</a> <span class="meta">independent (published by a bank) · 2025-08-20</span></li><li><span class="sid">C01 S18</span> <a href="https://kb.splitwise.com/groups/how-do-i-join-an-existing-group" target="_blank" rel="noopener noreferrer">Help: Joining a group</a> <span class="meta">official · unknown</span></li></ul></details><details class="srcgroup"><summary><strong>C02 Tricount</strong> · 16 sources · <a href="competitors/C02-tricount.md">full teardown</a></summary><ul><li><span class="sid">C02 S1</span> <a href="https://apps.apple.com/vn/app/id349866256?l=vi" target="_blank" rel="noopener noreferrer">App Store, Vietnam</a> <span class="meta">official, reviews · Version 14.7.0, 2026-11-27</span></li><li><span class="sid">C02 S2</span> <a href="https://play.google.com/store/apps/details?id=com.tribab.tricount.android&amp;hl=en&amp;gl=VN" target="_blank" rel="noopener noreferrer">Google Play, Vietnam</a> <span class="meta">official, reviews · 2026-11-26</span></li><li><span class="sid">C02 S3</span> <a href="https://help.tricount.com/articles/how-can-i-manage-my-tricounts-and-expenses" target="_blank" rel="noopener noreferrer">Help: Managing tricounts and expenses</a> <span class="meta">official · unknown</span></li><li><span class="sid">C02 S4</span> <a href="https://help.tricount.com/articles/tricount-faqs" target="_blank" rel="noopener noreferrer">Help: FAQs</a> <span class="meta">official · unknown</span></li><li><span class="sid">C02 S5</span> <a href="https://tricount.com/" target="_blank" rel="noopener noreferrer">Tricount home page</a> <span class="meta">official · unknown</span></li><li><span class="sid">C02 S6</span> <a href="https://tricount.com/features" target="_blank" rel="noopener noreferrer">Features</a> <span class="meta">official · unknown</span></li><li><span class="sid">C02 S7</span> <a href="https://tricount.com/comparisons/tricount-vs-splitwise" target="_blank" rel="noopener noreferrer">Tricount vs Splitwise</a> <span class="meta">official (promotional comparison) · Reviewed 2026-09-10</span></li><li><span class="sid">C02 S8</span> <a href="https://tricount.com/features/multi-currency-support" target="_blank" rel="noopener noreferrer">Multi-currency support</a> <span class="meta">official · unknown</span></li><li><span class="sid">C02 S9</span> <a href="https://help.tricount.com/articles/tricount-request-links" target="_blank" rel="noopener noreferrer">Help: Request links</a> <span class="meta">official · unknown</span></li><li><span class="sid">C02 S10</span> <a href="https://help.tricount.com/articles/use-the-tricount-app-in-a-language-of-your-choice" target="_blank" rel="noopener noreferrer">Help: Languages</a> <span class="meta">official · unknown</span></li><li><span class="sid">C02 S11</span> <a href="https://tricount.com/use-cases/travel-and-trips" target="_blank" rel="noopener noreferrer">Travel and trips</a> <span class="meta">official · unknown</span></li><li><span class="sid">C02 S12</span> <a href="https://help.tricount.com/articles/who-can-sign-up-for-a-free-credit-card-and-how" target="_blank" rel="noopener noreferrer">Help: Who can get the card</a> <span class="meta">official · unknown</span></li><li><span class="sid">C02 S13</span> <a href="https://tricount.com/documents/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy policy</a> <span class="meta">official · 2025-03-07</span></li><li><span class="sid">C02 S14</span> <a href="https://www.kittysplit.com/en/tricount-alternative" target="_blank" rel="noopener noreferrer">Kittysplit: A Tricount alternative</a> <span class="meta">independent (competing app) · unknown</span></li><li><span class="sid">C02 S15</span> <a href="https://apps.apple.com/us/app/tricount/id349866256" target="_blank" rel="noopener noreferrer">App Store, US</a> <span class="meta">official, reviews · Version 14.7.0, 2026-11-27</span></li><li><span class="sid">C02 S16</span> <a href="https://www.pilotplans.com/blog/tricount-review" target="_blank" rel="noopener noreferrer">Pilot: Tricount review</a> <span class="meta">independent (sells a trip-planning product) · 2025-12-24</span></li></ul></details><details class="srcgroup"><summary><strong>C03 MoMo</strong> · 23 sources · <a href="competitors/C03-momo.md">full teardown</a></summary><ul><li><span class="sid">C03 S1</span> <a href="https://apps.apple.com/vn/app/id918751511?l=vi" target="_blank" rel="noopener noreferrer">App Store, Vietnam</a> <span class="meta">official, reviews · Version 5.19.0, 2026-12-01</span></li><li><span class="sid">C03 S2</span> <a href="https://play.google.com/store/apps/details?id=com.mservice.momotransfer&amp;hl=vi&amp;gl=VN" target="_blank" rel="noopener noreferrer">Google Play, Vietnam</a> <span class="meta">official, reviews · 2026-12-10</span></li><li><span class="sid">C03 S3</span> <a href="https://www.momo.vn/tin-tuc/thong-bao/tha-ho-an-choi-cung-hoi-ban-chia-tien-da-co-momo-2965" target="_blank" rel="noopener noreferrer">Announcement: Chia tiền</a> <span class="meta">official · 2022-07-06</span></li><li><span class="sid">C03 S4</span> <a href="https://www.momo.vn/tin-tuc/thong-bao/ra-mat-tinh-nang-chia-tien-voi-qr-nhan-tu-moi-app-6952" target="_blank" rel="noopener noreferrer">Announcement: Chia tiền với QR</a> <span class="meta">official · 2024-12-04</span></li><li><span class="sid">C03 S5</span> <a href="https://www.momo.vn/quy-nhom" target="_blank" rel="noopener noreferrer">Quỹ Nhóm product page</a> <span class="meta">official · unknown</span></li><li><span class="sid">C03 S6</span> <a href="https://www.momo.vn/tin-tuc/thong-bao/quy-nhom-nay-la-quy-dung-chung-dung-rieng-deu-tien-7641" target="_blank" rel="noopener noreferrer">Announcement: Quỹ Nhóm renamed Quỹ</a> <span class="meta">official · 2025-07-09</span></li><li><span class="sid">C03 S7</span> <a href="https://www.momo.vn/tin-tuc/khuyen-mai/sai-gon-oi-ru-nhau-chia-tien-an-trua-momo-khao-4638" target="_blank" rel="noopener noreferrer">Promotion with Chia tiền steps</a> <span class="meta">official · 2023-07-19</span></li><li><span class="sid">C03 S8</span> <a href="https://www.momo.vn/tin-tuc/thong-bao/gioi-thieu-chung-dich-vu-nhan-tien-usp-nhan-tien-5229" target="_blank" rel="noopener noreferrer">Overview of ways to receive money</a> <span class="meta">official · 2023-11-30</span></li><li><span class="sid">C03 S9</span> <a href="https://www.momo.vn/tai-chinh/blog/app-chia-tien-5307" target="_blank" rel="noopener noreferrer">MoMo blog: Group splitting apps</a> <span class="meta">official (promotes Quỹ) · 2026-11-16</span></li><li><span class="sid">C03 S10</span> <a href="https://www.momo.vn/tin-tuc/thong-bao/mach-ban-cach-nhac-no-tinh-te-nhan-tien-hieu-qua-5349" target="_blank" rel="noopener noreferrer">Announcement: Nhắc trả tiền</a> <span class="meta">official · 2023-12-22</span></li><li><span class="sid">C03 S11</span> <a href="https://www.momo.vn/hoi-dap/quyen-loi-cua-chu-quy-va-thanh-vien-trong-quy-nhom-la-gi" target="_blank" rel="noopener noreferrer">Help: Owner and member rights</a> <span class="meta">official · unknown</span></li><li><span class="sid">C03 S12</span> <a href="https://www.momo.vn/hoi-dap/tai-khoan-momo-nao-co-the-tao-quy-nhom" target="_blank" rel="noopener noreferrer">Help: Who can create a Quỹ</a> <span class="meta">official · unknown</span></li><li><span class="sid">C03 S13</span> <a href="https://www.momo.vn/tin-tuc/thong-bao/ra-mat-tinh-nang-gop-quy-nhom-qua-qr-nhan-tien-tu-7009" target="_blank" rel="noopener noreferrer">Announcement: Paying in by QR</a> <span class="meta">official · 2024-12-11</span></li><li><span class="sid">C03 S14</span> <a href="https://www.thegioididong.com/tin-tuc/cach-su-dung-quy-nhom-momo-1573476" target="_blank" rel="noopener noreferrer">Thế Giới Di Động: Using Quỹ Nhóm</a> <span class="meta">independent (retailer, user-contributed) · 2025-01-07</span></li><li><span class="sid">C03 S15</span> <a href="https://dienthoaivui.com.vn/cach-tao-quy-nhom-chung-tren-momo" target="_blank" rel="noopener noreferrer">Điện Thoại Vui: Creating a Quỹ Nhóm</a> <span class="meta">independent (retailer) · 2025-07-31</span></li><li><span class="sid">C03 S16</span> <a href="https://www.momo.vn/tin-tuc/thong-bao/quet-vietqr-qr-ngan-hang-bang-nguon-tien-quy-de-8372" target="_blank" rel="noopener noreferrer">Announcement: Paying by VietQR from a Quỹ</a> <span class="meta">official · 2026-01-14</span></li><li><span class="sid">C03 S17</span> <a href="https://www.momo.vn/hoi-dap/ai-co-the-xem-va-tham-gia-quy-nhom" target="_blank" rel="noopener noreferrer">Help: Who can view and join</a> <span class="meta">official · unknown</span></li><li><span class="sid">C03 S18</span> <a href="https://www.momo.vn/hoi-dap/lam-sao-de-roi-khoi-hoac-dung-hoat-dong-quy-nhom" target="_blank" rel="noopener noreferrer">Help: Leaving or closing a Quỹ</a> <span class="meta">official · unknown</span></li><li><span class="sid">C03 S19</span> <a href="https://www.momo.vn/chinh-sach-quyen-rieng-tu" target="_blank" rel="noopener noreferrer">Privacy policy</a> <span class="meta">official · 2026-04-01</span></li><li><span class="sid">C03 S20</span> <a href="https://www.momo.vn/tin-tuc/thong-bao/tang-han-muc-chuyen-tien-mien-phi-den-ngan-hang-9103" target="_blank" rel="noopener noreferrer">Announcement: Free transfer limit</a> <span class="meta">official · 2026-10-29</span></li><li><span class="sid">C03 S21</span> <a href="https://www.momo.vn/hoi-dap/han-muc-cua-quy-nhom-la-bao-nhieu" target="_blank" rel="noopener noreferrer">Help: Quỹ limits</a> <span class="meta">official · unknown</span></li><li><span class="sid">C03 S22</span> <a href="https://www.momo.vn/hoi-dap/moi-tai-khoan-momo-duoc-tao-va-tham-gia-bao-nhieu-quy-nhom" target="_blank" rel="noopener noreferrer">Help: How many Quỹ per account</a> <span class="meta">official · unknown</span></li><li><span class="sid">C03 S23</span> <a href="https://www.momo.vn/tin-tuc/thong-bao/ban-tin-gop-y-va-tinh-nang-moi-thang-10-2025-8097" target="_blank" rel="noopener noreferrer">Feature news, October 2025</a> <span class="meta">official · 2025-11-03</span></li></ul></details><details class="srcgroup"><summary><strong>C04 Shared spreadsheet</strong> · 14 sources · <a href="competitors/C04-shared-spreadsheet.md">full teardown</a></summary><ul><li><span class="sid">C04 S1</span> <a href="https://apps.apple.com/vn/app/id842849113?l=vi" target="_blank" rel="noopener noreferrer">Google Sheets, App Store, Vietnam</a> <span class="meta">official, reviews · Version 1.2026.50104, about 2026-12-15</span></li><li><span class="sid">C04 S2</span> <a href="https://play.google.com/store/apps/details?id=com.google.android.apps.docs.editors.sheets&amp;hl=en&amp;gl=VN" target="_blank" rel="noopener noreferrer">Google Sheets, Google Play, Vietnam</a> <span class="meta">official, reviews · 2026-12-15</span></li><li><span class="sid">C04 S3</span> <a href="https://support.google.com/drive/answer/7166529?hl=en&amp;co=GENIE.Platform=Desktop" target="_blank" rel="noopener noreferrer">Google Help: Sharing files</a> <span class="meta">official · unknown</span></li><li><span class="sid">C04 S4</span> <a href="https://community.tiller.com/t/multi-dimensional-google-sheet-calculations-for-group-vacation-expense-tracking/27583" target="_blank" rel="noopener noreferrer">Tiller Community: Group vacation expense sheet</a> <span class="meta">independent (forum) · Started 2024-08-05</span></li><li><span class="sid">C04 S5</span> <a href="https://split-maadi-landing.pages.dev/blog/expense-splitting-apps-vs-spreadsheets" target="_blank" rel="noopener noreferrer">Split Maadi: Apps vs spreadsheets</a> <span class="meta">independent (competing app) · 2026-10-19</span></li><li><span class="sid">C04 S6</span> <a href="https://workspace.google.com/marketplace/app/splitsheet/704628576470" target="_blank" rel="noopener noreferrer">SplitSheet add-on</a> <span class="meta">official (add-on maker, not Google) · 2026-07-24</span></li><li><span class="sid">C04 S7</span> <a href="https://support.google.com/docs/answer/1218656?hl=en" target="_blank" rel="noopener noreferrer">Google Help: Protect, hide and edit sheets</a> <span class="meta">official · unknown</span></li><li><span class="sid">C04 S8</span> <a href="https://workspace.google.com/marketplace/app/splitexpense/485818569615" target="_blank" rel="noopener noreferrer">SplitExpense add-on</a> <span class="meta">official (add-on maker, not Google) · unknown</span></li><li><span class="sid">C04 S9</span> <a href="https://maphappy.org/best-group-travel-expenses-calculator-ever-try-splitwise/" target="_blank" rel="noopener noreferrer">Map Happy: Group travel expenses</a> <span class="meta">independent · First published 2014-07-31, updated 2025-08-08</span></li><li><span class="sid">C04 S10</span> <a href="https://sites.google.com/view/splitexpense/help" target="_blank" rel="noopener noreferrer">SplitExpense help</a> <span class="meta">official (add-on maker, not Google) · unknown</span></li><li><span class="sid">C04 S11</span> <a href="https://support.google.com/docs/answer/3093440?hl=en" target="_blank" rel="noopener noreferrer">Google Help: ROUND</a> <span class="meta">official · unknown</span></li><li><span class="sid">C04 S12</span> <a href="https://support.google.com/docs/answer/3093281?hl=en" target="_blank" rel="noopener noreferrer">Google Help: GOOGLEFINANCE</a> <span class="meta">official · unknown</span></li><li><span class="sid">C04 S13</span> <a href="https://support.google.com/docs/answer/190843?hl=en" target="_blank" rel="noopener noreferrer">Google Help: Version history</a> <span class="meta">official · unknown</span></li><li><span class="sid">C04 S14</span> <a href="https://www.momo.vn/tai-chinh/blog/app-chia-tien-5307" target="_blank" rel="noopener noreferrer">MoMo blog: Group splitting apps</a> <span class="meta">independent (promotes MoMo&#x27;s own product) · 2026-11-16</span></li></ul></details>
+  <details class="srcgroup"><summary><strong>Extra</strong> · 1 link, not studied</summary><ul><li><span class="sid">Extra</span> <a href="https://apps.apple.com/vn/app/id6469167381?l=vi" target="_blank" rel="noopener noreferrer">Billmate, App Store, Vietnam</a> <span class="meta">official · 5 ratings, accessed 2026-12-16</span></li></ul></details>
+  <p class="small">Screenshots were viewed on 2026-12-19 from the store listings <span class="cite" title="Source C01 S10">C01 S10</span> <span class="cite" title="Source C02 S1">C02 S1</span> <span class="cite" title="Source C03 S1">C03 S1</span> <span class="cite" title="Source C04 S1">C04 S1</span> and MoMo’s Chia tiền với QR announcement <span class="cite" title="Source C03 S4">C03 S4</span>.</p>
+</section>
+
+</main>
+</div>
+<p class="hint" aria-hidden="true">Drag the background to move around · Ctrl/⌘ + scroll to zoom</p>
+
+<script>
+(() => {
+  const vp = document.getElementById('vp'), board = document.getElementById('board'), out = document.getElementById('zval');
+  let z = 1;
+  const set = (nz, cx, cy) => {
+    nz = Math.min(1.5, Math.max(0.25, nz));
+    const r = vp.getBoundingClientRect();
+    cx ??= r.width / 2; cy ??= r.height / 2;
+    const bx = (vp.scrollLeft + cx) / z, by = (vp.scrollTop + cy) / z;
+    z = nz; board.style.zoom = z;
+    vp.scrollLeft = bx * z - cx; vp.scrollTop = by * z - cy;
+    out.textContent = Math.round(z * 100) + '%';
+  };
+  const fit = () => { set(Math.min(vp.clientWidth / board.offsetWidth, 1)); vp.scrollTo(0, 0); };
+  document.getElementById('zin').onclick = () => set(z + 0.1);
+  document.getElementById('zout').onclick = () => set(z - 0.1);
+  document.getElementById('z100').onclick = () => set(1);
+  document.getElementById('zfit').onclick = fit;
+  vp.addEventListener('wheel', e => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); set(z * (e.deltaY < 0 ? 1.1 : 0.9), e.clientX, e.clientY); } }, { passive: false });
+  // drag to pan on empty canvas only
+  let drag = null;
+  vp.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || e.target.closest('.frame')) return;
+    drag = { x: e.clientX, y: e.clientY, l: vp.scrollLeft, t: vp.scrollTop };
+    vp.classList.add('dragging'); vp.setPointerCapture(e.pointerId);
+  });
+  vp.addEventListener('pointermove', e => { if (!drag) return; vp.scrollLeft = drag.l - (e.clientX - drag.x); vp.scrollTop = drag.t - (e.clientY - drag.y); });
+  const end = () => { drag = null; vp.classList.remove('dragging'); };
+  vp.addEventListener('pointerup', end); vp.addEventListener('pointercancel', end);
+  // jump links: centre the frame at current zoom
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href')); if (!t || !t.classList.contains('frame')) return;
+    e.preventDefault();
+    vp.scrollTo({ left: t.offsetLeft * z - 40, top: t.offsetTop * z - 90, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true });
+  }));
+  // keyboard pan when focus is on the canvas
+  window.addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('input,textarea,summary,button')) return;
+    if ((e.ctrlKey || e.metaKey) && (e.key === '=' || e.key === '+')) { e.preventDefault(); set(z + 0.1); }
+    if ((e.ctrlKey || e.metaKey) && e.key === '-') { e.preventDefault(); set(z - 0.1); }
+  });
+  fit();
+})();
+</script>
+</body>
+</html>

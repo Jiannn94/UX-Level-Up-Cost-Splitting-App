@@ -3,7 +3,7 @@
 > **Note:** Desk research from public sources by AI, not user research. Features and prices may have changed since the access date.
 
 **Type:** workaround
-**Market and platforms:** Vietnam assumed as the market `[to confirm]`. Google Sheets is used as the example: web, iPhone `[S1]` and Android `[S2]`, with Vietnamese `[S1]`
+**Market and platforms:** Vietnam, confirmed by the owner on 2026-12-19. Google Sheets is used as the example: web, iPhone `[S1]` and Android `[S2]`, with Vietnamese `[S1]`
 **Researched:** 2026-12-16
 
 ## Summary

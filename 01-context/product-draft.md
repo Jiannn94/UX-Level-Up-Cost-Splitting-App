@@ -105,3 +105,17 @@ These are questions for Week 2. None of them has been confirmed.
 ## Revised
 
 _Add a dated section here when research changes this draft. Don't delete v1._
+
+## Revised · 2026-12-19
+
+**User group: friends.** Decided by the owner on 2026-12-19.
+
+**Why this group:** _[to confirm]: your reason._
+
+**What changed:**
+- The user-group decision above is no longer `[to confirm]`. The friends row of the table is now the focus; colleagues and family are out of scope for now.
+- Two proto-personas, the bookkeeper and the careful spender, are in [proto-personas.md](../02-research/desk-research/proto-personas.md). They come from desk research `[W0x]`, not interviews, so they are hypotheses for Week 2.
+- New questions raised by that desk research, to add to the Week 2 assumptions:
+  - A13. The bookkeeper often takes the role reluctantly and finds reminders the hardest part `[W6]`. Is this true for Vietnamese friend groups?
+  - A14. Wanting an exact split may itself make the group uncomfortable `[W2, W9]`. How do friend groups handle this?
+- Desk research suggests Vietnamese Gen Z travel more with partners and family than with friends `[W5]`. Recruiting people with a recent friend trip may take longer `[to confirm]`.

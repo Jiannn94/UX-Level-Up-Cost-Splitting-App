@@ -73,7 +73,7 @@ Don't propose solutions for the project. Turn anything interesting into a questi
 
 Give the competitor an ID: the next free `C01`, `C02`… in the project, unless the request assigns one. Reuse its existing ID if it has one. IDs never change, because other files cite them.
 
-Save as `C0x-name.md` in the project's competitor folder (here, `01-context/competitors/`). If a teardown already exists, don't overwrite it: add a `## Revised · YYYY-MM-DD` section.
+Save as `C0x-name.md` in the project's competitor folder (here, `02-research/desk-research/competitor-research/competitors/`). If a teardown already exists, don't overwrite it: add a `## Revised · YYYY-MM-DD` section.
 
 ```
 # C0x: [Competitor]
