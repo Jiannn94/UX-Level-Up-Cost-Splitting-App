@@ -107,7 +107,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ submitted
 
 | Data | Participants | ID | Summaries (pushed) | Raw files (local only) | Status |
 |---|---|---|---|---|---|
-| Interviews | 2–3 people who went on a group trip recently: at least one bookkeeper, one regular member | `P01`, `P02`… | `02-research/interviews/P0x.md` | `02-research/interviews/raw/` | Not started |
+| Interviews | 2–3 people who went on a group trip recently: at least one bookkeeper, one regular member | `P01`, `P02`… | `02-research/interviews/P0x.md` | `02-research/interviews/raw/` | In progress: P01 done (member, 2026-12-20) |
 | Usability tests | 3–5 people | `T01`, `T02`… | `06-test/sessions/T0x.md` | `06-test/sessions/raw/` | Not started |
 
 ### How it's used
