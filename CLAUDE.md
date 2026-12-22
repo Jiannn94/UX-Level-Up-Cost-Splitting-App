@@ -9,7 +9,7 @@ A 6-week UX course project: helping a group split shared costs on a trip (loggin
 Friends (owner's decision, 2026-12-19). Reason: [to confirm]. Proto-personas: `02-research/desk-research/proto-personas.md`.
 
 ## Current week
-Week 1: Context
+Week 2: Research
 
 ## Folder map
 - `01-context/` brief, context, product draft, data rules

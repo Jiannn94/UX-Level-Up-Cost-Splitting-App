@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context · Group Trip Expense Splitting</title>
+<meta name="description" content="What we've been asked to do, and the principles that guide how we do it.">
+<!--
+  Note: Short summaries for stakeholders. The full versions are in 01-context/:
+  brief.md, product-principles.md and design-principles.md. Update this page when they change.
+  Link straight to a tab with #brief, #product-principles or #design-principles.
+-->
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="layout">
+<nav class="side-nav" aria-label="Main menu">
+  <ul class="side-nav-inner">
+    <li><a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"></span>Knowledge Hub</a></li>
+    <li><a href="context.html" aria-current="page">Context</a></li>
+    <li><a href="research.html">Research</a></li>
+  </ul>
+</nav>
+
+<div class="content">
+<header class="site-header">
+  <div class="wrap">
+    <nav aria-label="Sections">
+      <ul class="nav-links">
+        <li><a href="index.html#purpose">Purpose</a></li>
+        <li><a href="index.html#journey">Journey</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+      Repo<span class="sr-only"> on GitHub</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+    <div class="page-head">
+      <div class="wrap">
+        <h1>Context</h1>
+        <p class="lede">What we've been asked to do, and the principles that guide how we do it.</p>
+      </div>
+    </div>
+
+    <div class="wrap tabbed">
+      <div class="tabs" role="tablist" aria-label="Context">
+        <button class="tab" role="tab" id="tab-brief" aria-controls="panel-brief">Brief requirements</button>
+        <button class="tab" role="tab" id="tab-product-principles" aria-controls="panel-product-principles">Product principles</button>
+        <button class="tab" role="tab" id="tab-design-principles" aria-controls="panel-design-principles">Design principles</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-brief" aria-labelledby="tab-brief">
+        <h2>The problem</h2>
+        <p class="lead">On a group trip, people take turns paying up front and rarely write it down. Working out who owes whom at the end takes time and can cause disagreements.</p>
+
+        <h2>What the solution needs to do</h2>
+        <ol class="grid grid-2">
+          <li class="card principle">
+            <span class="num" aria-hidden="true">1</span>
+            <div>
+              <h3>Record costs in seconds</h3>
+              <p>Someone pays for a taxi at midnight and wants to note it before they forget.</p>
+            </div>
+          </li>
+          <li class="card principle">
+            <span class="num" aria-hidden="true">2</span>
+            <div>
+              <h3>Split fairly</h3>
+              <p>Friends share a meal but order different dishes. Nobody should pay for someone else's food.</p>
+            </div>
+          </li>
+          <li class="card principle">
+            <span class="num" aria-hidden="true">3</span>
+            <div>
+              <h3>Settle up in one go</h3>
+              <p>Back home, the group sees who owes whom and finishes without rounds of messages.</p>
+            </div>
+          </li>
+          <li class="card principle">
+            <span class="num" aria-hidden="true">4</span>
+            <div>
+              <h3>Keep spending private</h3>
+              <p>Each person can check their own share without showing everyone the rest.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h2>What it must always be</h2>
+        <ul class="musts">
+          <li>Simple</li>
+          <li>Easy to use on the go</li>
+          <li>Respectful of each person's privacy</li>
+        </ul>
+
+        <h2>Where things stand</h2>
+        <dl class="card soft facts">
+          <div><dt>Who it's for</dt><dd>Friends travelling together</dd></div>
+          <div><dt>What form it takes</dt><dd>Still open. It could be an app, a feature or a process, and research will guide the choice.</dd></div>
+        </dl>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-product-principles" aria-labelledby="tab-product-principles">
+        <h2>How we work and decide <span class="badge">Draft</span></h2>
+        <p class="lead">Our goal is to help groups enjoy their time together, by making the shared admin quick, clear and private.</p>
+        <ol class="grid grid-2">
+          <li class="card principle">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div>
+              <h3>Give people their time back</h3>
+              <p>We succeed when people get done and get back to each other.</p>
+              <p class="stance"><strong>We don't</strong> compete for attention</p>
+            </div>
+          </li>
+          <li class="card principle">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM9 12h6M9 16h6"/></svg></span>
+            <div>
+              <h3>Show our working</h3>
+              <p>We earn trust by explaining our decisions and our reasons.</p>
+              <p class="stance"><strong>We don't</strong> hide what we're unsure about</p>
+            </div>
+          </li>
+          <li class="card principle">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 11l2 2 4-4"/></svg></span>
+            <div>
+              <h3>AI drafts, people decide</h3>
+              <p>A person always reviews what AI produces before we use it.</p>
+              <p class="stance"><strong>We don't</strong> pass on AI results unread</p>
+            </div>
+          </li>
+          <li class="card principle">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
+            <div>
+              <h3>Learn before we decide</h3>
+              <p>We start from how people already do things, not from our opinions.</p>
+              <p class="stance"><strong>We don't</strong> let the most confident voice win</p>
+            </div>
+          </li>
+          <li class="card principle">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg></span>
+            <div>
+              <h3>Leave no one out</h3>
+              <p>If it only works for the most organised person, it isn't finished.</p>
+              <p class="stance"><strong>We don't</strong> design only for experts</p>
+            </div>
+          </li>
+          <li class="card principle">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></svg></span>
+            <div>
+              <h3>Start small, improve often</h3>
+              <p>We share early, learn from it, then make it better.</p>
+              <p class="stance"><strong>We don't</strong> wait until it's perfect</p>
+            </div>
+          </li>
+          <li class="card principle">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg></span>
+            <div>
+              <h3>Protect what people share with us</h3>
+              <p>We handle people's information with care.</p>
+              <p class="stance"><strong>We don't</strong> collect things just in case</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-design-principles" aria-labelledby="tab-design-principles">
+        <h2>How the product should behave <span class="badge">Draft</span></h2>
+        <p class="lead">When two good options compete, these help us choose. We'll review them as we hear from more people.</p>
+        <ol class="grid grid-2">
+          <li class="card principle">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9-9.3C2 7.3 4.2 5 7 5c2 0 3.8 1 5 3 1.2-2 3-3 5-3 2.8 0 5 2.3 4 5.7C19.5 15.4 12 20 12 20z"/></svg></span>
+            <div>
+              <h3>Life first, product second</h3>
+              <p>Ask for as little attention as possible, and make it easy to come back later.</p>
+              <p class="stance"><strong>We choose</strong> low effort over completeness</p>
+            </div>
+          </li>
+          <li class="card principle">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <div>
+              <h3>Clear enough to trust</h3>
+              <p>People understand what they see and where it came from.</p>
+              <p class="stance"><strong>We choose</strong> explainable over clever</p>
+            </div>
+          </li>
+          <li class="card principle">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+            <div>
+              <h3>Private unless shared for a reason</h3>
+              <p>Show others only what they need, and make it obvious who sees what.</p>
+              <p class="stance"><strong>We choose</strong> discretion over exposure</p>
+            </div>
+          </li>
+          <li class="card principle">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span>
+            <div>
+              <h3>People set the rules</h3>
+              <p>Every group has its own idea of what's right. Support it without judging.</p>
+              <p class="stance"><strong>We choose</strong> flexibility over one “correct” way</p>
+            </div>
+          </li>
+          <li class="card principle">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></span>
+            <div>
+              <h3>Easy for everyone, awkward for no one</h3>
+              <p>Work for the least confident person, and never put anyone on the spot.</p>
+              <p class="stance"><strong>We choose</strong> inclusion and tact over efficiency</p>
+            </div>
+          </li>
+          <li class="card principle">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span>
+            <div>
+              <h3>People have the final say</h3>
+              <p>Technology can suggest or remind, but a person decides.</p>
+              <p class="stance"><strong>We choose</strong> human control over full automation</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Group Trip Expense Splitting · UX Level Up</span>
+  </div>
+</footer>
+</div>
+</div>
+
+<script>
+/* Tabs: click or use the arrow keys. The address keeps the open tab, so it can be shared. */
+const tabs = [...document.querySelectorAll(".tab")];
+const nameOf = (tab) => tab.id.replace("tab-", "");
+function show(tab) {
+  tabs.forEach((t) => {
+    const on = t === tab;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  });
+}
+function open(tab) {
+  show(tab);
+  try { history.replaceState(null, "", "#" + nameOf(tab)); } catch (e) { /* some file previews block this */ }
+}
+const fromAddress = () => tabs.find((t) => nameOf(t) === location.hash.slice(1)) || tabs[0];
+tabs.forEach((t) => t.addEventListener("click", () => open(t)));
+document.querySelector(".tabs").addEventListener("keydown", (e) => {
+  const i = tabs.indexOf(document.activeElement), last = tabs.length - 1;
+  const to = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[e.key];
+  if (to === undefined) return;
+  e.preventDefault();
+  open(tabs[to]);
+  tabs[to].focus();
+});
+window.addEventListener("hashchange", () => show(fromAddress()));
+show(fromAddress());
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 A 6-week UX project: designing a simple way for a group on a trip to log shared costs as they happen, split them fairly, and settle up quickly, while keeping each person's spending private.
 
 **User group:** _TBD (friends / colleagues / family), and why_
-**Current week:** 1 · Context
+**Current week:** 2 · Research
 **Live page:** _TBD (GitHub Pages link)_
 
 ---
@@ -89,8 +89,8 @@ Full background: [brief.md](01-context/brief.md) · [project-context.md](01-cont
 
 | Week | Stage | Main file | Status |
 |---|---|---|---|
-| 1 | Context | [product-draft.md](01-context/product-draft.md) | ⬜ |
-| 2 | Research | [insights.md](02-research/insights.md) | ⬜ |
+| 1 | Context | [product-draft.md](01-context/product-draft.md) | 🟨 |
+| 2 | Research | [insights.md](02-research/insights.md) | 🟨 |
 | 3 | Define | [problem-brief.md](03-define/problem-brief.md) | ⬜ |
 | 4 | Ideate | [decision.md](04-ideate/decision.md) | ⬜ |
 | 5 | Prototype | [05-prototype/](05-prototype/index.html) | ⬜ |
@@ -107,7 +107,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ submitted
 
 | Data | Participants | ID | Summaries (pushed) | Raw files (local only) | Status |
 |---|---|---|---|---|---|
-| Interviews | 2–3 people who went on a group trip recently: at least one bookkeeper, one regular member | `P01`, `P02`… | `02-research/interviews/P0x.md` | `02-research/interviews/raw/` | In progress: P01 done (member, 2026-12-20) |
+| Interviews | 2–3 people who went on a group trip recently: at least one bookkeeper, one regular member | `P01`, `P02`… | `02-research/interviews/P0x.md` | `02-research/interviews/raw/` | 3 done: P01 (2026-12-20), P02 (2026-12-21), P03 (2026-12-22). All members who paid for some costs; no dedicated bookkeeper yet |
 | Usability tests | 3–5 people | `T01`, `T02`… | `06-test/sessions/T0x.md` | `06-test/sessions/raw/` | Not started |
 
 ### How it's used
