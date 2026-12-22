@@ -4,7 +4,7 @@ A 6-week UX project: designing a simple way for a group on a trip to log shared 
 
 **User group:** _TBD (friends / colleagues / family), and why_
 **Current week:** 2 · Research
-**Live page:** _TBD (GitHub Pages link)_
+**Live page:** [jiannn94.github.io/UX-Level-Up-Cost-Splitting-App](https://jiannn94.github.io/UX-Level-Up-Cost-Splitting-App/)
 
 ---
 
