@@ -16,6 +16,7 @@ ROUTER = r"""
 (() => {
   const pages = [...document.querySelectorAll(".page")];
   const menu = [...document.querySelectorAll(".side-nav a")];
+  const sections = document.querySelector(".site-header nav");  // Purpose and Journey, on Product intro only
   const remember = (key, how) => { try { history[how](null, "", "#" + key); } catch (e) { /* some file previews block this */ } };
 
   function showTab(tab) {
@@ -28,6 +29,7 @@ ROUTER = r"""
   }
   function showPage(page) {
     pages.forEach((p) => { p.hidden = p !== page; });
+    sections.hidden = page.dataset.page !== "home";
     const parent = page.dataset.parent;
     menu.forEach((a) => {
       if (a.getAttribute("href") === "#" + (parent || page.dataset.page)) a.setAttribute("aria-current", parent ? "true" : "page");

@@ -86,6 +86,7 @@ code { font-family: var(--mono); font-size: .9em; background: var(--surface); bo
   padding: 0 16px; border-radius: 8px; border: 1px solid var(--line);
   color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px;
 }
+.site-header .btn { margin-left: auto; }
 .btn:hover { background: var(--surface); }
 .btn svg { width: 18px; height: 18px; }
 
@@ -2348,6 +2349,7 @@ showWeek(HUB.currentWeek - 1);
 (() => {
   const pages = [...document.querySelectorAll(".page")];
   const menu = [...document.querySelectorAll(".side-nav a")];
+  const sections = document.querySelector(".site-header nav");  // Purpose and Journey, on Product intro only
   const remember = (key, how) => { try { history[how](null, "", "#" + key); } catch (e) { /* some file previews block this */ } };
 
   function showTab(tab) {
@@ -2360,6 +2362,7 @@ showWeek(HUB.currentWeek - 1);
   }
   function showPage(page) {
     pages.forEach((p) => { p.hidden = p !== page; });
+    sections.hidden = page.dataset.page !== "home";
     const parent = page.dataset.parent;
     menu.forEach((a) => {
       if (a.getAttribute("href") === "#" + (parent || page.dataset.page)) a.setAttribute("aria-current", parent ? "true" : "page");
