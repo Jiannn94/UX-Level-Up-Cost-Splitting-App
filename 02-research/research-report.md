@@ -325,7 +325,7 @@ A solution that needs the whole group to join has to be worth it for the least i
 
 ## Appendix · Quote index
 
-Transcripts are kept privately and aren't in this repo. "Line" is the line in the transcript file. The [full index](insights/quote-index.md) also covers quotes not used in an insight.
+The raw transcripts are kept privately. Versions with personal details hidden are on the [User interview page](../user-interview.html). "Line" is the line in the transcript file. The [full index](insights/quote-index.md) also covers quotes not used in an insight.
 
 | Code | Participant | Transcript | Line | Used in |
 |---|---|---|---|---|
