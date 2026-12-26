@@ -15,7 +15,7 @@ ROUTER = r"""
 /* Pages and tabs. An address can name a page (#context), a tab (#design-principles) or a section (#journey). */
 (() => {
   const pages = [...document.querySelectorAll(".page")];
-  const menu = [...document.querySelectorAll(".side-nav a")];
+  const menu = [...document.querySelectorAll(".side-nav a:not(.brand)")];  // the hub name is never highlighted
   const remember = (key, how) => { try { history[how](null, "", "#" + key); } catch (e) { /* some file previews block this */ } };
 
   function showTab(tab) {

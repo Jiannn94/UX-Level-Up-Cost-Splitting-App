@@ -399,7 +399,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <div class="layout">
 <nav class="side-nav" aria-label="Main menu">
   <ul class="side-nav-inner">
-    <li><a href="#home" class="brand" aria-current="page"><span class="brand-mark" aria-hidden="true"></span>Knowledge Hub</a></li>
+    <li><a href="#home" class="brand"><span class="brand-mark" aria-hidden="true"></span>Knowledge Hub</a></li>
+    <li><a href="#home" aria-current="page">Product intro</a></li>
     <li><a href="#context">Context</a></li>
     <li><a href="#research">Research</a></li>
   </ul>
@@ -2346,7 +2347,7 @@ showWeek(HUB.currentWeek - 1);
 /* Pages and tabs. An address can name a page (#context), a tab (#design-principles) or a section (#journey). */
 (() => {
   const pages = [...document.querySelectorAll(".page")];
-  const menu = [...document.querySelectorAll(".side-nav a")];
+  const menu = [...document.querySelectorAll(".side-nav a:not(.brand)")];  // the hub name is never highlighted
   const remember = (key, how) => { try { history[how](null, "", "#" + key); } catch (e) { /* some file previews block this */ } };
 
   function showTab(tab) {
