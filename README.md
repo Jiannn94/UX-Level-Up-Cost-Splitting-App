@@ -2,7 +2,7 @@
 
 A 6-week UX project: designing a simple way for a group on a trip to log shared costs as they happen, split them fairly, and settle up quickly, while keeping each person's spending private.
 
-**User group:** _TBD (friends / colleagues / family), and why_
+**User group:** friends (decided 2026-12-19). Why: `[to confirm]`
 **Current week:** 2 · Research
 **Live page:** [jiannn94.github.io/UX-Level-Up-Cost-Splitting-App](https://jiannn94.github.io/UX-Level-Up-Cost-Splitting-App/)
 
@@ -66,13 +66,14 @@ Full background: [brief.md](01-context/brief.md) · [project-context.md](01-cont
 - Every file starts with a `> Note:` explaining what goes in it. Replace the `_TBD_` placeholders.
 - When an earlier file turns out to be wrong, add a dated **Revised** section instead of deleting the original.
 - Research IDs and privacy rules are covered in [Research data](#4-research-data).
+- `all-pages.html` is built from the other pages. Don't edit it by hand: change the page itself, then run `python3 build-all-pages.py`.
 
 ### Folders
 
 | Folder | Week | What it's for | Key files | Done when |
 |---|---|---|---|---|
 | `01-context/` | 1 | Starting point: the brief and your first assumptions | `brief.md`, `project-context.md` (given, don't edit) · `product-draft.md` · `data-rules.md` | Draft and data rules written, repo pushed, live page works |
-| `02-research/` | 2 | Find out what really happens on group trips | `principles.md` → `business-question.md` → `research-questions.md` → `interview-guide.md` · `interviews/P01.md…` · `insights.md` | Every insight cites at least one `P0x` |
+| `02-research/` | 2 | Find out what really happens on group trips | `principles.md` → `business-question.md` → `research-questions.md` → `interview-guide.md` · `interviews/P01.md…` · `insights.md` + `insights/` (one file each) · `research-report.md` · `desk-research/` | Every insight cites at least one `P0x` |
 | `03-define/` | 3 | Turn insights into a clear problem | `persona.md` · `journey-map.md` · `opportunities.md` · `problem-brief.md` | Problem brief names the user, problem, evidence, scope and success |
 | `04-ideate/` | 4 | Explore broadly, then commit to one direction | `solutions.md` (3+) · `sketches/` (2 concepts with different assumptions) · `decision.md` · `user-flow.md` (5–7 screens) | Decision links back to insights; flow is buildable |
 | `05-prototype/` | 5 | Clickable flow in the browser | `index.html`, `styles.css`, `app.js` · `design-system.md` · `rules.md` | Whole flow works at `/05-prototype/` on the live site |
@@ -81,7 +82,9 @@ Full background: [brief.md](01-context/brief.md) · [project-context.md](01-cont
 
 **Root files:**
 - `CLAUDE.md`: context Claude reads every session.
-- `index.html`: the live page.
+- `index.html`: the live page's home. It links to `context.html` and `research.html`, which leads to `desk-research.html` and `user-interview.html`.
+- `hub.css`: the shared style for those pages.
+- `all-pages.html`: every page in one file, built by `build-all-pages.py`.
 - `.gitignore`: keeps private data off GitHub.
 - `.claude/`: your Week 1 skill and agent.
 
@@ -99,6 +102,14 @@ Full background: [brief.md](01-context/brief.md) · [project-context.md](01-cont
 
 Status: ⬜ not started · 🟨 in progress · ✅ submitted
 
+**Week 2 so far:** 8 interviews done, 12 draft insights and a draft [research report](02-research/research-report.md). Every insight cites at least one participant.
+
+**Still to do before Week 3:**
+
+- [ ] Check the insights and their ranking. They were drafted by AI and haven't been validated by the project owner.
+- [ ] Write the `_TBD_` parts of the report: why we did this research, how people were recruited, your decision, and what you noticed yourself.
+- [ ] Confirm whether P02 and P05 describe the same trip.
+
 ---
 
 ## 4. Research data
@@ -107,12 +118,12 @@ Status: ⬜ not started · 🟨 in progress · ✅ submitted
 
 | Data | Participants | ID | Summaries (pushed) | Raw files (local only) | Status |
 |---|---|---|---|---|---|
-| Interviews | 2–3 people who went on a group trip recently: at least one bookkeeper, one regular member | `P01`, `P02`… | `02-research/interviews/P0x.md` | `02-research/interviews/raw/` | 3 done: P01 (2026-12-20), P02 (2026-12-21), P03 (2026-12-22). All members who paid for some costs; no dedicated bookkeeper yet |
+| Interviews | Planned: 2–3 people who went on a group trip recently, with at least one bookkeeper and one regular member | `P01`, `P02`… | `02-research/interviews/P0x.md` | `02-research/interviews/raw/` | 8 done: P01–P08 (2026-12-19 to 2026-12-23), including bookkeepers (P05, P06) and regular members. Written summaries exist for P01–P03 only. All 8 have a short summary and anonymised transcript on the [User interview page](user-interview.html) |
 | Usability tests | 3–5 people | `T01`, `T02`… | `06-test/sessions/T0x.md` | `06-test/sessions/raw/` | Not started |
 
 ### How it's used
 
-- **Insights** in [insights.md](02-research/insights.md) and **findings** in [findings.md](06-test/findings.md) cite the IDs behind them, like `[P01, P03]`. Something backed by only one person is labelled weak.
+- **Insights** in [insights.md](02-research/insights.md) and **findings** in [findings.md](06-test/findings.md) cite the IDs behind them, like `[P01, P03]`. Something backed by only one person is labelled weak. Quotes are listed in [quote-index.md](02-research/insights/quote-index.md).
 - **The persona, journey map and opportunities** use only traits and pain points that can be traced to an ID.
 - **Contradictions** between participants are recorded, not smoothed over.
 
@@ -121,12 +132,13 @@ Status: ⬜ not started · 🟨 in progress · ✅ submitted
 Full rules are in [data-rules.md](01-context/data-rules.md). In short:
 
 - Participants are always referred to by ID, never by name.
-- Recordings, full transcripts and anything identifying stay in `raw/` folders, which Git ignores.
+- Recordings, raw transcripts and anything identifying stay in `raw/` folders, which Git ignores.
+- Interview transcripts are published on the live page only after names, ages, jobs, places and trip dates are hidden. `data-rules.md` doesn't cover this yet: it only mentions summaries `[to confirm]`.
 - No real names, phone numbers or bank details appear in any pushed file, including the prototype's sample data.
 
 ### Starting hypotheses (not yet validated)
 
-These come from the course context. They are assumptions for research to confirm or reject.
+These come from the course context. They are assumptions for research to confirm or reject. For what the interviews suggest so far, see [insights.md](02-research/insights.md#what-this-means-for-our-assumptions).
 
 | Current method | Possible strength | Possible weakness |
 |---|---|---|
