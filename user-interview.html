@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User interview · Group Trip Expense Splitting</title>
+<meta name="description" content="What we want to learn, how we ask, and what people who travel with friends have told us.">
+<!-- Note: Short summaries for stakeholders. The full versions are in 02-research/. Update this page when they change, and add each new interview from its anonymised summary.
+  This page is public: transcripts here must hide names, ages, jobs, home towns and destinations. Never paste a raw/ transcript as it is.
+  When you add an interview, update the count on the Transcripts tab. Link straight to a tab with #research-goals, #interview-guide, #transcripts or #research-report. Styles are in hub.css. -->
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="layout">
+<nav class="side-nav" aria-label="Main menu">
+  <ul class="side-nav-inner">
+    <li><a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"></span>Knowledge Hub</a></li>
+    <li><a href="context.html">Context</a></li>
+    <li><a href="research.html" aria-current="true">Research</a></li>
+  </ul>
+</nav>
+
+<div class="content">
+<header class="site-header">
+  <div class="wrap">
+    <nav aria-label="Sections">
+      <ul class="nav-links">
+        <li><a href="index.html#purpose">Purpose</a></li>
+        <li><a href="index.html#journey">Journey</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+      Repo<span class="sr-only"> on GitHub</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+    <div class="page-head">
+      <div class="wrap">
+        <nav class="crumb" aria-label="Breadcrumb"><a href="research.html"><span aria-hidden="true">←</span> Research</a></nav>
+        <h1>User interview</h1>
+        <p class="lede">What we want to learn, how we ask, and what people who travel with friends have told us.</p>
+      </div>
+    </div>
+
+    <div class="wrap tabbed">
+      <div class="tabs" role="tablist" aria-label="User interview">
+        <button class="tab" role="tab" id="tab-research-goals" aria-controls="panel-research-goals">Research goals</button>
+        <button class="tab" role="tab" id="tab-interview-guide" aria-controls="panel-interview-guide">Interview guide</button>
+        <button class="tab" role="tab" id="tab-transcripts" aria-controls="panel-transcripts">Transcripts <span class="badge doing">3 done</span></button>
+        <button class="tab" role="tab" id="tab-research-report" aria-controls="panel-research-report">Research report <span class="badge doing">Draft</span></button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-research-goals" aria-labelledby="tab-research-goals">
+        <h2>Research questions</h2>
+        <p class="lead">Five things we need to learn. The answers decide what the design has to cover.</p>
+        <ol class="grid grid-2">
+          <li class="card principle">
+            <span class="num" aria-hidden="true">1</span>
+            <div>
+              <h3>Visibility and privacy</h3>
+              <p>What do friends on a trip want the whole group to see, and what, if anything, do they want to keep to themselves?</p>
+            </div>
+          </li>
+          <li class="card principle">
+            <span class="num" aria-hidden="true">2</span>
+            <div>
+              <h3>Settling up</h3>
+              <p>What makes settling up hard: working out the amounts, asking for the money, waiting for it, or making the transfer?</p>
+            </div>
+          </li>
+          <li class="card principle">
+            <span class="num" aria-hidden="true">3</span>
+            <div>
+              <h3>Recording costs</h3>
+              <p>When, how and by whom are costs recorded during a trip, and which ones get forgotten?</p>
+            </div>
+          </li>
+          <li class="card principle">
+            <span class="num" aria-hidden="true">4</span>
+            <div>
+              <h3>How money moves</h3>
+              <p>How does money move on a friends' trip, and how does that shape what has to be tracked?</p>
+            </div>
+          </li>
+          <li class="card principle">
+            <span class="num" aria-hidden="true">5</span>
+            <div>
+              <h3>Deciding how to split</h3>
+              <p>How do friend groups decide how to split a cost, and when does a split feel unfair?</p>
+            </div>
+          </li>
+        </ol>
+        <p class="more"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/research-questions.md">Read the full research questions on GitHub</a></p>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-interview-guide" aria-labelledby="tab-interview-guide">
+        <h2>Interview guide</h2>
+        <p class="lead">24 questions, about 45–60 minutes. We ask about their last trip, not their opinions. Questions are in Vietnamese, as they're asked.</p>
+        <div class="accordion">
+          <details>
+            <summary>Warm-up <span class="count">Questions 1–4</span></summary>
+            <ol start="1" lang="vi">
+              <li>Bạn có thể giới thiệu chút cho mình về bản thân được không? (Tên tuổi cũng như công việc hiện giờ)</li>
+              <li>Gần đây bạn có đi du lịch với bạn bè không?</li>
+              <li>Trong chuyến đó, ai là người lo chuyện tiền nong?</li>
+              <li>Trong chuyến đó, bạn trả tiền bằng gì là chính: tiền mặt, chuyển khoản, quét mã QR, thẻ hay ví điện tử?</li>
+            </ol>
+          </details>
+          <details>
+            <summary>Before the trip <span class="count">Question 5</span></summary>
+            <ol start="5" lang="vi">
+              <li>Kể lại chuyến gần nhất, từ lúc cả nhóm lên kế hoạch. Trước khi đi, nhóm có bàn chuyện tiền không? Bàn thế nào?</li>
+            </ol>
+          </details>
+          <details>
+            <summary>During the trip: recording costs <span class="count">Questions 6–7</span></summary>
+            <ol start="6" lang="vi">
+              <li>Trong chuyến đi, mỗi lần có ai trả tiền thì chuyện gì xảy ra tiếp theo?</li>
+              <li><span class="who" lang="en">Bookkeeper</span> Có lúc nào bạn trả tiền mà không ghi được ngay không? Lúc đó bạn đang làm gì?</li>
+            </ol>
+          </details>
+          <details>
+            <summary>During the trip: splitting <span class="count">Questions 8–9</span></summary>
+            <ol start="8" lang="vi">
+              <li>Kể về một bữa ăn hay hoạt động mà mỗi người dùng khác nhau, ví dụ người gọi nhiều, người không đi. Lần đó chia thế nào?</li>
+              <li>Trong chuyến, có ai bao cả nhóm hay bao một người không? Chuyện đó diễn ra thế nào?</li>
+            </ol>
+          </details>
+          <details>
+            <summary>After the trip: settling up <span class="count">Questions 10–13</span></summary>
+            <ol start="10" lang="vi">
+              <li>Khi về, nhóm tính tiền thế nào? Kể lại từ lúc bắt đầu tính đến khi người cuối cùng trả xong.</li>
+              <li><span class="who" lang="en">Bookkeeper</span> Bạn nhắc mọi người trả tiền thế nào? Bạn nhắn gì?</li>
+              <li><span class="who" lang="en">Member</span> Bạn biết mình phải trả bao nhiêu từ đâu? Bạn trả sau bao lâu?</li>
+              <li>Kết quả chia tiền lần đó có làm ai không vui không? Chuyện gì xảy ra?</li>
+            </ol>
+          </details>
+          <details>
+            <summary>Tools tried and dropped <span class="count">Question 14</span></summary>
+            <ol start="14" lang="vi">
+              <li>Nhóm bạn đã từng thử cách nào khác để ghi hay chia tiền chưa, ví dụ một app, một file, hay một cách khác?</li>
+            </ol>
+          </details>
+          <details>
+            <summary>Privacy <span class="count">Questions 15–18</span></summary>
+            <ol start="15" lang="vi">
+              <li>Có lần nào có người trong nhóm nhìn thấy, hoặc hỏi về, khoản bạn đã chi không? Chuyện đó diễn ra như nào?</li>
+              <li>Có khoản nào bạn chọn không đưa vào phần chia chung, hoặc không muốn cả nhóm biết không? Vì sao?</li>
+              <li>Bạn có muốn xem chi tiết từng khoản của cả nhóm không, hay chỉ cần biết mình phải trả bao nhiêu? Lần đó bạn có xem không?</li>
+              <li><span class="who" lang="en">Member</span> Có lúc nào bạn thắc mắc về con số người giữ sổ đưa ra không? Bạn làm gì?<br><span class="who" lang="en">Bookkeeper</span> Có ai từng hỏi lại hay nghi ngờ con số bạn tính không? Lúc đó thế nào?</li>
+            </ol>
+          </details>
+          <details>
+            <summary>Wrap-up <span class="count">Questions 19–21</span></summary>
+            <ol start="19" lang="vi">
+              <li>Nếu bạn có một chuyến đi mới với nhóm bạn thân, có điều gì bạn muốn làm khác khi chia tiền với các thành viên trong nhóm không?</li>
+              <li>Có điều gì về chuyện chia tiền mà mình chưa hỏi nhưng bạn nghĩ là quan trọng không?</li>
+              <li>Bạn có biết ai vừa đi chơi nhóm gần đây và có thể nói chuyện với mình không?</li>
+            </ol>
+          </details>
+          <details>
+            <summary>AI in a cost-splitting app <span class="count">Questions 22–24</span></summary>
+            <ol start="22" lang="vi">
+              <li>Bạn nghĩ sao nếu một app chia tiền có dùng AI, ví dụ bạn chụp hóa đơn và AI tự đọc rồi ghi lại các khoản chi giúp bạn?</li>
+              <li>Nếu AI có thể theo dõi vị trí của bạn và nhắc bạn ghi lại khoản chi khi bạn đến một nơi, ví dụ nhà hàng hay quán cà phê, bạn thấy thế nào?</li>
+              <li>Trong trường hợp này, bạn thấy thoải mái chia sẻ những thông tin nào với AI? Thông tin nào thì bạn không muốn chia sẻ?</li>
+            </ol>
+          </details>
+        </div>
+        <p class="more"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/interview-guide.md">See the full guide with follow-up questions on GitHub</a></p>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-transcripts" aria-labelledby="tab-transcripts">
+        <h2>Interviews</h2>
+        <p class="lead">A summary and transcript for each person. Names, ages, jobs and places are hidden to protect participants.</p>
+        <article class="card interview">
+          <h3>P01</h3>
+          <p class="profile">Member who paid the largest cost · colleagues who are close friends · 5 people · 3-day beach trip</p>
+          <dl class="facts">
+            <div><dt>Before the trip</dt><dd>Nobody collected money up front. The group agreed that the two interns would pay a smaller share.</dd></div>
+            <div><dt>Recording costs</dt><dd>Whoever paid logged it in Tricount, usually at the end of the day. Ride costs were only added up at the end of the trip.</dd></div>
+            <div><dt>Splitting</dt><dd>Individual dishes went to the person who ordered them; shared dishes followed the agreed split. Anyone who skipped something was left out of that cost.</dd></div>
+            <div><dt>Settling up</dt><dd>The app worked out who pays whom, but people paid by bank transfer and still asked each other for QR codes. Most paid within 1–3 days; one took about 7–10.</dd></div>
+            <div><dt>Privacy</dt><dd>P01 looked at the full list of expenses. Seeing only their own wouldn't have changed much, because everyone shared every cost.</dd></div>
+            <div><dt>AI</dt><dd>Scanning receipts sounded useful. Location tracking felt intrusive, and they didn't want AI to read bank account numbers.</dd></div>
+          </dl>
+          <details class="transcript">
+            <summary>P01 transcript <span class="count">In Vietnamese, 73 turns</span></summary>
+            <dl>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Ok chưa? Mình nói to lên nhá.</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Ok.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Cảm ơn [tên] đã dành thời gian tham gia phỏng vấn. Hiện tại thì mình đang làm một dự án phát triển ứng dụng chia tiền khi các nhóm bạn đi du lịch. Mình muốn hiểu hơn về trải nghiệm chia tiền khi bạn đi du lịch cùng bạn bè và cách cả nhóm thanh toán. Ở đây sẽ không có câu trả lời đúng hay sai, mình chỉ muốn ghi nhận trải nghiệm của bạn để phát triển sản phẩm tốt hơn. Trước khi bắt đầu, bạn có đồng ý cho mình ghi âm không? Sẽ chỉ có mình nghe và thông tin cá nhân của bạn cũng sẽ được ẩn danh.</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Ok.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Giờ mình bắt đầu nhá. Đầu tiên, [tên] có thể giới thiệu một chút về bản thân được không?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Mình [tuổi]. Kinh nghiệm làm việc thì liên quan chủ yếu đến [lĩnh vực]. Công việc gần đây nhất là làm [nghề nghiệp].</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">À ok. Gần đây bạn có đi du lịch với bạn bè không? Nhóm đi mấy người, đi khoảng tầm mấy ngày và đi đâu?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Lần gần đây nhất là hồi đầu hoặc giữa tháng. Tính cả mình là 5 người, đi [địa điểm] 3 ngày.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Nhóm này mọi người quen nhau thế nào và thân thiết ra sao?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Cả nhóm là cùng một team ở công ty. Bình thường chơi với nhau khá thân nên rủ nhau đi chơi.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Trong chuyến đi đó, mọi người lo chuyện tiền nom ra sao? Có ai chuyên ghi chép hoặc trả tiền nhiều nhất không?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Chuyến đó mình đứng ra đặt phòng nên tiền phòng là nhiều nhất. Trong chuyến đi thường có một bạn đứng ra trả tiền trước cho các bữa ăn chính. Những khoản lặt vặt như mua nước đồ này nọ thì tùy, lúc người này người kia trả. Nhóm mình dùng app tên là Tricount trên điện thoại. Thường cuối ngày, ai đã ứng tiền ra trước sẽ điền khoản đó vào app. App có chức năng chia cho những ai và mỗi người phải trả bao nhiêu phần của từng khoản.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Từ lúc lên kế hoạch, mọi người có bàn trước về chuyện chia tiền như thế nào không?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Trong nhóm có 2 bạn intern. Mình và 2 bạn nhân viên chính thức full-time còn lại có thống nhất trước là khi chia tiền thì phần của 2 bạn intern sẽ ít hơn.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Mọi người có ai gom tiền trước không?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Không.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Sau chuyến đi thì mọi người chia tiền như thế nào?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Nhóm có group trên Zalo. Mọi người đều biết các khoản được đưa lên Tricount nên chủ yếu không ai phải nhắc ai trả tiền. Như mình trả tiền phòng khoản to nhất, có bạn intern chưa có tiền ngay phải chờ có lương mới trả được. Cuối chuyến mình chỉ nói các khoản mình đã đưa lên app.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Cuối chuyến [tên] có dư tiền hay phải trả thêm cho các bạn khác?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Tiền phòng là khoản nhiều nhất rồi nên mình không phải trả ai cả.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Trong chuyến đi, mỗi lần trả tiền mọi người có ghi lại ngay không?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Thường cuối ngày nếu nhớ ra thì mọi người ghi vào luôn, không thì nhắc nhau. Có một bạn chuyên gọi Grab cho cả nhóm thì tiền Grab bạn ấy để đến cuối chuyến cộng tổng lại rồi mới đưa lên app.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Có trường hợp nào quên hoặc mãi sau mới nhớ ra để ghi lại không? Lúc không ghi lại được thường là mọi người đang làm gì?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Thường là nói chuyện rồi chơi nên không nghĩ đến việc đưa lên app. Ví dụ ăn uống ngồi nói chuyện lai rai kéo dài nên phải sau mới ghi lên app được.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Nếu tham gia hoạt động/ăn uống mà có người gọi nhiều, người gọi ít hoặc có người không đi thì chia thế nào?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Vấn đề gọi nhiều gọi ít nhóm mình không để ý. Bữa nào từng người gọi món riêng thì người trả tiền giữ bill lại rồi điền lên app đúng theo khoản từng món. Nếu gọi món chung thì chia đều theo tỷ lệ (2 bạn intern ít hơn). Người nào không ăn thì khi điền vào app bỏ không tích tên người đó.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Có trường hợp nào mọi người quên ai ăn món nào không?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Không.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Có trường hợp nào bao lẫn nhau không và có ghi vào app không?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Có. Ví dụ ngồi ở bờ biển chờ check-in khách sạn có mua nước dừa, cà phê thì có bạn đứng ra bao. Vẫn ghi vào app vì không phải bao cả nhóm mà chỉ bao riêng một người, ghi vào để chia cho những người còn lại.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Sau khi các khoản chốt trên app thì tính tiền và trao đổi với nhau thế nào?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Mỗi lần ghi khoản mới app tự động tính. App tự tối ưu để số lần chuyển khoản giữa các thành viên là ít nhất (ví dụ A nợ B, B nợ C thì app tính cho A chuyển thẳng C).</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Mọi người thông báo và trả tiền cho nhau thế nào?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Trong chuyến đi mọi người tự theo dõi trên Tricount. Sau chuyến đi thông báo lên group Zalo là các khoản đã ghi xong. Trả tiền bằng cách chuyển khoản, hỏi mã QR/thông tin ngân hàng.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Phương thức trả tiền không liên kết trực tiếp với app Tricount đúng không?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Đúng rồi, app không liên kết ngân hàng, chỉ có tính năng cho up ảnh mã QR lên.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Sau khi biết số tiền, thường mất bao lâu mọi người trả hết?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Thường 1-3 ngày. Trừ bạn intern không đủ tiền ngay thì đợi tầm 1 tuần - 10 ngày có lương mới trả.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">[tên] có khoản nào bỏ qua không đòi nữa không?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Chuyến này thì không.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">[tên] có kiểm tra lại các chi tiêu trong app không?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Mỗi lần có khoản mới mình đều vào xem.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Kết quả chia tiền cuối chuyến có làm mọi người hài lòng không?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Có.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Ngoài đồng nghiệp ra, [tên] có đi du lịch với ai nữa không?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Hồi xưa hay đi với gia đình.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Lúc đó có chia tiền không?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Hồi xưa chưa biết app thì làm thủ công bằng Excel. Cuối chuyến mới ngồi máy tính điền các khoản chứ không điền ngay trong chuyến đi được.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">[tên] thấy dùng Excel thế nào, có tiện không?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Dùng Excel cũng tiện, có công thức tính toán. Cái không tiện nhất là phải mở laptop chứ không dùng ngay trên điện thoại được. Lần cuối dùng Excel chắc khoảng 2 năm trước.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">So với app Tricount thì cái nào ok hơn?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">App trên điện thoại ok hơn. Dùng Excel cuối chuyến mới làm nên trong chuyến đi cứ phải ghi nốt hoặc giữ hóa đơn khá rườm rà. Dùng app ghi được ngay trên điện thoại.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Trong chuyến đi vừa rồi có ai thắc mắc về khoản bạn chi không? Có khoản nào bạn không muốn đưa vào chia chung không? Bạn có xem chi tiết từng khoản của cả nhóm không hay chỉ xem khoản liên quan tới mình?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Có xem chi tiết từng khoản. Mở nhóm trên app ra là thấy danh sách tất cả các khoản nhóm đã chi.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">[tên] thấy sao nếu app chỉ hiển thị những khoản liên quan đến bạn?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Cũng không khác gì mấy. Vì chuyến vừa rồi mọi thứ đều chia cho tất cả mọi người nên khoản nào cũng có phần mình.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Thời gian tới nếu đi chuyến mới, bạn có muốn làm gì khác về việc chia tiền không?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Không nghĩ ra được cái gì.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Nếu ứng dụng dùng AI, ví dụ chụp hóa đơn AI tự đọc và ghi lại khoản chi thì bạn thấy sao?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Trước bạn trong nhóm cũng nhắc đến, có tính năng đó thì tiện, đỡ phải điền tay từng khoản.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Nếu AI theo dõi vị trí GPS 24/7 để nhắc bạn ghi lại khoản chi theo địa điểm đã đi thì bạn thấy sao?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Nghe hơi intrusive (xâm phạm). Không phải đi đến đâu cũng chi tiêu. Nếu lúc nào app cũng truy cập vị trí 24/7 thì thấy không hay, có cảm giác bị xâm phạm.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Trong trường hợp này, bạn thoải mái chia sẻ thông tin gì với AI và không muốn chia sẻ gì?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Thông tin cá nhân và vị trí thì không muốn chia sẻ.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Còn tài khoản ngân hàng thì sao?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Liên kết được với app thì tốt, nhưng nếu AI đọc được số tài khoản hay gì đó thì không muốn.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Mọi người hay dùng tiền mặt hay chuyển khoản/thẻ khi đi du lịch?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Mình hay dùng credit card, các bạn khác thì chuyển khoản hoặc credit card.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">[tên] thấy trải nghiệm dùng app Tricount thế nào?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Khá dễ dùng, không bắt tạo tài khoản. Chỉ cần 1 bạn tạo nhóm rồi gửi link qua Zalo, mọi người bấm vào link là tham gia được luôn.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Có điểm nào ở app mà bạn nghĩ nên khắc phục để trải nghiệm tốt hơn không?</dd></div>
+              <div class="turn them"><dt>P01</dt><dd lang="vi">Liên kết với tài khoản ngân hàng để chuyển tiền trực tiếp trong app luôn, đỡ phải hỏi nhau mã QR. Mặc dù app có cho up ảnh QR nhưng nhiều khi mọi người không để ý nên vẫn phải hỏi.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Cảm ơn [tên] đã tham gia buổi phỏng vấn hôm nay!</dd></div>
+            </dl>
+          </details>
+          <p class="more"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/interviews/P01.md">Read the full P01 summary on GitHub</a></p>
+        </article>
+        <article class="card interview">
+          <h3>P02</h3>
+          <p class="profile">Member; people took turns paying · close friends · 3 people · 6-day trip abroad</p>
+          <dl class="facts">
+            <div><dt>Before the trip</dt><dd>The group agreed to record every cost in a splitting app. One person with a credit card paid for the hotel and other large costs.</dd></div>
+            <div><dt>Recording costs</dt><dd>P02 saved each cost in their phone's notes straight after paying, then added one entry a day to Splitwise because of the free plan's daily limit.</dd></div>
+            <div><dt>Splitting</dt><dd>Almost everything was split equally. On other nights out, P02 often pays more than their share and says nothing.</dd></div>
+            <div><dt>Settling up</dt><dd>Splitwise showed who owed whom, and people paid by bank transfer, usually within a week. Nobody had to be chased.</dd></div>
+            <div><dt>Privacy</dt><dd>P02 trusts the others and only glances over the entries, but still wants to see every cost.</dd></div>
+            <div><dt>AI</dt><dd>Scanning receipts sounded super convenient, though they worried about card or bank details in the photo. Location tracking felt like too much.</dd></div>
+          </dl>
+          <details class="transcript">
+            <summary>P02 transcript <span class="count">In Vietnamese, 70 turns</span></summary>
+            <dl>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Đầu tiên, cảm ơn chị đã dành thời gian tham gia phỏng vấn. Hiện tại em đang làm dự án phát triển app chia tiền khi đi du lịch theo nhóm. Em muốn hiểu hơn về trải nghiệm chia tiền khi chị đi du lịch cùng bạn bè cũng như cách nhóm thanh toán. Ở đây không có câu trả lời đúng hay sai, em chỉ muốn ghi nhận trải nghiệm của chị để phát triển sản phẩm tốt hơn. Trước khi bắt đầu, chị có đồng ý cho em ghi âm không? Cuộc phỏng vấn này chỉ có em nghe và thông tin cá nhân của chị sẽ được ẩn danh.</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Ok em, không thành vấn đề nha.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Em xin phép bắt đầu cuộc phỏng vấn. Đầu tiên chị có thể giới thiệu qua về bản thân được không?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Chị tên là [tên], sinh năm [năm sinh]. Chị cũng đã sử dụng một vài app chia tiền khi đi du lịch rồi.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Gần đây chị có đi du lịch với bạn bè không?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Lần đi du lịch gần đây nhất của chị có dùng app chia tiền là đi [địa điểm].</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Chị đi mấy người và chuyến đi kéo dài mấy ngày ạ?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Bọn chị đi 6 ngày và nhóm có 3 người.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Nhóm mình quen nhau thế nào và có thân lắm không ạ?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Bọn chị khá thân thiết nên mới đi du lịch xa với nhau được.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Trong chuyến đi đó, mọi người phân chia chuyện tiền bạc như thế nào?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Thường người nào tiện có tiền mặt nhất thì sẽ trả và thay phiên nhau, vì mỗi người chỉ mang theo một lượng tiền mặt nhất định. Bọn chị làm như vậy.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Thế lúc mọi người đặt khách sạn các thứ thì sao ạ?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Đặt khách sạn thì bọn chị để cho một người trả trước bằng thẻ tín dụng. Tất cả những khoản phải trả tiền lớn và đặt trước thì sẽ nhờ người có thẻ tín dụng trả trước.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Trước khi đi, nhóm có bàn chuyện chia tiền các thứ không, như là có cần gom tiền trước không?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Trước khi đi, bọn chị chỉ thống nhất là dùng app chia tiền để lưu lại tất cả khoản chi tiêu. Ai tiện có tiền mặt lúc đó thì trả, rồi cuối ngày tổng hợp thông tin lại và nạp lên app.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Trong chuyến đi, mỗi lần có người trả tiền thì mọi người ghi lại ở app nào và bắt đầu ghi từ lúc nào?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Khi ai đó trả tiền thì phải tự lưu thông tin đó vào phần Notes riêng trên điện thoại. Vì các app chia tiền bọn chị dùng hiện tại bị hạn chế, phải mua membership mới được nạp thông tin thoải mái trong ngày. Dùng bản free thì mỗi ngày chỉ được log khoảng 5 lần/thành viên rồi phải chờ 24 tiếng sau mới log tiếp được. Nên chị thường ghi hết vào Notes điện thoại, cuối ngày tổng hợp lại thành một khoản chung rồi nạp vào app một lần cho toàn bộ chi tiêu ngày đó.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Lúc đó chị dùng app gì ạ?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">App chị dùng là... Splitwise. Đây là app chị dùng nhiều năm rồi. Dù biết hiện có nhiều app khác free và tiện hơn nhưng chị vẫn dùng Splitwise như một thói quen và giao diện khá dễ sử dụng.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Có khoản nào chị quên hoặc mãi sau mới nhớ ra để điền lại không?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Thường chị không quên vì vừa trả tiền xong là chị rút điện thoại ra lưu vào phần Notes ngay lập tức.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Bình thường chị sẽ note lại một khoản chi tiêu như thế nào?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Chị ghi tên khoản chi tiêu là cho việc gì: mua vé xe quýt, taxi hay tiền ăn. Ăn thì chị ghi tên quán, taxi thì ghi điểm đi điểm đến để phân biệt.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Tiền chị ghi là theo tỷ giá [địa điểm] hay Việt Nam Đồng?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Chị ghi theo tiền tệ của nước chị đi du lịch ([địa điểm]). Khi nạp vào app cũng nạp tiền tệ nước đó rồi dùng chức năng của app để chuyển đổi về tiền Việt.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Nếu có bữa ăn hay hoạt động mà mỗi người dùng khác nhau (người gọi 1 món, người gọi 2 món) thì chia thế nào?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Vì nhóm chị ít người nên hầu như chia đều hết. Trừ khi có người không ăn gì, chỉ ngồi uống ly nước thì mới tính riêng. Còn lại 99% là chia đều.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Có bao giờ chị thấy mình trả nhiều hơn nhưng không nói gì không?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Trường hợp đó có chứ. Ví dụ như đi club với bạn, chị thường phải trả nhiều hơn so với số tiền thực tế sử dụng, thậm chí rất nhiều. Nhưng vì lý do tế nhị khi socialize nên chị thường bỏ qua chứ không nói gì.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Khi dùng Splitwise, chị thấy có điểm nào app nên khắc phục không?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Ngày xưa dùng chị không có gì phàn nàn vì hoàn toàn miễn phí, đơn giản. Bây giờ chị tính rời Splitwise vì không muốn trả tiền cho app mà một năm chỉ dùng vài lần. Ngoài điểm đó ra thì tính năng và giao diện của nó rất dễ dùng, thân thiện.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Chị đã thử các app khác chưa?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Chị chưa, Splitwise vẫn là app duy nhất chị dùng.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Trong chuyến đi có khi nào có người bao cả nhóm hoặc bao một người không?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Có chứ. Thỉnh thoảng chị ngẫu hứng khao mọi người như ở quán cà phê không quá đắt, trả tiền xong thì chị bỏ qua luôn chứ không ghi vào app.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Kết thúc chuyến đi, nhóm tính tiền thế nào, ai tính và mất bao lâu để chốt?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Rất ngắn gọn vì lúc đi đã ghi cẩn thận rồi. Khi tính tiền chỉ cần dùng tính năng của app để chia đều đầu người bằng tiền [địa điểm], rồi dùng app đổi ra tiền Việt và chuyển khoản cho nhau.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Splitwise không cho liên kết ngân hàng đúng không?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Đúng rồi, phải tự chuyển khoản bằng tài khoản ngân hàng cá nhân.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Trong trường hợp này mọi người trao đổi thế nào để biết phải chuyển bao nhiêu tiền?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">App chia ra rõ ai nợ ai bao nhiêu tiền nên tin tưởng 100% vào app chứ không tính toán lại. Sau đó vì có sẵn số tài khoản của nhau nên cứ thế chuyển khoản trực tiếp.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Mất bao lâu thì mọi người trả hết tiền, có ai trả muộn không?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Thường trả hết trong vòng 1 tuần. Chị chỉ đi du lịch với người quen thân hiểu tính cách nên không gặp phải việc bị trễ hay phải đòi tiền.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Kết quả chia tiền chuyến đó không ai có vấn đề gì đúng không?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Đúng rồi, mọi thứ rất suôn sẻ.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Trước khi dùng Splitwise, chị từng thử cách khác để ghi chia tiền chưa?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Trước đó thì phải ghi bằng tay vào Notes cá nhân. Cuối chuyến đi ngồi lại tổng hợp ai trả bao nhiêu rồi tự tính nhẩm bằng tay.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Chị có dùng thử Excel chưa?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Chị không biết dùng Excel nên chưa bao giờ nghĩ đến.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Hồi dùng Notes ghi tay chị thấy có vấn đề gì không?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Chị rất ngại đoạn cuối phải ngồi lại tổng kết và chia vì chị không giỏi toán, chỉ tính được phần của mình còn lại phải nhờ mọi người tính giúp.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Khi dùng Splitwise chị có coi lại tất cả các khoản mọi người nhập vào app không?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Chị chỉ nhìn qua thôi vì tin tưởng mọi người, không nghĩ đến chuyện mọi người nhập sai.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Chị có muốn chế độ chỉ xem những khoản liên quan đến đúng bản thân mình không?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Có tính năng đó cũng được, nhưng đi chung chị vẫn muốn nhìn thấy tất cả vì sợ có những khoản tưởng không liên quan mà lại liên quan. Splitwise có điểm hay là dù đi nhóm đông vẫn log được khoản riêng giữa 2 người và nó hiển thị rõ ràng. Như vậy là đủ rồi, không cần tách riêng một view khác.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Chị có hay dùng AI không?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Chị hoàn toàn không dùng AI trừ trường hợp bất khả kháng, vì công việc không yêu cầu.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Sắp tới nếu có chuyến đi với bạn thân, chị muốn thay đổi gì về việc chia tiền?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Chị muốn tìm app khác không bắt đăng ký membership để log chi tiêu liên tục thoải mái mà không cần thông qua Notes điện thoại nữa. Ngoài ra chị muốn mỗi ngày giao cho một người đứng ra trả tiền để tránh bị nhầm lẫn.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Nếu app có tính năng AI cho phép chụp hóa đơn rồi AI tự đọc số tiền và ghi lại chi tiêu thì chị thấy sao?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Thế thì siêu tiện luôn! Với công nghệ AI bây giờ chị nghĩ làm được, nếu có thì rất tuyệt.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Còn nếu AI track vị trí (khi được cho phép) rồi cuối ngày nhắc nhở các điểm đã dừng để ghi lại tiền thì sao?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Nếu chỉ dừng lại không mua gì mà cũng báo thì nhiều notification quá, thấy hơi thừa. Ý tưởng chụp hóa đơn là đủ rồi, chứ theo dõi định vị từng phút từng giây thì hơi nhiều đối với chị.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Chị có an tâm khi chia sẻ location cho AI không?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Chị không vấn đề lắm nhưng sẽ có cảm giác không thích. Chị là người khá old-school nên không thích bị công nghệ theo dõi quanh mình.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Thông tin nào chị thoải mái chia sẻ và thông tin nào không?</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Vị trí thời gian thực (location immediately) thì chị không muốn chia sẻ. Còn ảnh chụp hóa đơn thì ok. Tuy nhiên chị hơi lo là chụp hóa đơn lên liệu có bị lộ thông tin liên quẹt thẻ hay tài khoản ngân hàng đính kèm không.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Cảm ơn chị rất nhiều đã tham gia buổi phỏng vấn hôm nay, em đã thu thập đủ thông tin cần thiết để phát triển sản phẩm tốt hơn.</dd></div>
+              <div class="turn them"><dt>P02</dt><dd lang="vi">Ok em, cảm ơn em!</dd></div>
+            </dl>
+          </details>
+          <p class="more"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/interviews/P02.md">Read the full P02 summary on GitHub</a></p>
+        </article>
+        <article class="card interview">
+          <h3>P03</h3>
+          <p class="profile">Member who paid up front for the room and transport · friends who used to work together · 3 people · 3-day trip in Vietnam</p>
+          <dl class="facts">
+            <div><dt>Before the trip</dt><dd>The group made a rough estimate and didn't pool money.</dd></div>
+            <div><dt>Recording costs</dt><dd>Nothing was logged. P03 only kept the bill or email for the room and transport.</dd></div>
+            <div><dt>Splitting</dt><dd>Meals were split from the bill at the table. P03 let small ride costs go.</dd></div>
+            <div><dt>Settling up</dt><dd>Meals were paid back on the spot, and the room and transport after check-in, all by bank transfer. P03 has never had to chase anyone, but would find it a bit awkward to remind a friend twice.</dd></div>
+            <div><dt>Privacy</dt><dd>P03 sees nothing sensitive in a bill. On an older company trip, they only looked over the shared costs quickly.</dd></div>
+            <div><dt>AI</dt><dd>Already uses ChatGPT to split restaurant bills, and is fine with location reminders. Would rather open their banking app from a link than connect an account.</dd></div>
+          </dl>
+          <details class="transcript">
+            <summary>P03 transcript <span class="count">In Vietnamese, 82 turns</span></summary>
+            <dl>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Ok, giờ chị bắt đầu nha.</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Dạ.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Hôm nay cảm ơn [tên] đã dành thời gian tham gia phỏng vấn. Hiện tại thì chị đang làm một dự án phát triển app chia tiền khi du lịch theo nhóm bạn. Chị muốn hiểu hơn về trải nghiệm chia tiền của em khi mà đi du lịch cùng bạn bè với cả cách cả nhóm thanh toán. Ở đây sẽ không có câu trả lời đúng hay sai. Chị chỉ muốn tìm hiểu thu thập thêm về cái tình huống và ghi nhận trải nghiệm của em để phát triển sản phẩm tốt hơn. Trước khi bắt đầu, em có đồng ý cho chị ghi âm không?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Ok. Dạ dạ, ok.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Ghi âm thì sẽ chỉ có mình chị nghe thôi và các thông tin cá nhân về em cũng sẽ được ẩn danh. Nếu mà em ok thì giờ chị sẽ bắt đầu. Đầu tiên em có thể giới thiệu chút cho chị về bản thân được không?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Dạ, em là [tên], hiện tại em [tuổi]. Em đang làm [nghề nghiệp], em đang sống ở [nơi ở].</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Bình thường em có hay đi du lịch với bạn bè không?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Cũng không thường xuyên lắm, chắc tầm khoảng 1 năm một lần thôi. Đi du lịch kiểu ngoài [nơi ở] này kia thì tầm khoảng 1 năm một lần.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Thế em có thể nói cho chị thêm về lần trước mà em đi du lịch với bạn bè không? Nhóm có mấy người, mọi người đi đâu và đi bao nhiêu ngày?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Gần nhất là cách đây khoảng hai tuần thì nhóm em đi ba người. Đi 3 ngày 2 đêm vào cuối tuần từ thứ Sáu đến Chủ nhật. Đi [địa điểm] ạ.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Nhóm này thì mọi người quen như thế nào và mọi người thân ở mức độ nào?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Nhóm này là mấy bạn ở công ty cũ của em trước kia. Mọi người quen tầm khoảng được 4 năm rồi, cũng khá thân. Hồi trước ở công ty cũ ngoài làm việc chung thì cũng có đi chơi với nhau, rồi cũng hay nói chuyện, cũng khá là thân.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Trong chuyến đi đấy thì bình thường có ai là người lo chuyện tiền nông là chính không?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Cũng không hẳn là sẽ có một người lo hết chuyện tiền nông mà thường ví dụ ai tiện cái gì thì sẽ lo cái đó. Ví dụ như lần vừa rồi đi [địa điểm], chuyện đặt phòng thì em sẽ là người đặt phòng. Em sẽ đứng ra ứng tiền trước để đặt phòng, sau đó mọi người chuyển lại cho em. Hoặc ví dụ đi ăn hay gì đó thì sẽ tùy thôi, ai tiện thì trả xong rồi sẽ chia lại trực tiếp cái khoản đó. Cho nên sẽ tùy cái chứ không hẳn có một người chịu trách nhiệm hết cái vấn đề tiền bạc.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Ok. Thế trong chuyến đi đấy thì mọi người trả tiền bằng các phương thức nào?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">100% là chuyển khoản luôn á.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Trước giờ em có bao giờ đi nước ngoài cùng với bạn bè không?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Đi ở nước ngoài cũng có ạ.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Bình thường nếu mà đi nước ngoài thì em sẽ trả bằng hình thức gì?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Nếu mà nói đi với bạn đi nước ngoài thì nó hơi lâu rồi, cách đây cũng khoảng 4–5 năm rồi. Lần đó đi [địa điểm] thì lúc đó không có xài ngân hàng được nên tụi em đổi ra tiền [địa điểm] xong rồi xài tiền mặt trả cho nhau.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Ok. Quay lại chuyến đi [địa điểm] đấy, lúc mà mọi người lên kế hoạch thì mọi người bàn với nhau về chuyện tiền nông ra sao?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Nhóm của em thì sẽ chỉ ước chừng lúc đầu thôi. Tức là nhắm đi 3 ngày 2 đêm [địa điểm] thì sẽ khoảng tầm này tiền, chứ cũng không có lên kế hoạch cho chi tiêu, cũng nhắm nhắm thôi. Đặt phòng tầm đó, xong rồi bên [địa điểm] sẽ ghé quán này quán này đi chỗ này thì ước chừng khoảng bao nhiêu cho từng cái chi phí như vậy thôi.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Thế ở đây là mọi người có kiểu gom tiền trước với nhau không? Hay là cứ đến đấy bắt đầu tiêu thì mọi người giữ thông tin thôi?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Ý chị là giống như kiểu góp quỹ trước rồi lấy ra chi tiêu đúng không? Dạ không, không có góp quỹ nào hết. Giống như nãy em nói, tới cái chi phí nào thì ai đứng ra trả tiện thì thanh toán trước thôi rồi mọi người chia lại sau chứ sẽ không đóng một cái quỹ chung như vậy.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Ok. Vậy trong chuyến đi, mỗi lần có người trả tiền thì bọn em quyết định lúc nào để ghi lại khoản đấy? Em sẽ ghi lại ngay sau khi vừa trả hay chờ đến cuối ngày gom lại một thể?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Trong chuyến đi [địa điểm] gần nhất thì tụi em chỉ có hai trường hợp thôi. Thứ nhất là mấy khoản cần phải đặt trước như tiền phòng hoặc tiền xe thì em sẽ thanh toán trước mấy khoản đó. Rồi khi nào tới nhận phòng ok thì mọi người sẽ trả lại sau. Còn trường hợp thứ hai là những khoản nhỏ hơn và tại chỗ, ví dụ như đi ăn uống này kia thì có bill xong mọi người sẽ dựa trên cái bill đó rồi chia ngay tại chỗ đó luôn.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Thế bọn em có hình thức nào ghi lại những khoản chi đấy không? Kiểu như dùng một cái app nào đấy chẳng hạn?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Đợt vừa rồi em đi thì không có ghi lại gì hết. Chắc chỉ có em đặt phòng với đặt xe thì em có chụp lại cái bill hoặc giữ lại email để nhớ số tiền thôi, sau đó nhờ mọi người chuyển lại chứ không dùng app hay ghi chú ở đâu hết.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Làm thế nào để bọn em tránh trường hợp sẽ quên mất một khoản nào đấy nếu không ghi lại?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Cũng có thể xảy ra, nhưng tại vì lần vừa rồi tiền xe với tiền phòng chỉ có hai khoản nên em không quên. Còn những chi phí khác thì giống như đi ăn xong rồi trả liền nên cũng không có trường hợp nào bị thiếu hay bị quên.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Thế là bọn em đi ăn xong là cứ trả luôn?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Dạ đúng rồi. Ví dụ có bill hoặc bữa ăn hôm đó không có bill thì mọi người cũng tính lại rồi chia nhau ngay tại quán rồi trả luôn ngay tại chỗ đó, chứ không có đợi tới cuối ngày mới tổng kết lại chia. Tụi em không chia kỹ như vậy.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Thế nếu ví dụ như đi du lịch nước ngoài thì bọn em sẽ chia tiền trả các thứ như thế nào? Có dùng app không?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Đi nước ngoài thì hơi lâu. Ví dụ lần em nhớ đi thì cũng không dùng app. Em nhớ mang mang là cũng kiểu như vậy, ví dụ đi ăn gì đó thì cũng tính tiền xong rồi lấy tiền mặt trả lại cho nhau thôi.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Ok. Em đã bao giờ thử những cái app kiểu ghi lại các khoản rồi chia tiền chưa?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Em có biết mấy ứng dụng đó nhưng đối với em, em chưa bao giờ sử dụng mấy app ghi lại chi tiêu đi chơi hay kiểu kiểu như vậy hết. Chưa bao giờ luôn.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Vậy là bình thường đi du lịch các thứ em sẽ trả tiền luôn, chứ không bao giờ để đến cuối chuyến hoặc cuối ngày mới chia tiền nhau ha?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Thật ra thì em cũng có nhớ một lần đi kiểu company trip thì có kiểu như vậy. Tức là sẽ có những khoản giờ mới nhớ nha, có những khoản mọi người sẽ không trả liền mà đợi về Việt Nam rồi mới trả. Em nhớ mang mán lần đó mọi người cũng không dùng app gì nhưng mọi người sẽ take note, xong rồi sẽ có người về tổng kết lại một file Excel rồi tính tiền ra nhờ mọi người trả lại. Đúng rồi, em có nhớ một lần đi [địa điểm].</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Ok. Thế là ở đây mọi người dùng một file Excel, xong có khoản chi gì mọi người ghi lại vào file Excel đấy?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Em nhớ lúc ở bên [địa điểm] thì bạn ghi vào ứng dụng Note của iPhone, xong về mới bỏ vào Excel để tính lại.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Em có nhớ chuyến đi [địa điểm] đấy là bao lâu rồi không?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Chuyến đó tầm khoảng năm 2023.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Thế em có nhớ lúc mọi người ghi lại note là sau khi trả xong mọi người ghi lại vào note luôn không?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Dạ đúng rồi. Ví dụ như ăn hoặc đi tới chỗ đó mua cái gì đó thì sẽ note lại ai ăn cái gì, giá bao nhiêu.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Mọi người đi với em khá là kỷ luật đấy, đi đến đâu là ghi lại luôn.</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Dạ cũng đúng. Nhưng em nhớ là không phải ghi lại tất cả đâu. Có một số cái mọi người ghi lại nhưng một số cái mọi người cũng kiểu nhớ nhớ. Thường những cái ghi lại là những cái không có record kiểu hóa đơn hay bill, ví dụ đi ăn street food ở ngoài thì mọi người ghi lại trên note đó.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Còn nếu không là mọi người sẽ giữ lại hóa đơn?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Đúng rồi, kiểu kiểu vậy. Xong rồi không phải ghi lại tất cả trên note đâu, một số cái chỉ giữ hóa đơn lại xong rồi mới bỏ hết vào Excel tổng kết mới tính lại.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Ok. Lúc mọi người đi ăn hay làm hoạt động chung mà mỗi người lại trả số tiền khác nhau (tại vì có người dùng ít, người dùng nhiều) thì thường mọi người sẽ chia nhau như thế nào? Bọn em chia theo kiểu ai dùng gì trả đúng cái đấy hay chia đều?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Ví dụ như cái đoạn đi [địa điểm] vừa mới nhớ ra thì em nhớ lần đó là ai ăn cái gì hay hoạt động chi tiêu gì thì sẽ trả đúng cái số đó thôi chứ sẽ không chia đều.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Vậy trong chuyến đi đấy cũng không có phát sinh vấn đề kiểu mọi người không hài lòng về khoản tiền mình trả đúng không?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Em nhớ lúc về xong tính file Excel thì mọi người cũng happy trả, không có yêu cầu phải tính lại gì hết, cũng không phát sinh gì hết á.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Thế là cuối chuyến, sau khi mọi người tính tổng tiền và chia ra rồi, mọi người sẽ báo lại với nhau số tiền phải trả. Mọi người trao đổi thông tin qua đâu?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Tại vì lúc đó là company trip nên mọi người ở trong công ty rồi. Gặp mặt ở công ty, có một người mở file Excel đó lên xong mọi người vào check trực tiếp ở ngoài luôn, vừa lúc đó mọi người xài Slack.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Mọi người chuyển tiền lại với nhau bằng cách nào? Kể cả chuyến đi [địa điểm] luôn.</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Chuyển khoản ngân hàng á. Dạ đúng rồi. Em nhớ chuyến đi [địa điểm] thì cũng sẽ có hai trường hợp chính: những khoản nhỏ mà mọi người cảm thấy chi tiêu đều nhau (ví dụ như vé vào cửa) thì lúc đó mọi người đóng một cái quỹ chung vào, xong một người đứng ra đại diện trả, cứ rút từ quỹ ra chia cho mấy hoạt động hay dịch vụ số tiền tương đối đều nhau. Còn không thì như em nói sẽ ghi note lại, ví dụ tiền Grab, ăn uống hay mua đồ chung, ghi vào note rồi về Việt Nam mới tính lại.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Từ lúc thông báo số tiền từ file Excel thì mất khoảng bao lâu để mọi người trả hết những khoản đấy?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Em không phải người lập file Excel đó nhưng em nhớ chắc cũng loanh quanh trong một ngày à. Sáng share thì trong ngày hôm đó mọi người nhận được file Excel với số tiền thì cũng thanh toán hết trong khoảng 1–2 ngày đó thôi.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Chị cũng hơi tò mò là nếu đây không phải đồng nghiệp mà là bạn bè em thì bình thường mọi người cũng trả tiền sớm như thế không hay mất thời gian lâu hơn?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Nếu là bạn bè hả... Em nhớ bạn bè em cũng tốt lắm, mọi người nhắn tin đòi tiền thì cũng trả trong 1–2 ngày hôm sau à, chưa bao giờ em gặp kiểu phải đòi hay nhắc.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Nếu bây giờ có trường hợp bạn em chưa chuyển khoản lại sau khi đã nhắc, thường trong tình huống đấy em sẽ làm gì?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Em đợi thôi. Ví dụ 1–2 ngày hay 2–3 ngày nếu người ta xem tin nhắn hay thả icon thì em cứ đợi tiếp. Nhưng nếu thời gian lâu hơn, tầm khoảng một tuần mà chưa trả thì chắc em sẽ nhắn tin lại.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Nếu phải nhắn tin cho bạn ấy thì em có thấy ngại không?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Cũng hơi ngại một chút. Cảm giác của em là đôi khi mình đã nhắc rồi nhưng chắc người ta bận nên bị trôi tin nhắn, mình nhắc lại giống như kiểu đòi hay push người ta thì cũng hơi ngại tại cũng là bạn bè mình mà. Nên chắc ok, trễ chậm chút chắc do bận thôi.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Có những khoản nào em trả trong chuyến đi nhưng quyết định không chia cho mọi người không?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Có, ví dụ đợt đi [địa điểm] vừa rồi có mấy khoản Grab không quá lớn thì em cũng không đòi lại mọi người luôn. Thường những khoản đó chi phí không lớn và em cũng dùng chung dịch vụ đó (chẳng hạn Grab em đặt thì em cũng đi chung). Nhưng cũng sẽ có những khoản nhỏ mà em cảm thấy mình không sử dụng dịch vụ đó, ví dụ vé vào cổng tầm 20.000đ mà chỉ có bạn em vào thôi em không vào, em có thể trả trước nhưng sẽ nhắn tin chia lại phần đó sau.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Chờ chị một tí... Em có thấy hài lòng về cách mọi người dùng Excel hay các hình thức để ghi lại các khoản thanh toán hiện giờ không?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Em thấy cũng ok. Tại vì giả sử trường hợp em là người không phải tính lại thì em chỉ quan tâm cho em lại số tiền em phải trả lại mà nó hợp lý đúng như ướm chừng khoảng chi tiêu trong chuyến đi đó thôi. Tính xong ok em sẽ chuyển lại.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Bình thường em có check lại các khoản mọi người ghi lại không để xem mọi người tính toán ra sao?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Cũng có. Ví dụ chuyến đi [địa điểm] có file Excel em cũng coi sơ qua những chi phí được liệt kê trong đó, nhưng em không check kỹ kiểu đúng dịch vụ này và nhớ lại xem có đúng số tiền đó không. Em chỉ coi lại mình có trả cái này, ăn cái này thì ok rồi coi số tiền trả lại cho người đó thôi.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Nếu có một chuyến đi mới trong tương lai, em có muốn làm điều gì khác khi chia tiền với các thành viên trong nhóm không?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Một chuyến đi trong tương lai hả? Để em nghĩ thử nha... Em chưa nghĩ ra gì hết. Tại vì cá nhân em đa phần đi với bạn sẽ kiểu giống chuyến [địa điểm] vừa rồi: ưu tiên trả tại chỗ những khoản chi phí trong chuyến đi luôn. Do chuyển khoản ngân hàng khá tiện nên cứ ăn ở đâu xong tính lại rồi chuyển liền luôn.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Chị muốn hỏi thêm là nếu bây giờ có một app tính tiền sử dụng AI... Bình thường trong app tính tiền có các chức năng cơ bản như ghi người trả, trả cho ai, chia theo món từng người dùng, chia phần trăm hoặc chia đều. Em nghĩ một cái app như thế có sử dụng AI thì em thấy sao?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Em thấy rất ok nha. Case này không liên quan chuyến đi du lịch nhưng thường ví dụ những lần em đi ăn với bạn, có cái bill thì cách em làm là quăng vào ChatGPT. Em đưa bill vào bảo bạn A ăn món này, bạn B ăn món này, có thuế phí gì đó rồi kêu nó tính ra. Nên em thấy một app chi tiền có AI như vậy em thấy rất tiện.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Tưởng tượng em đi chuyến đi dài ngày ở nước ngoài, AI có thể xem vị trí địa điểm của em và cuối ngày nhắc em ghi lại các khoản chi ở từng địa điểm. Ví dụ nhắc em thấy dừng ở nhà hàng này thì điền thêm thông tin dùng gì... em thấy sao?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Em thấy cũng ok. Tức là có remind, xong maybe có tính năng nhắc em chụp lại bill. Hoặc nó biết em tới nhà hàng xong kêu lưu trữ hình ảnh bill ở nhà hàng đó, rồi thêm note những ai đã ăn trong bill đó. Ví dụ đi 5 người nhưng chỉ có 4 người order thôi, chụp ảnh lưu địa điểm và cho thông tin những người ăn trong bill đó. Tại vì đôi khi em chụp bill nhưng không nhớ bao nhiêu người đã order trong bill đó, phải đi hỏi lại. Có cái giúp remind hoặc record thì sẽ ok hơn, đỡ phải nhắn tin hỏi lại.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Khi sử dụng AI thì em thấy thoải mái chia sẻ những thông tin nào và có thông tin gì em không muốn chia sẻ không?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Em khá dễ tính với việc chia bill. Em thấy cũng không có thông tin gì nhạy cảm vì bill chỉ có đồ ăn đồ uống và số tiền, tên thì cũng không input email hay số điện thoại nên em không có vấn đề gì với mấy thông tin đó hết.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Trong trường hợp app có chức năng liên kết với tài khoản ngân hàng của em thì em thấy thế nào? Ví dụ sau chuyến đi, có người bấm kết thúc và bảo app tính tiền, app sẽ gửi reminder đến tất cả các bạn trong nhóm, mọi người chỉ cần liên kết tài khoản ngân hàng rồi bấm nút trả tiền, confirm OTP để đảm bảo security. Em thấy sao?</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Em thấy cũng bình thường. Đối với em, cái em cần khi bạn nhắn chia tiền là có một cái nút bấm vào một cái là mở qua app ngân hàng là được. Giống như Zalo có cái khá tiện: gửi số tài khoản, bấm vào tự động mở app ngân hàng lên. Như vậy là ok rồi chứ em không muốn liên kết gì thêm lắm. Em chỉ muốn bấm vào mở app ngân hàng rồi nhập số tiền, hoặc tiện hơn là app có đường link/mã QR đặc biệt điền sẵn số tiền và nội dung, em chỉ việc confirm gửi. Còn không em tự điền số tiền cũng không sao. Em lười liên kết lắm nên maybe với em là không.</dd></div>
+              <div class="turn"><dt>Interviewer</dt><dd lang="vi">Ok, chị cảm ơn [tên]. Chị đã hỏi đủ những câu hỏi cần rồi. Chị sẽ sử dụng những thông tin này để hỗ trợ phát triển sản phẩm tốt hơn. Thank you em.</dd></div>
+              <div class="turn them"><dt>P03</dt><dd lang="vi">Ok, thank you chị.</dd></div>
+            </dl>
+          </details>
+          <p class="more"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/interviews/P03.md">Read the full P03 summary on GitHub</a></p>
+        </article>
+        <p class="footnote">Transcripts were made automatically and haven't been checked against the recordings. With only three people, treat anything said by one person as a weak signal.</p>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-research-report" aria-labelledby="tab-research-report">
+        <h2>Research report</h2>
+        <p class="lead">What 8 interviews tell us about how friends split costs. AI drafted the insights and nobody has validated them yet, so treat every conclusion as provisional.</p>
+        <ul class="stats">
+          <li><strong>8</strong><span>people interviewed about a real trip</span></li>
+          <li><strong>6 of 8</strong><span>describe one person doing the adding-up</span></li>
+          <li><strong>12</strong><span>insights: 2 strong, 8 medium, 2 still hypotheses</span></li>
+        </ul>
+
+        <h3 class="sub">Key insights</h3>
+        <ol class="keys">
+          <li class="key">
+            <h4><span class="n">1.</span> The hardest work comes after the trip, and it falls on one person</h4>
+            <p>They rebuild the costs, write the formulas and divide the total.</p>
+            <blockquote><p lang="vi">“Chắc là cái lúc mà làm hàm cuối cùng thôi.”</p><p class="en">Probably the part at the end, writing the formulas.</p><p class="src">P06 · I-16</p></blockquote>
+            <p class="src">IN-05</p>
+          </li>
+          <li class="key">
+            <h4><span class="n">2.</span> That work is hard partly because details weren't captured at the time</h4>
+            <p>People put off logging, and bills don't show who took part.</p>
+            <blockquote><p lang="vi">“Thường là nói chuyện rồi chơi nên không nghĩ đến việc đưa lên app.”</p><p class="en">Usually we're chatting and having fun, so we don't think about putting it in the app.</p><p class="src">P01 · I-01</p></blockquote>
+            <p class="src">IN-01, IN-03</p>
+          </li>
+          <li class="key">
+            <h4><span class="n">3.</span> Members want to see which costs make up their total</h4>
+            <p>They want more than the final figure.</p>
+            <blockquote><p lang="vi">“mình chỉ biết vậy thôi chứ mình không thực sự biết là cái cụ thể cái số tiền mình bỏ ra gồm những khoản gì khoản gì”</p><p class="en">You only know the figure. You don't really know what your money went on.</p><p class="src">P05 · I-31</p></blockquote>
+            <p class="src">IN-06a</p>
+          </li>
+          <li class="key">
+            <h4><span class="n">4.</span> Friends usually pay back within days, but asking still feels awkward to some</h4>
+            <blockquote><p lang="vi">“mình cứ rất ngại đi đòi tiền người ta ấy”</p><p class="en">I feel really awkward asking people for money.</p><p class="src">P05 · I-40</p></blockquote>
+            <p class="src">IN-07</p>
+          </li>
+          <li class="key unknown">
+            <p class="stage-tag"><span class="q" aria-hidden="true">?</span>Still unknown</p>
+            <h4><span class="n">5.</span> We can't yet say whether people want privacy from their own group</h4>
+            <p>Nobody described hiding a cost, but most weren't asked directly. This matters because privacy is central to the brief.</p>
+            <p class="src">IN-06a</p>
+          </li>
+        </ol>
+
+        <h3 class="sub">What happens at each stage of a trip</h3>
+        <div class="trip">
+          <div class="phase">
+            <p class="phase-name" id="phase-1">During the trip</p>
+            <ol start="1" aria-labelledby="phase-1">
+              <li class="stop"><span class="stop-no" aria-hidden="true">1</span><h4>Pay and record</h4><p>People often log costs later, and some details never get written down.</p></li>
+              <li class="stop"><span class="stop-no" aria-hidden="true">2</span><h4>Decide the split</h4><p>Equal is the easy default, until one person's cost is much higher or lower.</p></li>
+            </ol>
+          </div>
+          <div class="phase">
+            <p class="phase-name" id="phase-3">After the trip</p>
+            <ol start="3" aria-labelledby="phase-3">
+              <li class="stop"><span class="stop-no" aria-hidden="true">3</span><h4>Add it all up</h4><p>One person rebuilds the costs. Others want to see what their total is made of.</p></li>
+              <li class="stop"><span class="stop-no" aria-hidden="true">4</span><h4>Settle up</h4><p>Friends usually pay back within days, but asking can feel awkward.</p></li>
+            </ol>
+          </div>
+          <div class="throughout"><p class="phase-name">Throughout</p><h4>Use a shared tool</h4><p>It only works if the whole group will use it.</p></div>
+        </div>
+
+        <h3 class="sub" id="evidence-title">Who told us what</h3>
+        <p class="chart-note">Each dot is a person whose interview supports the insight. A blank isn't a "no": they may not have been asked, or may see it differently.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="evidence-title">
+          <table class="matrix" aria-labelledby="evidence-title">
+            <thead><tr><th scope="col">Insight</th><th scope="col" class="p">P01</th><th scope="col" class="p">P02</th><th scope="col" class="p">P03</th><th scope="col" class="p">P04</th><th scope="col" class="p">P05</th><th scope="col" class="p">P06</th><th scope="col" class="p">P07</th><th scope="col" class="p">P08</th><th scope="col">People</th><th scope="col">Evidence</th></tr></thead>
+            <tbody class="s1">
+              <tr class="group"><th scope="rowgroup" colspan="11"><span class="group-name"><span class="swatch" aria-hidden="true"></span>Pay and record</span></th></tr>
+              <tr><th scope="row">Logging waits until later <span class="src">IN-01</span></th><td class="p" title="P01: supports IN-01"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P05: supports IN-01"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P06: supports IN-01"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P07: supports IN-01"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P08: supports IN-01"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td>5 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Strong</span></td></tr>
+              <tr><th scope="row">Costs without a trace get lost <span class="src">IN-02</span></th><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P03: supports IN-02"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P06: supports IN-02"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P07: supports IN-02"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P08: supports IN-02"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td>4 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+              <tr><th scope="row">Bills don't say who took part <span class="src">IN-03</span></th><td class="p" title="P01: supports IN-03"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P03: supports IN-03"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P08: supports IN-03"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td>3 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+            </tbody>
+            <tbody class="s2">
+              <tr class="group"><th scope="rowgroup" colspan="11"><span class="group-name"><span class="swatch" aria-hidden="true"></span>Decide the split</span></th></tr>
+              <tr><th scope="row">Equal splits keep things easy, until the gap is big <span class="src">IN-04</span></th><td class="p" title="P01: supports IN-04"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P02: supports IN-04"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P05: supports IN-04"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P06: supports IN-04"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td>4 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+            </tbody>
+            <tbody class="s3">
+              <tr class="group"><th scope="rowgroup" colspan="11"><span class="group-name"><span class="swatch" aria-hidden="true"></span>Add it all up</span></th></tr>
+              <tr><th scope="row">One person carries the adding-up <span class="src">IN-05</span></th><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P02: supports IN-05"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P04: supports IN-05"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P05: supports IN-05"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P06: supports IN-05"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P07: supports IN-05"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P08: supports IN-05"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td>6 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Strong</span></td></tr>
+              <tr><th scope="row">Several people pay, so debts cross over <span class="src">IN-10</span></th><td class="p" title="P01: supports IN-10"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P02: supports IN-10"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P03: supports IN-10"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P05: supports IN-10"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P07: supports IN-10"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P08: supports IN-10"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td>6 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+              <tr><th scope="row">People want to see which costs they're paying for <span class="src">IN-06a</span></th><td class="p" title="P01: supports IN-06a"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P02: supports IN-06a"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P05: supports IN-06a"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P08: supports IN-06a"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td>4 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+              <tr><th scope="row">Some people want to see how the total was worked out <span class="src">IN-06b</span></th><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P06: supports IN-06b"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P07: supports IN-06b"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td>2 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+            </tbody>
+            <tbody class="s4">
+              <tr class="group"><th scope="rowgroup" colspan="11"><span class="group-name"><span class="swatch" aria-hidden="true"></span>Settle up</span></th></tr>
+              <tr><th scope="row">Asking for money is awkward, even when friends pay quickly <span class="src">IN-07</span></th><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P03: supports IN-07"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P05: supports IN-07"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P06: supports IN-07"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P08: supports IN-07"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td>4 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+              <tr><th scope="row">The last step happens outside the tool <span class="src">IN-08</span></th><td class="p" title="P01: supports IN-08"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P03: supports IN-08"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P06: supports IN-08"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td>3 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Hypothesis</span></td></tr>
+            </tbody>
+            <tbody class="s5">
+              <tr class="group"><th scope="rowgroup" colspan="11"><span class="group-name"><span class="swatch" aria-hidden="true"></span>Use a shared tool</span></th></tr>
+              <tr><th scope="row">A tool only works if the whole group will use it <span class="src">IN-09</span></th><td class="p" title="P01: supports IN-09"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P02: supports IN-09"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P05: supports IN-09"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P06: supports IN-09"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td>4 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+              <tr><th scope="row">People guard location and bank details from the app <span class="src">IN-11</span></th><td class="p" title="P01: supports IN-11"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P02: supports IN-11"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td>2 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Hypothesis</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub" id="assumed-title">What we assumed, and what we heard</h3>
+        <table class="simple" aria-labelledby="assumed-title">
+          <thead><tr><th scope="col">We assumed</th><th scope="col">Result</th><th scope="col">What we heard</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Asking for money is the hardest part</th><td><strong>Doubtful</strong></td><td>Adding up was named as the hardest part instead. <span class="src">IN-05, IN-07</span></td></tr>
+            <tr><th scope="row">Costs aren't recorded as they happen</th><td><strong>Mostly supported</strong></td><td>Most log later, with two clear exceptions. <span class="src">IN-01</span></td></tr>
+            <tr><th scope="row">One or two people pay up front</th><td><strong>Mixed</strong></td><td>Several payers is more common here. <span class="src">IN-10</span></td></tr>
+            <tr><th scope="row">Groups pool money first</th><td><strong>Not supported</strong></td><td>Not among friends. <span class="src">IN-10</span></td></tr>
+            <tr><th scope="row">Friends split equally by default</th><td><strong>Mostly supported</strong></td><td>Yes, but often only among those who took part. <span class="src">IN-04</span></td></tr>
+            <tr><th scope="row">People want to keep some spending private</th><td><strong>Not answered</strong></td><td>Nobody described hiding a cost, but most weren't asked directly. <span class="src">IN-06a</span></td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="sub" id="opps-title">Opportunities to discuss</h3>
+        <p class="chart-note">Problems worth solving, suggested by AI. The team decides which to take forward.</p>
+        <table class="simple" aria-labelledby="opps-title">
+          <thead><tr><th scope="col">Who</th><th scope="col">Struggles to</th><th scope="col">Evidence</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="src">O1</span> The person adding up</th><td>Put scattered costs together by hand after the trip <span class="badge doing">Suggested start</span></td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Strong</span> <span class="src">IN-05, plus IN-10 (medium)</span></td></tr>
+            <tr><th scope="row"><span class="src">O2</span> People who pay</th><td>Record costs without interrupting what they're doing <span class="badge doing">Suggested start</span></td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Strong</span> <span class="src">IN-01, plus IN-02 (medium)</span></td></tr>
+            <tr><th scope="row"><span class="src">O3</span> The person adding up</th><td>Split a cost correctly when nothing shows who took part</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span> <span class="src">IN-03, IN-04</span></td></tr>
+            <tr><th scope="row"><span class="src">O4</span> Members</th><td>Understand what they owe when they only see a total</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span> <span class="src">IN-06a, IN-06b</span></td></tr>
+            <tr><th scope="row"><span class="src">O5</span> People who are owed money</th><td>Follow up without feeling they're pressuring a friend</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span> <span class="src">IN-07</span></td></tr>
+          </tbody>
+        </table>
+        <p class="footnote"><strong>Overall confidence: medium.</strong> Two insights are strong, eight are medium, and two are hypotheses. The report covers P01–P08; only P01–P03 are in the Transcripts tab.</p>
+
+        <h3 class="sub">Full report</h3>
+        <div class="accordion">
+          <details>
+            <summary>Objectives and methodology <span class="count">Partly written</span></summary>
+            <div class="report-body">
+              <p><strong>Why we did this research:</strong> <em>To be added</em></p>
+              <p><strong>What we wanted to learn</strong> (<a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/research-questions.md">research-questions.md</a>):</p>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Question Insights that help answer it table"><table class="compare report-table">
+                <thead><tr><th scope="col"><span class="sr-only">Code</span></th><th scope="col">Question</th><th scope="col">Insights that help answer it</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">RQ1</th><td>What do friends want the whole group to see, and what do they keep to themselves?</td><td>IN-06a, IN-06b, IN-11. <strong>Only partly answered</strong></td></tr>
+                  <tr><th scope="row">RQ2</th><td>What makes settling up hard?</td><td>IN-05, IN-07, IN-08</td></tr>
+                  <tr><th scope="row">RQ3</th><td>When, how and by whom are costs recorded, and which get forgotten?</td><td>IN-01, IN-02, IN-03, IN-09</td></tr>
+                  <tr><th scope="row">RQ4</th><td>How does money move on a friends' trip?</td><td>IN-10</td></tr>
+                  <tr><th scope="row">RQ5</th><td>How do groups decide how to split a cost?</td><td>IN-03, IN-04</td></tr>
+                </tbody>
+              </table></div>
+              <p><strong>Who we spoke to:</strong> 8 people, interviewed in Vietnamese between 19 and 23 December 2026 by four interviewers.</p>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Group Size and length Role with money table"><table class="compare report-table">
+                <thead><tr><th scope="col"><span class="sr-only">Code</span></th><th scope="col">Group</th><th scope="col">Size and length</th><th scope="col">Role with money</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">P01</th><td>Colleagues who are close friends</td><td>5 people, 3 days</td><td>One of several payers</td></tr>
+                  <tr><th scope="row">P02</th><td>Close friends</td><td>3 people, 6 days</td><td>Member, took turns paying</td></tr>
+                  <tr><th scope="row">P03</th><td>Friends who used to work together</td><td>3 people, 3 days</td><td>One of several payers</td></tr>
+                  <tr><th scope="row">P04</th><td>Neighbouring families</td><td>47 people, length not recorded</td><td>Member</td></tr>
+                  <tr><th scope="row">P05</th><td>Friends</td><td>4 people, 5 days</td><td>Bookkeeper and main payer</td></tr>
+                  <tr><th scope="row">P06</th><td>Friends</td><td>3 people, 3–5 days</td><td>Bookkeeper and main payer</td></tr>
+                  <tr><th scope="row">P07</th><td>University friends</td><td>About 4–6 people, 4 days</td><td>One of several payers, starts the settling up</td></tr>
+                  <tr><th scope="row">P08</th><td>Friends</td><td>7 people, length not recorded</td><td>Bookkeeper, one of several payers</td></tr>
+                </tbody>
+              </table></div>
+              <p><strong>How the data was analysed:</strong></p>
+              <ol>
+                <li>AI-made transcripts were anonymised and given participant codes.</li>
+                <li>AI drafted the insights from the transcripts, then recorded the grouping in a <a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/themes.md">theme table</a> afterwards.</li>
+                <li>AI challenged each insight with five questions. Several were downgraded, split or reworded as a result.</li>
+                <li>A script checked that every quote appears word for word in the right person's turn.</li>
+                <li>The owner validates each insight: <strong>not done yet</strong>.</li>
+              </ol>
+              <p><strong>How people were recruited, and why these people:</strong> <em>To be added</em></p>
+            </div>
+          </details>
+          <details>
+            <summary>Insight list <span class="count">12 insights, ranked</span></summary>
+            <div class="report-body">
+              <p>Ranks are AI proposals <code>[to confirm]</code>.</p>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Rank Insight Statement Quotes Strength table"><table class="compare report-table">
+                <thead><tr><th scope="col">Rank</th><th scope="col">Insight</th><th scope="col">Statement</th><th scope="col">Quotes</th><th scope="col">Strength</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">1</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-05-one-person-carries-the-adding-up.md">IN-05</a></td><td>The person who adds up the costs needs the calculation to take less manual work, so that the end of the trip doesn't become a chore for one person.</td><td>I-24, I-25, I-16, I-26, I-27, I-71</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Strong</span></td></tr>
+                  <tr><th scope="row">2</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-01-logging-waits-until-later.md">IN-01</a></td><td>People who pay for the group need to capture a cost without stopping what they're doing, so that they can stay in the moment and still have a complete record later.</td><td>I-01, I-02, I-03, I-04, I-05</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Strong</span></td></tr>
+                  <tr><th scope="row">3</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-03-bills-dont-say-who-took-part.md">IN-03</a></td><td>The person adding up needs to know who took part in each cost, so that they can split it correctly without asking everyone again.</td><td>I-14, I-15, I-17, I-18</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+                  <tr><th scope="row">4</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-06a-people-want-to-see-which-costs-theyre-paying-for.md">IN-06a</a></td><td>Group members need to see which costs make up their total, so that they know what their money went on.</td><td>I-31, I-33, I-35, I-36, I-72</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+                  <tr><th scope="row">5</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-07-asking-for-money-is-awkward-even-when-friends-pay-quickly.md">IN-07</a></td><td>The person who is owed money needs people to know what to pay and when, so that they don't have to chase friends personally.</td><td>I-40, I-41, I-42, I-43, I-44</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+                  <tr><th scope="row">6</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-09-a-tool-only-works-if-the-whole-group-will-use-it.md">IN-09</a></td><td>Someone who wants their group to share a tool needs friends to find it worth joining, so that the group doesn't fall back on notes and spreadsheets.</td><td>I-52, I-53, I-54, I-55</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+                  <tr><th scope="row">7</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-02-costs-without-a-trace-get-lost.md">IN-02</a></td><td>People who pay in cash or without a receipt need to leave some trace at the time, so that the cost isn't forgotten or pieced together from memory later.</td><td>I-08, I-09, I-10, I-11</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+                  <tr><th scope="row">8</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-04-equal-splits-keep-things-easy-until-the-gap-is-big.md">IN-04</a></td><td>Friends sharing costs need a quick equal split by default, with a way to separate big differences, so that nobody has to fuss over small amounts.</td><td>I-20, I-19, I-21, I-17</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+                  <tr><th scope="row">9</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-06b-some-people-want-to-see-how-the-total-was-worked-out.md">IN-06b</a></td><td>People who check the numbers need to see how the total was worked out, so that they can trust it.</td><td>I-32, I-34, I-73</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+                  <tr><th scope="row">10</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-10-several-people-pay-so-debts-cross-over.md">IN-10</a></td><td>Groups where several people pay need a clear answer on who pays whom at the end, so that nobody has to untangle it by hand.</td><td>I-59, I-44, I-60, I-61, I-28, I-62</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+                  <tr><th scope="row">11</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-08-the-last-step-happens-outside-the-tool.md">IN-08</a></td><td>People paying a friend back need the bank details and amount ready when they pay, so that they don't have to ask for them.</td><td>I-49, I-50, I-51</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Hypothesis</span></td></tr>
+                  <tr><th scope="row">12</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-11-people-guard-location-and-bank-details-from-the-app.md">IN-11</a></td><td>People using an AI feature for expenses need control over their location and bank details, so that they don't feel watched or exposed.</td><td>I-66, I-67, I-68</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Hypothesis</span></td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+          <details>
+            <summary>Detailed findings and evidence <span class="count">With quotes</span></summary>
+            <div class="report-body">
+              <p>Findings follow the order of a trip. Each insight file has the full evidence and the five challenge answers.</p>
+              <h3 class="stage-head s1">During the trip: paying and recording</h3>
+              <article class="card finding-card">
+                <h4>IN-01 · Logging waits until later</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Strong</span> · 5 of 8 [P01, P05, P06, P07, P08]</p>
+                <p>People rarely record a cost as they pay, for two different reasons. Some are busy enjoying the trip (P01, P08). Others decide to wait, because logging on the spot is a nuisance (P05, P06).</p>
+                <blockquote class="s1"><p lang="vi">“Thường là nói chuyện rồi chơi nên không nghĩ đến việc đưa lên app.”</p><p class="en">Usually we're chatting and having fun, so we don't think about putting it in the app.</p><p class="src">P01 · I-01</p></blockquote>
+                <blockquote class="s1"><p lang="vi">“Em cũng không thích cái cảm giác là phải ghi ngay lập tức, mà em sẽ để những khi nào mà hợp lý, thời gian hợp lý em sẽ ghi sau.”</p><p class="en">I don't like feeling I have to log it immediately. I'll do it later, when it suits.</p><p class="src">P06 · I-03</p></blockquote>
+                <p><strong>Different view:</strong> P02 and P07 log straight after paying. P03 settles each cost on the spot, so there's nothing to log.</p>
+                <p><strong>Not known:</strong> whether late logging leads to mistakes. Most say nothing was missed.</p>
+              </article>
+              <article class="card finding-card">
+                <h4>IN-02 · Costs without a trace get lost</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span> · 4 of 8 [P03, P06, P07, P08]</p>
+                <p>Cash and street food leave no record, so people make a point of noting them, or lose track. Bank and app payments can be traced later.</p>
+                <blockquote class="s1"><p lang="vi">“Nếu mà phải chi tiền mặt thì thường là dễ bị quên”</p><p class="en">If you have to pay cash, it's usually easy to forget.</p><p class="src">P06 · I-08</p></blockquote>
+                <blockquote class="s1"><p lang="vi">“mỗi đứa nhớ một kiểu, phải ngồi nhẩm lại”</p><p class="en">Everyone remembers it differently, so we have to work it out again.</p><p class="src">P08 · I-09</p></blockquote>
+                <p><strong>Different view:</strong> P05 says nothing was ever missed. They pay only by transfer and write the reason in the message.</p>
+                <p><strong>Not known:</strong> how often this happens. Only P08 describes a cost actually being forgotten.</p>
+              </article>
+              <article class="card finding-card">
+                <h4>IN-03 · Bills don't say who took part</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span> · 3 of 8 [P01, P03, P08]</p>
+                <p>A bill shows dishes and prices, not who ate. When the group changes from day to day, the person adding up has to remember or ask.</p>
+                <blockquote class="s1"><p lang="vi">“mà bill thì có món với tiền chứ làm gì ghi ai ăn”</p><p class="en">A bill has dishes and prices. It doesn't say who ate.</p><p class="src">P08 · I-14</p></blockquote>
+                <blockquote class="s1"><p lang="vi">“đôi khi em chụp bill nhưng không nhớ bao nhiêu người đã order trong bill đó, phải đi hỏi lại”</p><p class="en">Sometimes I photograph a bill but don't remember how many people ordered on it, so I have to go back and ask.</p><p class="src">P03 · I-15</p></blockquote>
+                <p><strong>Different view:</strong> in P02's small, stable group almost everything is split equally, so it rarely matters.</p>
+                <p><strong>Not known:</strong> whether it gets worse with larger groups or with people coming and going.</p>
+              </article>
+              <h3 class="stage-head s2">Deciding how to split</h3>
+              <article class="card finding-card">
+                <h4>IN-04 · Equal splits keep things easy, until the gap is big</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span> · 4 of 8 [P01, P02, P05, P06]</p>
+                <p>Splitting equally is a choice to avoid fuss. People make an exception when one person's cost is much higher or lower.</p>
+                <blockquote class="s2"><p lang="vi">“nếu mà tính theo chi ly từng người một thì nó sẽ hơi kiểu hơi rườm rà ấy”</p><p class="en">Working it out precisely for each person would be a bit of a hassle.</p><p class="src">P05 · I-20</p></blockquote>
+                <blockquote class="s2"><p lang="vi">“Có lúc thì kiểu chênh ít thì bọn em sẽ chia bằng.”</p><p class="en">When the difference is small, we split equally.</p><p class="src">P06 · I-21</p></blockquote>
+                <p><strong>Different view:</strong> P01's group agreed that the interns would pay a smaller share. P08's group splits only among those who took part. P02 sometimes overpays on nights out and says nothing.</p>
+                <p><strong>Not known:</strong> where "too big a difference" starts. Nobody gave an amount.</p>
+              </article>
+              <h3 class="stage-head s3">After the trip: adding up</h3>
+              <article class="card finding-card">
+                <h4>IN-05 · One person carries the adding-up</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Strong</span> · 6 of 8 [P02, P04, P05, P06, P07, P08]</p>
+                <p>Without an app, one person scrolls through chats, copies costs and writes formulas. P05, P06 and P08 each named part of this as the most tiring step.</p>
+                <blockquote class="s3"><p lang="vi">“Về đến nhà tui phải kéo lại nguyên cái group chat, lướt từ ngày đầu tiên.”</p><p class="en">Back home I had to scroll through the whole group chat from day one.</p><p class="src">P08 · I-24</p></blockquote>
+                <blockquote class="s3"><p lang="vi">“Chắc là cái lúc mà làm hàm cuối cùng thôi.”</p><p class="en">Probably the part at the end, writing the formulas.</p><p class="src">P06 · I-16</p></blockquote>
+                <p><strong>Different view:</strong> with an app, the calculation is automatic (P01). P06 is happy with their spreadsheet, and P05 puts the calculation at about 15 minutes.</p>
+                <p><strong>Not known:</strong> how long P06 and P08 spent, and how P04's organiser feels about the work.</p>
+              </article>
+              <article class="card finding-card">
+                <h4>IN-10 · Several people pay, so debts cross over</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span> · 6 of 8 [P01, P02, P03, P05, P07, P08]</p>
+                <p>In most groups several people pay. Someone then has to work out who pays whom, unless an app does it.</p>
+                <blockquote class="s3"><p lang="vi">“Có 3 người được nhận, 4 người phải trả, nên tui còn phải ngồi ghép”</p><p class="en">Three people were owed and four had to pay, so I still had to match them up.</p><p class="src">P08 · I-44</p></blockquote>
+                <blockquote class="s3"><p lang="vi">“Thì dòng tiền nó bị kiểu rối vào nhau”</p><p class="en">The money flows get tangled up.</p><p class="src">P07 · I-59</p></blockquote>
+                <p><strong>Different view:</strong> P06 pays about 80% up front, which keeps it simple. In P04's group everyone usually pays one organiser.</p>
+                <p><strong>Not known:</strong> whether people prefer one payer or several. P05 and P02 lean in opposite directions.</p>
+              </article>
+              <article class="card finding-card">
+                <h4>IN-06a · People want to see which costs they're paying for</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span> · 4 of 8 [P01, P02, P05, P08]</p>
+                <p>A single figure isn't enough for some members. They want to know what it's made of, and would rather not have to ask in front of the group.</p>
+                <blockquote class="s3"><p lang="vi">“mình chỉ biết vậy thôi chứ mình không thực sự biết là cái cụ thể cái số tiền mình bỏ ra gồm những khoản gì khoản gì”</p><p class="en">You only know the figure. You don't really know what your money went on.</p><p class="src">P05 · I-31</p></blockquote>
+                <blockquote class="s3"><p lang="vi">“Tui gửi nguyên cái bảng luôn, chứ không chỉ nhắn mỗi con số, để ai thắc mắc thì tự dò.”</p><p class="en">I send the whole table, not just the number, so anyone with a question can check it themselves.</p><p class="src">P08 · I-33</p></blockquote>
+                <p><strong>Different view:</strong> P04 simply pays what they're told. P03 only checks that the total seems reasonable.</p>
+                <p><strong>Not known:</strong> whether anyone wants to hide a cost or a total from the group.</p>
+              </article>
+              <article class="card finding-card">
+                <h4>IN-06b · Some people want to see how the total was worked out</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span> · 2 of 8 [P06, P07]</p>
+                <p>Two participants point to the calculation itself. P06 checks the formulas. P07's friend got a different answer from the app and stopped trusting it.</p>
+                <blockquote class="s3"><p lang="vi">“có người tin, có người không tin”</p><p class="en">Some people trust it, some don't.</p><p class="src">P07 · I-32</p></blockquote>
+                <blockquote class="s3"><p lang="vi">“Em rà soát lại file để em biết được là các cái công thức bên trong nó đúng.”</p><p class="en">I go through the file to know the formulas inside are right.</p><p class="src">P06 · I-34</p></blockquote>
+                <p><strong>Different view:</strong> P02 trusts the app completely and doesn't recalculate.</p>
+                <p><strong>Not known:</strong> how common this is. P07's account is second-hand.</p>
+              </article>
+              <h3 class="stage-head s4">Settling up</h3>
+              <article class="card finding-card">
+                <h4>IN-07 · Asking for money is awkward, even when friends pay quickly</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span> · 4 of 8 [P03, P05, P06, P08]</p>
+                <p>Payment is usually quick, but asking can be uncomfortable. In larger groups someone also has to track who has paid.</p>
+                <blockquote class="s4"><p lang="vi">“mình cứ rất ngại đi đòi tiền người ta ấy”</p><p class="en">I feel really awkward asking people for money.</p><p class="src">P05 · I-40</p></blockquote>
+                <blockquote class="s4"><p lang="vi">“Cũng có đứa im im, tui phải hú một câu.”</p><p class="en">Some go quiet, so I have to give them a shout.</p><p class="src">P08 · I-44</p></blockquote>
+                <p><strong>Different view:</strong> P02, P04 and P07 describe people paying without being chased. P01's group accepted that an intern had to wait for payday.</p>
+                <p><strong>Not known:</strong> how it feels to be reminded, and what happens when someone never pays.</p>
+              </article>
+              <article class="card finding-card">
+                <h4>IN-08 · The last step happens outside the tool</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Hypothesis</span> · 3 of 8 [P01, P03, P06]</p>
+                <p>The transfer happens in a banking app, so people may need to ask for a QR code or account number first.</p>
+                <blockquote class="s4"><p lang="vi">“nhiều khi mọi người không để ý nên vẫn phải hỏi”</p><p class="en">People often don't notice it, so they still have to ask.</p><p class="src">P01 · I-49</p></blockquote>
+                <p><strong>Different view:</strong> P02's friends already have each other's details.</p>
+                <p><strong>Not known:</strong> how often this is a problem. <strong>This is a hypothesis:</strong> only P01 describes real friction.</p>
+              </article>
+              <h3 class="stage-head s5">Choosing and trusting a tool</h3>
+              <article class="card finding-card">
+                <h4>IN-09 · A tool only works if the whole group will use it</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span> · 4 of 8 [P01, P02, P05, P06]</p>
+                <p>Three separate things stop a group from sharing a tool: the effort to join (P01, P06), paying for something used a few times a year (P02), and no habit or need (P05).</p>
+                <blockquote class="s5"><p lang="vi">“mọi người đang chưa có thói quen đấy”</p><p class="en">People don't have the habit yet.</p><p class="src">P05 · I-52</p></blockquote>
+                <blockquote class="s5"><p lang="vi">“không muốn trả tiền cho app mà một năm chỉ dùng vài lần”</p><p class="en">I don't want to pay for an app I use a few times a year.</p><p class="src">P02 · I-54</p></blockquote>
+                <p><strong>Different view:</strong> P07's whole group uses one, helped by using it at home. P04 was keen as soon as they heard such apps exist.</p>
+                <p><strong>Not known:</strong> why P05's friends weren't interested. We only have P05's view.</p>
+              </article>
+              <article class="card finding-card">
+                <h4>IN-11 · People guard location and bank details from the app</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Hypothesis</span> · 2 of 8 [P01, P02]</p>
+                <p>Two people didn't want an app or its AI to see their location or bank details.</p>
+                <blockquote class="s5"><p lang="vi">“Nếu lúc nào app cũng truy cập vị trí 24/7 thì thấy không hay, có cảm giác bị xâm phạm.”</p><p class="en">If the app accessed my location 24/7, I wouldn't like it. It would feel intrusive.</p><p class="src">P01 · I-66</p></blockquote>
+                <blockquote class="s5"><p lang="vi">“chị hơi lo là chụp hóa đơn lên liệu có bị lộ thông tin liên quẹt thẻ hay tài khoản ngân hàng đính kèm không”</p><p class="en">I'm a bit worried a receipt photo could reveal card or bank details on it.</p><p class="src">P02 · I-68</p></blockquote>
+                <p><strong>Different view:</strong> P03 was comfortable with both reading bills and location reminders.</p>
+                <p><strong>Not known:</strong> what people would really do. <strong>This is a hypothesis:</strong> they were reacting to an idea we described.</p>
+              </article>
+              <h3>What this means for our assumptions</h3>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Assumption What the interviews suggest table"><table class="compare report-table">
+                <thead><tr><th scope="col">Assumption</th><th scope="col">What the interviews suggest</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Asking for money is the hardest part</th><td><strong>Doubtful.</strong> Adding up was named instead (IN-05, IN-07)</td></tr>
+                  <tr><th scope="row">Costs aren't recorded as they happen</th><td><strong>Mostly supported</strong>, with two clear exceptions (IN-01)</td></tr>
+                  <tr><th scope="row">One or two people pay up front</th><td><strong>Mixed.</strong> Several payers is more common here (IN-10)</td></tr>
+                  <tr><th scope="row">Groups pool money first</th><td><strong>Not supported</strong> for friends (IN-10)</td></tr>
+                  <tr><th scope="row">Friends split equally by default</th><td><strong>Mostly supported</strong>, often only among those who took part (IN-04)</td></tr>
+                  <tr><th scope="row">People want to keep some spending private</th><td><strong>Not answered</strong> (IN-06a)</td></tr>
+                </tbody>
+              </table></div>
+              <h3>Heard from one person only</h3>
+              <p>These are in the <a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/themes.md">theme table</a> and aren't used as findings: smaller shares based on ability to pay [P01], a free plan's daily limit [P02], letting small costs go [P03], splitting by household headcount [P04], joining activities reluctantly [P05], and mixing household and trip costs [P07].</p>
+            </div>
+          </details>
+          <details>
+            <summary>Recommendations <span class="count">For discussion</span></summary>
+            <div class="report-body">
+              <p>AI suggested these, and the team decides. They describe user problems, not features.</p>
+              <h3>Where it hurts most</h3>
+              <ol>
+                <li><strong>Adding up after the trip</strong> (IN-05): the best supported, and named as the most tiring part.</li>
+                <li><strong>Details missing by the time someone adds up</strong> (IN-01, IN-03): this makes the first problem worse.</li>
+                <li><strong>A total with nothing behind it</strong> (IN-06a): leaves members unsure, and asking feels awkward.</li>
+              </ol>
+              <h3>Opportunities to consider</h3>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Opportunity Based on Evidence table"><table class="compare report-table">
+                <thead><tr><th scope="col"><span class="sr-only">Code</span></th><th scope="col">Opportunity</th><th scope="col">Based on</th><th scope="col">Evidence</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">O1</th><td>The person adding up struggles after the trip because costs are scattered and have to be put together by hand</td><td>IN-05, IN-10</td><td>Strong for IN-05</td></tr>
+                  <tr><th scope="row">O2</th><td>People who pay struggle to record costs during the trip because it interrupts what they're doing</td><td>IN-01, IN-02</td><td>Strong for IN-01</td></tr>
+                  <tr><th scope="row">O3</th><td>The person adding up struggles to split a cost correctly because nothing shows who took part</td><td>IN-03, IN-04</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+                  <tr><th scope="row">O4</th><td>Members struggle to understand what they owe because they only see a total</td><td>IN-06a, IN-06b</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+                  <tr><th scope="row">O5</th><td>People who are owed money find it hard to follow up because it feels like pressuring a friend</td><td>IN-07</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+                </tbody>
+              </table></div>
+              <p><strong>Suggested starting point:</strong> O1 and O2 together. Adding up is where people feel the pain, and late recording is one of its causes. <strong>Trade-off:</strong> groups that already use an app feel O1 much less, so check that the people you're designing for don't use one.</p>
+              <p><strong>Your decision:</strong> <em>To be added</em></p>
+              <h3>Constraint on any solution</h3>
+              <p>A solution that needs the whole group to join has to be worth it for the least interested friend (IN-09).</p>
+              <h3>Research to do before deciding</h3>
+              <ol>
+                <li><strong>Privacy within the group:</strong> ask about a real cost or total someone didn't want others to see (IN-06a).</li>
+                <li><strong>The bookkeeper's time:</strong> ask how long the last adding-up took, step by step (IN-05).</li>
+                <li><strong>Paying back:</strong> ask about the last time someone needed bank details (IN-08), and how it felt to be reminded (IN-07).</li>
+                <li><strong>Location and bank details:</strong> watch what people allow in a prototype, rather than asking (IN-11).</li>
+              </ol>
+            </div>
+          </details>
+          <details>
+            <summary>Limitations <span class="count">Partly written</span></summary>
+            <div class="report-body">
+              <ul>
+                <li><strong>Small sample:</strong> 8 people. Counts show who said something, not how common it is.</li>
+                <li><strong>Mixed groups:</strong> P01 travelled with colleagues and P04 with neighbouring families, but the chosen user group is friends.</li>
+                <li><strong>Close friends only:</strong> most groups know each other well, so late or missing payments may be under-reported (IN-07).</li>
+                <li><strong>Possible double-counting:</strong> P02 and P05 may be describing the same trip <code>[to confirm]</code> (IN-10).</li>
+                <li><strong>Uneven questions:</strong> four interviewers asked different things. Silence on a topic isn't disagreement.</li>
+                <li><strong>Memory:</strong> some examples are years old, such as P03's company trip (IN-02, IN-04).</li>
+                <li><strong>Transcripts:</strong> they were made by AI and haven't all been checked against the audio. English translations are AI drafts.</li>
+                <li><strong>AI analysis:</strong> insights were drafted before the theme table, and human validation is still to come.</li>
+              </ul>
+              <p><strong>What I noticed myself:</strong> <em>To be added</em></p>
+            </div>
+          </details>
+        </div>
+        <p class="more"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/research-report.md">Read the report with its quote index on GitHub</a></p>
+      </div>
+    </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Group Trip Expense Splitting · UX Level Up</span>
+  </div>
+</footer>
+</div>
+</div>
+<script>
+/* Tabs: click or use the arrow keys. The address keeps the open tab, so it can be shared. */
+const tabs = [...document.querySelectorAll(".tab")];
+const nameOf = (tab) => tab.id.replace("tab-", "");
+function show(tab) {
+  tabs.forEach((t) => {
+    const on = t === tab;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  });
+}
+function open(tab) {
+  show(tab);
+  try { history.replaceState(null, "", "#" + nameOf(tab)); } catch (e) { /* some file previews block this */ }
+}
+const fromAddress = () => tabs.find((t) => nameOf(t) === location.hash.slice(1)) || tabs[0];
+tabs.forEach((t) => t.addEventListener("click", () => open(t)));
+document.querySelector(".tabs").addEventListener("keydown", (e) => {
+  const i = tabs.indexOf(document.activeElement), last = tabs.length - 1;
+  const to = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[e.key];
+  if (to === undefined) return;
+  e.preventDefault();
+  open(tabs[to]);
+  tabs[to].focus();
+});
+window.addEventListener("hashchange", () => show(fromAddress()));
+show(fromAddress());
+</script>
+</body>
+</html>

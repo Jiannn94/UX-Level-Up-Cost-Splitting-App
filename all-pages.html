@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Group Trip Expense Splitting · Knowledge Hub</title>
 <meta name="description" content="A 6-week UX project: designing a simple way for a group on a trip to log shared costs, split them fairly and settle up quickly.">
-<!-- Note: Built by build-all-pages.py from index.html, context.html, research.html and hub.css.
+<!-- Note: Built by build-all-pages.py from index.html, context.html, research.html, desk-research.html, user-interview.html and hub.css.
   Don't edit this file: change those, then run the script again. -->
 <style>
-/* Shared styles for the Knowledge Hub: index.html, context.html and research.html. */
+/* Shared styles for the Knowledge Hub: index.html, context.html, research.html, desk-research.html and user-interview.html. */
 :root {
   /* Palette: neutrals + one accent. Contrast ratios are against --bg. */
   --bg: #ffffff;
@@ -20,6 +20,12 @@
   --accent-soft: #eef2ff;
   --done: #15803d;        /* 5.0:1  */
   --done-soft: #ecfdf3;
+  /* Trip stages in the research report. Keep this order: it stays readable for colour-blind people. Marks only, never text. */
+  --s1: #257de0;
+  --s2: #f47230;
+  --s3: #00b894;
+  --s4: #f2a600;
+  --s5: #ee7fac;
 
   --radius: 12px;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -36,6 +42,11 @@
     --accent-soft: #1b2440;
     --done: #4ade80;      /* 10:1  */
     --done-soft: #10261a;
+    --s1: #338ced;
+    --s2: #e76624;
+    --s3: #00a888;
+    --s4: #d28e05;
+    --s5: #e24d8b;
   }
 }
 
@@ -86,7 +97,7 @@ code { font-family: var(--mono); font-size: .9em; background: var(--surface); bo
 .side-nav ul { list-style: none; margin: 0; padding: 0; }
 .side-nav a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; font-weight: 600; font-size: 16px; color: var(--text); text-decoration: none; border-radius: 8px; }
 .side-nav a:hover { background: var(--surface); }
-.side-nav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
+.side-nav a[aria-current] { background: var(--accent-soft); color: var(--accent); }
 .side-nav-inner > li + li { margin-top: 4px; }
 .side-nav :focus-visible { outline-offset: -3px; }
 
@@ -161,12 +172,13 @@ h3 { font-size: 19px; line-height: 1.3; margin: 0; letter-spacing: -.01em; }
 .lesson { margin: -4px 0 0; color: var(--muted); font-size: 15px; }
 .purpose { margin: 0; }
 
-/* Tabs and summaries (context.html, research.html) */
+/* Tabs and summaries (context.html, desk-research.html, user-interview.html) */
 .tabbed { padding-top: 24px; padding-bottom: 64px; }
 .tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--line); }
 .tab { min-height: 48px; padding: 8px 16px; margin-bottom: -1px; font: inherit; font-weight: 600; color: var(--muted); background: none; border: 0; border-bottom: 3px solid transparent; cursor: pointer; }
 .tab:hover { color: var(--text); }
 .tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.tab .badge { margin-left: 6px; white-space: nowrap; }
 .panel h2 { font-size: 24px; margin: 40px 0 12px; }
 .panel h2 .badge { margin-left: 8px; vertical-align: middle; letter-spacing: 0; }
 .panel .lead { max-width: 62ch; margin: 0 0 24px; font-size: 19px; color: var(--muted); }
@@ -182,7 +194,7 @@ h3 { font-size: 19px; line-height: 1.3; margin: 0; letter-spacing: -.01em; }
 .facts dt { font-weight: 600; }
 .facts dd { margin: 0; color: var(--muted); }
 
-/* Research summaries (research.html) */
+/* Research summaries (desk-research.html, user-interview.html) */
 .notice { margin: 24px 0 0; padding: 12px 16px; border-radius: 8px; background: var(--surface); color: var(--muted); font-size: 15px; }
 .panel h2:not(:first-child) { margin-top: 56px; }
 .sub { margin: 32px 0 16px; }
@@ -191,14 +203,12 @@ h3 { font-size: 19px; line-height: 1.3; margin: 0; letter-spacing: -.01em; }
 .finding .src { margin-top: 12px; }
 .footnote { margin: 16px 0 0; font-size: 15px; color: var(--muted); }
 .more { margin: 16px 0 0; font-weight: 600; }
-.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.table-scroll { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
 .compare { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
 .compare th, .compare td { padding: 12px 16px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
 .compare thead th { background: var(--surface); border-top: 0; }
 .compare tbody th { width: 17%; }
 .compare td { width: 20.75%; color: var(--muted); }
-.verdict { display: block; font-weight: 600; color: var(--text); }
-.verdict.yes { color: var(--done); }
 .accordion { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .accordion details + details { border-top: 1px solid var(--line); }
 .accordion summary { padding: 14px 20px; font-weight: 600; cursor: pointer; }
@@ -222,7 +232,106 @@ h3 { font-size: 19px; line-height: 1.3; margin: 0; letter-spacing: -.01em; }
 .turn.them dt { color: var(--accent); }
 .turn.them dd { color: var(--text); }
 
-/* Section pages (context.html, research.html) */
+/* Research report (user-interview.html) */
+.report-body { padding: 4px 20px 24px; }
+.report-body > p, .report-body li { max-width: 72ch; }
+.report-body > p { margin: 12px 0; }
+.report-body h3 { margin: 40px 0 12px; font-size: 20px; }
+.report-body h4 { margin: 28px 0 8px; font-size: 17px; line-height: 1.4; }
+.report-body > :first-child { margin-top: 8px; }
+.report-body ul, .report-body ol { margin: 12px 0; padding: 0 0 0 24px; }
+.report-body .table-scroll { margin: 16px 0; }
+.report-body blockquote { max-width: 72ch; margin: 12px 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--line); }
+.report-body blockquote p { margin: 0; }
+.report-body blockquote .en { color: var(--muted); }
+.report-table { min-width: 640px; }
+.report-table tbody th, .report-table td { width: auto; }
+
+/* Visual summary of the research report. Each stage of the trip keeps one colour in the "Who told us what" chart and the detailed findings. Everything else stays neutral. */
+.s1 { --c: var(--s1); } .s2 { --c: var(--s2); } .s3 { --c: var(--s3); } .s4 { --c: var(--s4); } .s5 { --c: var(--s5); }
+.stats, .keys { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.stats { grid-template-columns: repeat(3, 1fr); }
+.stats li { padding: 20px 24px; border-radius: var(--radius); background: var(--accent-soft); }
+.stats strong { display: block; font-size: 40px; line-height: 1.1; letter-spacing: -.02em; color: var(--accent); }
+.stats span { display: block; margin-top: 6px; color: var(--text); font-size: 15px; line-height: 1.45; }
+.keys { grid-template-columns: repeat(2, 1fr); }
+.key { display: flex; flex-direction: column; padding: 20px 24px; border: 1px solid var(--line); border-radius: var(--radius); }
+.key p { margin: 0; }
+.key h4 { margin: 0 0 6px; font-size: 20px; line-height: 1.3; letter-spacing: -.01em; }
+.key .stage-tag { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+.key .stage-tag + h4 { margin-top: 10px; }
+.key blockquote { margin: 14px 0; padding: 12px 16px; border-radius: 8px; background: var(--surface); }
+.key blockquote p { font-size: 15px; line-height: 1.5; }
+.key blockquote .en { color: var(--muted); }
+.key blockquote .src { margin-top: 4px; font-size: 13px; }
+.key > .src { margin-top: auto; }
+.key.unknown { grid-column: 1 / -1; border: 2px dashed var(--muted); }
+.key.unknown > .src { margin-top: 10px; }
+.stage-tag .q { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 2px solid currentColor; font-size: 13px; }
+.trip { display: grid; grid-template-columns: 1fr 1fr; }
+.trip h4 { margin: 0 0 4px; font-size: 17px; line-height: 1.3; }
+.trip p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.trip .phase-name { font-size: 14px; font-weight: 600; }
+.phase + .phase { border-left: 1px dashed var(--muted); }
+.phase + .phase .phase-name { padding-left: 16px; }
+.phase ol { display: grid; grid-template-columns: 1fr 1fr; list-style: none; margin: 0; padding: 0; }
+.stop { position: relative; padding: 56px 20px 24px 0; }
+.phase + .phase .stop { padding-left: 16px; }
+.stop::before { content: ""; position: absolute; left: 0; right: 0; top: 27px; height: 2px; background: var(--muted); }
+.stop-no { position: absolute; top: 14px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--text); color: var(--bg); font-size: 14px; font-weight: 700; box-shadow: 0 0 0 4px var(--bg); }
+.throughout { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 12px 16px; border-radius: 8px; background: var(--surface); }
+.trip .throughout h4 { margin: 0; }
+.chart-note { max-width: 72ch; margin: -8px 0 16px; color: var(--muted); font-size: 15px; }
+.matrix { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 15px; line-height: 1.4; }
+.matrix th, .matrix td { padding: 10px 8px; text-align: left; vertical-align: middle; white-space: nowrap; }
+.matrix thead th { background: var(--surface); font-size: 14px; }
+.matrix th:first-child { padding-left: 16px; white-space: normal; }
+.matrix tbody tr:not(.group) { border-top: 1px solid var(--line); }
+.matrix tbody tr:not(.group) th { font-weight: 500; min-width: 210px; }
+.matrix tbody tr:not(.group):hover { background: var(--surface); }
+.matrix .p { text-align: center; }
+.matrix .src { white-space: nowrap; }
+.matrix .group th { padding-top: 12px; background: color-mix(in srgb, var(--c) 9%, var(--bg)); border-top: 1px solid var(--line); }
+.matrix .group-name { position: sticky; left: 16px; }
+.matrix .swatch { display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; background: var(--c); }
+.matrix .mark { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: var(--c); vertical-align: middle; }
+.strength { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--text); white-space: nowrap; }
+.bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.bars i { width: 5px; height: 6px; border-radius: 1px; background: var(--line); }
+.bars i:nth-child(2) { height: 10px; }
+.bars i:nth-child(3) { height: 14px; }
+.bars i.on { background: var(--accent); }
+.simple { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
+.simple th, .simple td { padding: 12px 16px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.simple thead th { padding-top: 0; font-size: 14px; font-weight: 600; color: var(--muted); }
+.simple tbody th { width: 34%; font-weight: 600; }
+.simple td:last-child { padding-right: 0; }
+.simple .src { white-space: nowrap; }
+.simple td .src { display: block; margin-top: 2px; }
+.simple td .badge { display: block; width: fit-content; margin-top: 6px; white-space: nowrap; }
+.finding-card { height: auto; margin: 16px 0; padding: 20px 24px; }
+.finding-card p { max-width: 72ch; margin: 12px 0; }
+.finding-card > :last-child { margin-bottom: 0; }
+.report-body .finding-card h4 { margin: 0 0 8px; font-size: 18px; }
+.report-body .stage-head { padding-left: 12px; border-left: 6px solid var(--c); }
+.report-body blockquote[class] { border-left-color: var(--c); }
+
+/* Research: two cards that open a page each (research.html) */
+.link-cards { padding-top: 40px; padding-bottom: 64px; }
+.link-card { position: relative; }
+.link-card:hover { border-color: var(--accent); }
+.link-card h2 { font-size: 24px; }
+.link-card h2 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.link-card h2 a:focus-visible { outline: none; }
+.link-card h2 a:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 3px; }
+.link-card p { margin: 8px 0 0; color: var(--muted); }
+.link-card .inside { margin-top: 16px; font-size: 15px; }
+.crumb { margin: 0 0 8px; }
+.crumb a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; text-decoration: none; }
+.crumb a:hover { text-decoration: underline; }
+.above-tabs { margin: 0 0 16px; }
+
+/* Section pages */
 .page-head { padding: 56px 0 40px; border-bottom: 1px solid var(--line); }
 .page-head h1 { font-size: clamp(32px, 5vw, 48px); margin: 0 0 12px; }
 .page-head .lede { margin: 0; }
@@ -243,7 +352,31 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
   .section-head { grid-template-columns: 1fr; gap: 12px; }
 }
+@media (max-width: 760px) {
+  .stats, .keys { grid-template-columns: 1fr; }
+  /* The timeline runs downwards. */
+  .trip, .phase ol { grid-template-columns: 1fr; }
+  .phase + .phase { border-left: 0; border-top: 1px dashed var(--muted); padding-top: 16px; }
+  .phase + .phase .phase-name { padding-left: 0; }
+  .stop, .phase + .phase .stop { padding: 12px 0 12px 44px; }
+  .stop::before { left: 13px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+  .stop:first-child::before { top: 24px; }
+  .stop-no { left: 0; top: 10px; }
+  .throughout { margin-top: 12px; }
+  /* Keep the insight names in view while the dots scroll sideways. */
+  .matrix { min-width: 600px; }
+  .matrix tbody tr:not(.group) th, .matrix thead th:first-child { position: sticky; left: 0; z-index: 1; min-width: 140px; border-right: 1px solid var(--line); }
+  .matrix tbody tr:not(.group) th { background: var(--bg); font-size: 14px; }
+  .stats li { display: flex; align-items: center; gap: 16px; padding: 14px 20px; }
+  .stats strong { flex: none; min-width: 88px; font-size: 30px; }
+  .stats span { margin: 0; }
+}
 @media (max-width: 560px) {
+  .report-body { padding: 4px 12px 16px; }
+  .finding-card { padding: 16px; }
+  .simple { font-size: 15px; }
+  .simple th, .simple td { padding-right: 10px; }
+  .simple .src { white-space: normal; }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .hero { padding: 48px 0 40px; }
   /* Only the numbers fit; the panel below names the selected week. */
@@ -251,6 +384,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   .turn { grid-template-columns: 1fr; gap: 0; }
   .tabs { gap: 0; }
   .tab { flex: 1; padding: 8px 6px; font-size: 15px; line-height: 1.3; }
+  /* Four tabs don't fit in one row on a phone. */
+  .tabs:has(.tab:nth-child(4)) { display: grid; grid-template-columns: 1fr 1fr; }
   .task { flex-wrap: wrap; }
   .task-text { flex-basis: calc(100% - 36px); }
   .task-status { margin-left: 36px; line-height: 1.4; }
@@ -519,15 +654,39 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       </div>
     </div>
 
+    <div class="wrap link-cards">
+      <ul class="grid grid-2">
+        <li class="card link-card">
+          <h2><a href="#desk-research">Desk research</a></h2>
+          <p>What competitors, published studies and online conversations already tell us about splitting costs.</p>
+          <p class="inside">Competitor research · Secondary research · Social listening</p>
+        </li>
+        <li class="card link-card">
+          <h2><a href="#user-interview">User interview</a></h2>
+          <p>What we want to learn, how we ask, and what people who travel with friends have told us.</p>
+          <p class="inside">Research goals · Interview guide · Transcripts · Research report</p>
+        </li>
+      </ul>
+    </div>
+</div>
+<div class="page" data-page="desk-research" data-title="Desk research · Group Trip Expense Splitting" data-parent="research" hidden>
+    <div class="page-head">
+      <div class="wrap">
+        <nav class="crumb" aria-label="Breadcrumb"><a href="#research"><span aria-hidden="true">←</span> Research</a></nav>
+        <h1>Desk research</h1>
+        <p class="lede">What competitors, published studies and online conversations already tell us about splitting costs.</p>
+      </div>
+    </div>
+
     <div class="wrap tabbed">
-      <div class="tabs" role="tablist" aria-label="Research">
-        <button class="tab" role="tab" id="tab-desk-research" aria-controls="panel-desk-research">Desk research</button>
-        <button class="tab" role="tab" id="tab-user-interview" aria-controls="panel-user-interview">User interview</button>
+      <p class="notice above-tabs">Desk research from public sources, gathered with AI. It raises questions for interviews; it isn't evidence from our own users.</p>
+      <div class="tabs" role="tablist" aria-label="Desk research">
+        <button class="tab" role="tab" id="tab-competitor-research" aria-controls="panel-competitor-research">Competitor research</button>
+        <button class="tab" role="tab" id="tab-secondary-research" aria-controls="panel-secondary-research">Secondary research</button>
+        <button class="tab" role="tab" id="tab-social-listening" aria-controls="panel-social-listening">Social listening</button>
       </div>
 
-      <div class="panel" role="tabpanel" id="panel-desk-research" aria-labelledby="tab-desk-research">
-        <p class="notice">Desk research from public sources, gathered with AI. It raises questions for interviews; it isn't evidence from our own users.</p>
-
+      <div class="panel" role="tabpanel" id="panel-competitor-research" aria-labelledby="tab-competitor-research">
         <h2>Competitor research</h2>
         <p class="lead">Recording and splitting costs is well covered. Paying each other back in Vietnam, and keeping your own spending private, look less so.</p>
         <h3 class="sub" id="compare-title">How four ways to split costs handle the key tasks</h3>
@@ -602,44 +761,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           </li>
         </ul>
         <p class="more"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/desk-research/competitor-research/competitor-research.md">Read the full competitor research on GitHub</a></p>
+      </div>
 
-        <h2>Social listening trends</h2>
-        <p class="lead">In 13 Vietnamese forum threads and articles, the stories are mostly about people, not tools.</p>
-        <ul class="grid grid-2">
-          <li class="card finding">
-            <h3>Asking for money back is awkward</h3>
-            <p>One person pays the whole bill, then has to chase everyone. Some let it go rather than ask.</p>
-            <p class="src">SL01, SL02, SL05</p>
-          </li>
-          <li class="card finding">
-            <h3>Equal splits can feel unfair</h3>
-            <p>Two people on a trip stopped speaking after one was charged for an activity they skipped. Others say splitting equally is what keeps a friendship going.</p>
-            <p class="src">SL03, SL05, SL11, SL13</p>
-          </li>
-          <li class="card finding">
-            <h3>Settling late, without records, causes conflict</h3>
-            <p>One friendship ended over a food bill settled at the end of a trip, after the receipts were thrown away.</p>
-            <p class="src">SL06</p>
-          </li>
-          <li class="card finding">
-            <h3>People use transfers and group chats</h3>
-            <p>Bank transfer and a message in the chat are the usual way to settle. Splitting apps hardly come up.</p>
-            <p class="src">SL01, SL02, SL05, SL07</p>
-          </li>
-          <li class="card finding">
-            <h3>Treating depends on the relationship</h3>
-            <p>Paying for others can be a choice, or a way to save face.</p>
-            <p class="src">SL02, SL04, SL12</p>
-          </li>
-          <li class="card finding">
-            <h3>Budgets differ, and it can hurt</h3>
-            <p>One reader who turned down an expensive trip was called stingy and stopped being invited.</p>
-            <p class="src">SL08</p>
-          </li>
-        </ul>
-        <p class="footnote">A small sample that leans towards conflict: only 5 of the 13 sources are mainly about trips.</p>
-        <p class="more"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/desk-research/social-listening.md">Read the full social listening notes on GitHub</a></p>
-
+      <div class="panel" role="tabpanel" id="panel-secondary-research" aria-labelledby="tab-secondary-research">
         <h2>Insights from papers and surveys</h2>
         <p class="lead">Paying up front has a cost, and it falls mostly on the person who does it.</p>
         <ul class="grid grid-2">
@@ -678,7 +802,64 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <p class="more"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/desk-research/cost-splitting-research.md">Read the full notes on papers and surveys on GitHub</a></p>
       </div>
 
-      <div class="panel" role="tabpanel" id="panel-user-interview" aria-labelledby="tab-user-interview">
+      <div class="panel" role="tabpanel" id="panel-social-listening" aria-labelledby="tab-social-listening">
+        <h2>Social listening trends</h2>
+        <p class="lead">In 13 Vietnamese forum threads and articles, the stories are mostly about people, not tools.</p>
+        <ul class="grid grid-2">
+          <li class="card finding">
+            <h3>Asking for money back is awkward</h3>
+            <p>One person pays the whole bill, then has to chase everyone. Some let it go rather than ask.</p>
+            <p class="src">SL01, SL02, SL05</p>
+          </li>
+          <li class="card finding">
+            <h3>Equal splits can feel unfair</h3>
+            <p>Two people on a trip stopped speaking after one was charged for an activity they skipped. Others say splitting equally is what keeps a friendship going.</p>
+            <p class="src">SL03, SL05, SL11, SL13</p>
+          </li>
+          <li class="card finding">
+            <h3>Settling late, without records, causes conflict</h3>
+            <p>One friendship ended over a food bill settled at the end of a trip, after the receipts were thrown away.</p>
+            <p class="src">SL06</p>
+          </li>
+          <li class="card finding">
+            <h3>People use transfers and group chats</h3>
+            <p>Bank transfer and a message in the chat are the usual way to settle. Splitting apps hardly come up.</p>
+            <p class="src">SL01, SL02, SL05, SL07</p>
+          </li>
+          <li class="card finding">
+            <h3>Treating depends on the relationship</h3>
+            <p>Paying for others can be a choice, or a way to save face.</p>
+            <p class="src">SL02, SL04, SL12</p>
+          </li>
+          <li class="card finding">
+            <h3>Budgets differ, and it can hurt</h3>
+            <p>One reader who turned down an expensive trip was called stingy and stopped being invited.</p>
+            <p class="src">SL08</p>
+          </li>
+        </ul>
+        <p class="footnote">A small sample that leans towards conflict: only 5 of the 13 sources are mainly about trips.</p>
+        <p class="more"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/desk-research/social-listening.md">Read the full social listening notes on GitHub</a></p>
+      </div>
+    </div>
+</div>
+<div class="page" data-page="user-interview" data-title="User interview · Group Trip Expense Splitting" data-parent="research" hidden>
+    <div class="page-head">
+      <div class="wrap">
+        <nav class="crumb" aria-label="Breadcrumb"><a href="#research"><span aria-hidden="true">←</span> Research</a></nav>
+        <h1>User interview</h1>
+        <p class="lede">What we want to learn, how we ask, and what people who travel with friends have told us.</p>
+      </div>
+    </div>
+
+    <div class="wrap tabbed">
+      <div class="tabs" role="tablist" aria-label="User interview">
+        <button class="tab" role="tab" id="tab-research-goals" aria-controls="panel-research-goals">Research goals</button>
+        <button class="tab" role="tab" id="tab-interview-guide" aria-controls="panel-interview-guide">Interview guide</button>
+        <button class="tab" role="tab" id="tab-transcripts" aria-controls="panel-transcripts">Transcripts <span class="badge doing">3 done</span></button>
+        <button class="tab" role="tab" id="tab-research-report" aria-controls="panel-research-report">Research report <span class="badge doing">Draft</span></button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-research-goals" aria-labelledby="tab-research-goals">
         <h2>Research questions</h2>
         <p class="lead">Five things we need to learn. The answers decide what the design has to cover.</p>
         <ol class="grid grid-2">
@@ -719,7 +900,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           </li>
         </ol>
         <p class="more"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/research-questions.md">Read the full research questions on GitHub</a></p>
+      </div>
 
+      <div class="panel" role="tabpanel" id="panel-interview-guide" aria-labelledby="tab-interview-guide">
         <h2>Interview guide</h2>
         <p class="lead">24 questions, about 45–60 minutes. We ask about their last trip, not their opinions. Questions are in Vietnamese, as they're asked.</p>
         <div class="accordion">
@@ -794,8 +977,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           </details>
         </div>
         <p class="more"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/interview-guide.md">See the full guide with follow-up questions on GitHub</a></p>
+      </div>
 
-        <h2>Interviews <span class="badge doing">3 done</span></h2>
+      <div class="panel" role="tabpanel" id="panel-transcripts" aria-labelledby="tab-transcripts">
+        <h2>Interviews</h2>
         <p class="lead">A summary and transcript for each person. Names, ages, jobs and places are hidden to protect participants.</p>
         <article class="card interview">
           <h3>P01</h3>
@@ -1078,6 +1263,380 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         </article>
         <p class="footnote">Transcripts were made automatically and haven't been checked against the recordings. With only three people, treat anything said by one person as a weak signal.</p>
       </div>
+
+      <div class="panel" role="tabpanel" id="panel-research-report" aria-labelledby="tab-research-report">
+        <h2>Research report</h2>
+        <p class="lead">What 8 interviews tell us about how friends split costs. AI drafted the insights and nobody has validated them yet, so treat every conclusion as provisional.</p>
+        <ul class="stats">
+          <li><strong>8</strong><span>people interviewed about a real trip</span></li>
+          <li><strong>6 of 8</strong><span>describe one person doing the adding-up</span></li>
+          <li><strong>12</strong><span>insights: 2 strong, 8 medium, 2 still hypotheses</span></li>
+        </ul>
+
+        <h3 class="sub">Key insights</h3>
+        <ol class="keys">
+          <li class="key">
+            <h4><span class="n">1.</span> The hardest work comes after the trip, and it falls on one person</h4>
+            <p>They rebuild the costs, write the formulas and divide the total.</p>
+            <blockquote><p lang="vi">“Chắc là cái lúc mà làm hàm cuối cùng thôi.”</p><p class="en">Probably the part at the end, writing the formulas.</p><p class="src">P06 · I-16</p></blockquote>
+            <p class="src">IN-05</p>
+          </li>
+          <li class="key">
+            <h4><span class="n">2.</span> That work is hard partly because details weren't captured at the time</h4>
+            <p>People put off logging, and bills don't show who took part.</p>
+            <blockquote><p lang="vi">“Thường là nói chuyện rồi chơi nên không nghĩ đến việc đưa lên app.”</p><p class="en">Usually we're chatting and having fun, so we don't think about putting it in the app.</p><p class="src">P01 · I-01</p></blockquote>
+            <p class="src">IN-01, IN-03</p>
+          </li>
+          <li class="key">
+            <h4><span class="n">3.</span> Members want to see which costs make up their total</h4>
+            <p>They want more than the final figure.</p>
+            <blockquote><p lang="vi">“mình chỉ biết vậy thôi chứ mình không thực sự biết là cái cụ thể cái số tiền mình bỏ ra gồm những khoản gì khoản gì”</p><p class="en">You only know the figure. You don't really know what your money went on.</p><p class="src">P05 · I-31</p></blockquote>
+            <p class="src">IN-06a</p>
+          </li>
+          <li class="key">
+            <h4><span class="n">4.</span> Friends usually pay back within days, but asking still feels awkward to some</h4>
+            <blockquote><p lang="vi">“mình cứ rất ngại đi đòi tiền người ta ấy”</p><p class="en">I feel really awkward asking people for money.</p><p class="src">P05 · I-40</p></blockquote>
+            <p class="src">IN-07</p>
+          </li>
+          <li class="key unknown">
+            <p class="stage-tag"><span class="q" aria-hidden="true">?</span>Still unknown</p>
+            <h4><span class="n">5.</span> We can't yet say whether people want privacy from their own group</h4>
+            <p>Nobody described hiding a cost, but most weren't asked directly. This matters because privacy is central to the brief.</p>
+            <p class="src">IN-06a</p>
+          </li>
+        </ol>
+
+        <h3 class="sub">What happens at each stage of a trip</h3>
+        <div class="trip">
+          <div class="phase">
+            <p class="phase-name" id="phase-1">During the trip</p>
+            <ol start="1" aria-labelledby="phase-1">
+              <li class="stop"><span class="stop-no" aria-hidden="true">1</span><h4>Pay and record</h4><p>People often log costs later, and some details never get written down.</p></li>
+              <li class="stop"><span class="stop-no" aria-hidden="true">2</span><h4>Decide the split</h4><p>Equal is the easy default, until one person's cost is much higher or lower.</p></li>
+            </ol>
+          </div>
+          <div class="phase">
+            <p class="phase-name" id="phase-3">After the trip</p>
+            <ol start="3" aria-labelledby="phase-3">
+              <li class="stop"><span class="stop-no" aria-hidden="true">3</span><h4>Add it all up</h4><p>One person rebuilds the costs. Others want to see what their total is made of.</p></li>
+              <li class="stop"><span class="stop-no" aria-hidden="true">4</span><h4>Settle up</h4><p>Friends usually pay back within days, but asking can feel awkward.</p></li>
+            </ol>
+          </div>
+          <div class="throughout"><p class="phase-name">Throughout</p><h4>Use a shared tool</h4><p>It only works if the whole group will use it.</p></div>
+        </div>
+
+        <h3 class="sub" id="evidence-title">Who told us what</h3>
+        <p class="chart-note">Each dot is a person whose interview supports the insight. A blank isn't a "no": they may not have been asked, or may see it differently.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="evidence-title">
+          <table class="matrix" aria-labelledby="evidence-title">
+            <thead><tr><th scope="col">Insight</th><th scope="col" class="p">P01</th><th scope="col" class="p">P02</th><th scope="col" class="p">P03</th><th scope="col" class="p">P04</th><th scope="col" class="p">P05</th><th scope="col" class="p">P06</th><th scope="col" class="p">P07</th><th scope="col" class="p">P08</th><th scope="col">People</th><th scope="col">Evidence</th></tr></thead>
+            <tbody class="s1">
+              <tr class="group"><th scope="rowgroup" colspan="11"><span class="group-name"><span class="swatch" aria-hidden="true"></span>Pay and record</span></th></tr>
+              <tr><th scope="row">Logging waits until later <span class="src">IN-01</span></th><td class="p" title="P01: supports IN-01"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P05: supports IN-01"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P06: supports IN-01"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P07: supports IN-01"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P08: supports IN-01"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td>5 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Strong</span></td></tr>
+              <tr><th scope="row">Costs without a trace get lost <span class="src">IN-02</span></th><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P03: supports IN-02"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P06: supports IN-02"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P07: supports IN-02"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P08: supports IN-02"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td>4 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+              <tr><th scope="row">Bills don't say who took part <span class="src">IN-03</span></th><td class="p" title="P01: supports IN-03"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P03: supports IN-03"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P08: supports IN-03"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td>3 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+            </tbody>
+            <tbody class="s2">
+              <tr class="group"><th scope="rowgroup" colspan="11"><span class="group-name"><span class="swatch" aria-hidden="true"></span>Decide the split</span></th></tr>
+              <tr><th scope="row">Equal splits keep things easy, until the gap is big <span class="src">IN-04</span></th><td class="p" title="P01: supports IN-04"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P02: supports IN-04"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P05: supports IN-04"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P06: supports IN-04"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td>4 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+            </tbody>
+            <tbody class="s3">
+              <tr class="group"><th scope="rowgroup" colspan="11"><span class="group-name"><span class="swatch" aria-hidden="true"></span>Add it all up</span></th></tr>
+              <tr><th scope="row">One person carries the adding-up <span class="src">IN-05</span></th><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P02: supports IN-05"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P04: supports IN-05"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P05: supports IN-05"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P06: supports IN-05"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P07: supports IN-05"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P08: supports IN-05"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td>6 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Strong</span></td></tr>
+              <tr><th scope="row">Several people pay, so debts cross over <span class="src">IN-10</span></th><td class="p" title="P01: supports IN-10"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P02: supports IN-10"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P03: supports IN-10"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P05: supports IN-10"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P07: supports IN-10"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P08: supports IN-10"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td>6 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+              <tr><th scope="row">People want to see which costs they're paying for <span class="src">IN-06a</span></th><td class="p" title="P01: supports IN-06a"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P02: supports IN-06a"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P05: supports IN-06a"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P08: supports IN-06a"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td>4 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+              <tr><th scope="row">Some people want to see how the total was worked out <span class="src">IN-06b</span></th><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P06: supports IN-06b"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P07: supports IN-06b"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td>2 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+            </tbody>
+            <tbody class="s4">
+              <tr class="group"><th scope="rowgroup" colspan="11"><span class="group-name"><span class="swatch" aria-hidden="true"></span>Settle up</span></th></tr>
+              <tr><th scope="row">Asking for money is awkward, even when friends pay quickly <span class="src">IN-07</span></th><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P03: supports IN-07"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P05: supports IN-07"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P06: supports IN-07"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P08: supports IN-07"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td>4 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+              <tr><th scope="row">The last step happens outside the tool <span class="src">IN-08</span></th><td class="p" title="P01: supports IN-08"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P03: supports IN-08"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P06: supports IN-08"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td>3 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Hypothesis</span></td></tr>
+            </tbody>
+            <tbody class="s5">
+              <tr class="group"><th scope="rowgroup" colspan="11"><span class="group-name"><span class="swatch" aria-hidden="true"></span>Use a shared tool</span></th></tr>
+              <tr><th scope="row">A tool only works if the whole group will use it <span class="src">IN-09</span></th><td class="p" title="P01: supports IN-09"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P02: supports IN-09"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p" title="P05: supports IN-09"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P06: supports IN-09"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td>4 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+              <tr><th scope="row">People guard location and bank details from the app <span class="src">IN-11</span></th><td class="p" title="P01: supports IN-11"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p" title="P02: supports IN-11"><span class="mark" aria-hidden="true"></span><span class="sr-only">Yes</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td class="p"><span class="sr-only">No dot</span></td><td>2 of 8</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Hypothesis</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub" id="assumed-title">What we assumed, and what we heard</h3>
+        <table class="simple" aria-labelledby="assumed-title">
+          <thead><tr><th scope="col">We assumed</th><th scope="col">Result</th><th scope="col">What we heard</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Asking for money is the hardest part</th><td><strong>Doubtful</strong></td><td>Adding up was named as the hardest part instead. <span class="src">IN-05, IN-07</span></td></tr>
+            <tr><th scope="row">Costs aren't recorded as they happen</th><td><strong>Mostly supported</strong></td><td>Most log later, with two clear exceptions. <span class="src">IN-01</span></td></tr>
+            <tr><th scope="row">One or two people pay up front</th><td><strong>Mixed</strong></td><td>Several payers is more common here. <span class="src">IN-10</span></td></tr>
+            <tr><th scope="row">Groups pool money first</th><td><strong>Not supported</strong></td><td>Not among friends. <span class="src">IN-10</span></td></tr>
+            <tr><th scope="row">Friends split equally by default</th><td><strong>Mostly supported</strong></td><td>Yes, but often only among those who took part. <span class="src">IN-04</span></td></tr>
+            <tr><th scope="row">People want to keep some spending private</th><td><strong>Not answered</strong></td><td>Nobody described hiding a cost, but most weren't asked directly. <span class="src">IN-06a</span></td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="sub" id="opps-title">Opportunities to discuss</h3>
+        <p class="chart-note">Problems worth solving, suggested by AI. The team decides which to take forward.</p>
+        <table class="simple" aria-labelledby="opps-title">
+          <thead><tr><th scope="col">Who</th><th scope="col">Struggles to</th><th scope="col">Evidence</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="src">O1</span> The person adding up</th><td>Put scattered costs together by hand after the trip <span class="badge doing">Suggested start</span></td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Strong</span> <span class="src">IN-05, plus IN-10 (medium)</span></td></tr>
+            <tr><th scope="row"><span class="src">O2</span> People who pay</th><td>Record costs without interrupting what they're doing <span class="badge doing">Suggested start</span></td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Strong</span> <span class="src">IN-01, plus IN-02 (medium)</span></td></tr>
+            <tr><th scope="row"><span class="src">O3</span> The person adding up</th><td>Split a cost correctly when nothing shows who took part</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span> <span class="src">IN-03, IN-04</span></td></tr>
+            <tr><th scope="row"><span class="src">O4</span> Members</th><td>Understand what they owe when they only see a total</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span> <span class="src">IN-06a, IN-06b</span></td></tr>
+            <tr><th scope="row"><span class="src">O5</span> People who are owed money</th><td>Follow up without feeling they're pressuring a friend</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span> <span class="src">IN-07</span></td></tr>
+          </tbody>
+        </table>
+        <p class="footnote"><strong>Overall confidence: medium.</strong> Two insights are strong, eight are medium, and two are hypotheses. The report covers P01–P08; only P01–P03 are in the Transcripts tab.</p>
+
+        <h3 class="sub">Full report</h3>
+        <div class="accordion">
+          <details>
+            <summary>Objectives and methodology <span class="count">Partly written</span></summary>
+            <div class="report-body">
+              <p><strong>Why we did this research:</strong> <em>To be added</em></p>
+              <p><strong>What we wanted to learn</strong> (<a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/research-questions.md">research-questions.md</a>):</p>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Question Insights that help answer it table"><table class="compare report-table">
+                <thead><tr><th scope="col"><span class="sr-only">Code</span></th><th scope="col">Question</th><th scope="col">Insights that help answer it</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">RQ1</th><td>What do friends want the whole group to see, and what do they keep to themselves?</td><td>IN-06a, IN-06b, IN-11. <strong>Only partly answered</strong></td></tr>
+                  <tr><th scope="row">RQ2</th><td>What makes settling up hard?</td><td>IN-05, IN-07, IN-08</td></tr>
+                  <tr><th scope="row">RQ3</th><td>When, how and by whom are costs recorded, and which get forgotten?</td><td>IN-01, IN-02, IN-03, IN-09</td></tr>
+                  <tr><th scope="row">RQ4</th><td>How does money move on a friends' trip?</td><td>IN-10</td></tr>
+                  <tr><th scope="row">RQ5</th><td>How do groups decide how to split a cost?</td><td>IN-03, IN-04</td></tr>
+                </tbody>
+              </table></div>
+              <p><strong>Who we spoke to:</strong> 8 people, interviewed in Vietnamese between 19 and 23 December 2026 by four interviewers.</p>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Group Size and length Role with money table"><table class="compare report-table">
+                <thead><tr><th scope="col"><span class="sr-only">Code</span></th><th scope="col">Group</th><th scope="col">Size and length</th><th scope="col">Role with money</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">P01</th><td>Colleagues who are close friends</td><td>5 people, 3 days</td><td>One of several payers</td></tr>
+                  <tr><th scope="row">P02</th><td>Close friends</td><td>3 people, 6 days</td><td>Member, took turns paying</td></tr>
+                  <tr><th scope="row">P03</th><td>Friends who used to work together</td><td>3 people, 3 days</td><td>One of several payers</td></tr>
+                  <tr><th scope="row">P04</th><td>Neighbouring families</td><td>47 people, length not recorded</td><td>Member</td></tr>
+                  <tr><th scope="row">P05</th><td>Friends</td><td>4 people, 5 days</td><td>Bookkeeper and main payer</td></tr>
+                  <tr><th scope="row">P06</th><td>Friends</td><td>3 people, 3–5 days</td><td>Bookkeeper and main payer</td></tr>
+                  <tr><th scope="row">P07</th><td>University friends</td><td>About 4–6 people, 4 days</td><td>One of several payers, starts the settling up</td></tr>
+                  <tr><th scope="row">P08</th><td>Friends</td><td>7 people, length not recorded</td><td>Bookkeeper, one of several payers</td></tr>
+                </tbody>
+              </table></div>
+              <p><strong>How the data was analysed:</strong></p>
+              <ol>
+                <li>AI-made transcripts were anonymised and given participant codes.</li>
+                <li>AI drafted the insights from the transcripts, then recorded the grouping in a <a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/themes.md">theme table</a> afterwards.</li>
+                <li>AI challenged each insight with five questions. Several were downgraded, split or reworded as a result.</li>
+                <li>A script checked that every quote appears word for word in the right person's turn.</li>
+                <li>The owner validates each insight: <strong>not done yet</strong>.</li>
+              </ol>
+              <p><strong>How people were recruited, and why these people:</strong> <em>To be added</em></p>
+            </div>
+          </details>
+          <details>
+            <summary>Insight list <span class="count">12 insights, ranked</span></summary>
+            <div class="report-body">
+              <p>Ranks are AI proposals <code>[to confirm]</code>.</p>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Rank Insight Statement Quotes Strength table"><table class="compare report-table">
+                <thead><tr><th scope="col">Rank</th><th scope="col">Insight</th><th scope="col">Statement</th><th scope="col">Quotes</th><th scope="col">Strength</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">1</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-05-one-person-carries-the-adding-up.md">IN-05</a></td><td>The person who adds up the costs needs the calculation to take less manual work, so that the end of the trip doesn't become a chore for one person.</td><td>I-24, I-25, I-16, I-26, I-27, I-71</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Strong</span></td></tr>
+                  <tr><th scope="row">2</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-01-logging-waits-until-later.md">IN-01</a></td><td>People who pay for the group need to capture a cost without stopping what they're doing, so that they can stay in the moment and still have a complete record later.</td><td>I-01, I-02, I-03, I-04, I-05</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Strong</span></td></tr>
+                  <tr><th scope="row">3</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-03-bills-dont-say-who-took-part.md">IN-03</a></td><td>The person adding up needs to know who took part in each cost, so that they can split it correctly without asking everyone again.</td><td>I-14, I-15, I-17, I-18</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+                  <tr><th scope="row">4</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-06a-people-want-to-see-which-costs-theyre-paying-for.md">IN-06a</a></td><td>Group members need to see which costs make up their total, so that they know what their money went on.</td><td>I-31, I-33, I-35, I-36, I-72</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+                  <tr><th scope="row">5</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-07-asking-for-money-is-awkward-even-when-friends-pay-quickly.md">IN-07</a></td><td>The person who is owed money needs people to know what to pay and when, so that they don't have to chase friends personally.</td><td>I-40, I-41, I-42, I-43, I-44</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+                  <tr><th scope="row">6</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-09-a-tool-only-works-if-the-whole-group-will-use-it.md">IN-09</a></td><td>Someone who wants their group to share a tool needs friends to find it worth joining, so that the group doesn't fall back on notes and spreadsheets.</td><td>I-52, I-53, I-54, I-55</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+                  <tr><th scope="row">7</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-02-costs-without-a-trace-get-lost.md">IN-02</a></td><td>People who pay in cash or without a receipt need to leave some trace at the time, so that the cost isn't forgotten or pieced together from memory later.</td><td>I-08, I-09, I-10, I-11</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+                  <tr><th scope="row">8</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-04-equal-splits-keep-things-easy-until-the-gap-is-big.md">IN-04</a></td><td>Friends sharing costs need a quick equal split by default, with a way to separate big differences, so that nobody has to fuss over small amounts.</td><td>I-20, I-19, I-21, I-17</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+                  <tr><th scope="row">9</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-06b-some-people-want-to-see-how-the-total-was-worked-out.md">IN-06b</a></td><td>People who check the numbers need to see how the total was worked out, so that they can trust it.</td><td>I-32, I-34, I-73</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+                  <tr><th scope="row">10</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-10-several-people-pay-so-debts-cross-over.md">IN-10</a></td><td>Groups where several people pay need a clear answer on who pays whom at the end, so that nobody has to untangle it by hand.</td><td>I-59, I-44, I-60, I-61, I-28, I-62</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+                  <tr><th scope="row">11</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-08-the-last-step-happens-outside-the-tool.md">IN-08</a></td><td>People paying a friend back need the bank details and amount ready when they pay, so that they don't have to ask for them.</td><td>I-49, I-50, I-51</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Hypothesis</span></td></tr>
+                  <tr><th scope="row">12</th><td><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-11-people-guard-location-and-bank-details-from-the-app.md">IN-11</a></td><td>People using an AI feature for expenses need control over their location and bank details, so that they don't feel watched or exposed.</td><td>I-66, I-67, I-68</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Hypothesis</span></td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+          <details>
+            <summary>Detailed findings and evidence <span class="count">With quotes</span></summary>
+            <div class="report-body">
+              <p>Findings follow the order of a trip. Each insight file has the full evidence and the five challenge answers.</p>
+              <h3 class="stage-head s1">During the trip: paying and recording</h3>
+              <article class="card finding-card">
+                <h4>IN-01 · Logging waits until later</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Strong</span> · 5 of 8 [P01, P05, P06, P07, P08]</p>
+                <p>People rarely record a cost as they pay, for two different reasons. Some are busy enjoying the trip (P01, P08). Others decide to wait, because logging on the spot is a nuisance (P05, P06).</p>
+                <blockquote class="s1"><p lang="vi">“Thường là nói chuyện rồi chơi nên không nghĩ đến việc đưa lên app.”</p><p class="en">Usually we're chatting and having fun, so we don't think about putting it in the app.</p><p class="src">P01 · I-01</p></blockquote>
+                <blockquote class="s1"><p lang="vi">“Em cũng không thích cái cảm giác là phải ghi ngay lập tức, mà em sẽ để những khi nào mà hợp lý, thời gian hợp lý em sẽ ghi sau.”</p><p class="en">I don't like feeling I have to log it immediately. I'll do it later, when it suits.</p><p class="src">P06 · I-03</p></blockquote>
+                <p><strong>Different view:</strong> P02 and P07 log straight after paying. P03 settles each cost on the spot, so there's nothing to log.</p>
+                <p><strong>Not known:</strong> whether late logging leads to mistakes. Most say nothing was missed.</p>
+              </article>
+              <article class="card finding-card">
+                <h4>IN-02 · Costs without a trace get lost</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span> · 4 of 8 [P03, P06, P07, P08]</p>
+                <p>Cash and street food leave no record, so people make a point of noting them, or lose track. Bank and app payments can be traced later.</p>
+                <blockquote class="s1"><p lang="vi">“Nếu mà phải chi tiền mặt thì thường là dễ bị quên”</p><p class="en">If you have to pay cash, it's usually easy to forget.</p><p class="src">P06 · I-08</p></blockquote>
+                <blockquote class="s1"><p lang="vi">“mỗi đứa nhớ một kiểu, phải ngồi nhẩm lại”</p><p class="en">Everyone remembers it differently, so we have to work it out again.</p><p class="src">P08 · I-09</p></blockquote>
+                <p><strong>Different view:</strong> P05 says nothing was ever missed. They pay only by transfer and write the reason in the message.</p>
+                <p><strong>Not known:</strong> how often this happens. Only P08 describes a cost actually being forgotten.</p>
+              </article>
+              <article class="card finding-card">
+                <h4>IN-03 · Bills don't say who took part</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span> · 3 of 8 [P01, P03, P08]</p>
+                <p>A bill shows dishes and prices, not who ate. When the group changes from day to day, the person adding up has to remember or ask.</p>
+                <blockquote class="s1"><p lang="vi">“mà bill thì có món với tiền chứ làm gì ghi ai ăn”</p><p class="en">A bill has dishes and prices. It doesn't say who ate.</p><p class="src">P08 · I-14</p></blockquote>
+                <blockquote class="s1"><p lang="vi">“đôi khi em chụp bill nhưng không nhớ bao nhiêu người đã order trong bill đó, phải đi hỏi lại”</p><p class="en">Sometimes I photograph a bill but don't remember how many people ordered on it, so I have to go back and ask.</p><p class="src">P03 · I-15</p></blockquote>
+                <p><strong>Different view:</strong> in P02's small, stable group almost everything is split equally, so it rarely matters.</p>
+                <p><strong>Not known:</strong> whether it gets worse with larger groups or with people coming and going.</p>
+              </article>
+              <h3 class="stage-head s2">Deciding how to split</h3>
+              <article class="card finding-card">
+                <h4>IN-04 · Equal splits keep things easy, until the gap is big</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span> · 4 of 8 [P01, P02, P05, P06]</p>
+                <p>Splitting equally is a choice to avoid fuss. People make an exception when one person's cost is much higher or lower.</p>
+                <blockquote class="s2"><p lang="vi">“nếu mà tính theo chi ly từng người một thì nó sẽ hơi kiểu hơi rườm rà ấy”</p><p class="en">Working it out precisely for each person would be a bit of a hassle.</p><p class="src">P05 · I-20</p></blockquote>
+                <blockquote class="s2"><p lang="vi">“Có lúc thì kiểu chênh ít thì bọn em sẽ chia bằng.”</p><p class="en">When the difference is small, we split equally.</p><p class="src">P06 · I-21</p></blockquote>
+                <p><strong>Different view:</strong> P01's group agreed that the interns would pay a smaller share. P08's group splits only among those who took part. P02 sometimes overpays on nights out and says nothing.</p>
+                <p><strong>Not known:</strong> where "too big a difference" starts. Nobody gave an amount.</p>
+              </article>
+              <h3 class="stage-head s3">After the trip: adding up</h3>
+              <article class="card finding-card">
+                <h4>IN-05 · One person carries the adding-up</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Strong</span> · 6 of 8 [P02, P04, P05, P06, P07, P08]</p>
+                <p>Without an app, one person scrolls through chats, copies costs and writes formulas. P05, P06 and P08 each named part of this as the most tiring step.</p>
+                <blockquote class="s3"><p lang="vi">“Về đến nhà tui phải kéo lại nguyên cái group chat, lướt từ ngày đầu tiên.”</p><p class="en">Back home I had to scroll through the whole group chat from day one.</p><p class="src">P08 · I-24</p></blockquote>
+                <blockquote class="s3"><p lang="vi">“Chắc là cái lúc mà làm hàm cuối cùng thôi.”</p><p class="en">Probably the part at the end, writing the formulas.</p><p class="src">P06 · I-16</p></blockquote>
+                <p><strong>Different view:</strong> with an app, the calculation is automatic (P01). P06 is happy with their spreadsheet, and P05 puts the calculation at about 15 minutes.</p>
+                <p><strong>Not known:</strong> how long P06 and P08 spent, and how P04's organiser feels about the work.</p>
+              </article>
+              <article class="card finding-card">
+                <h4>IN-10 · Several people pay, so debts cross over</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span> · 6 of 8 [P01, P02, P03, P05, P07, P08]</p>
+                <p>In most groups several people pay. Someone then has to work out who pays whom, unless an app does it.</p>
+                <blockquote class="s3"><p lang="vi">“Có 3 người được nhận, 4 người phải trả, nên tui còn phải ngồi ghép”</p><p class="en">Three people were owed and four had to pay, so I still had to match them up.</p><p class="src">P08 · I-44</p></blockquote>
+                <blockquote class="s3"><p lang="vi">“Thì dòng tiền nó bị kiểu rối vào nhau”</p><p class="en">The money flows get tangled up.</p><p class="src">P07 · I-59</p></blockquote>
+                <p><strong>Different view:</strong> P06 pays about 80% up front, which keeps it simple. In P04's group everyone usually pays one organiser.</p>
+                <p><strong>Not known:</strong> whether people prefer one payer or several. P05 and P02 lean in opposite directions.</p>
+              </article>
+              <article class="card finding-card">
+                <h4>IN-06a · People want to see which costs they're paying for</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span> · 4 of 8 [P01, P02, P05, P08]</p>
+                <p>A single figure isn't enough for some members. They want to know what it's made of, and would rather not have to ask in front of the group.</p>
+                <blockquote class="s3"><p lang="vi">“mình chỉ biết vậy thôi chứ mình không thực sự biết là cái cụ thể cái số tiền mình bỏ ra gồm những khoản gì khoản gì”</p><p class="en">You only know the figure. You don't really know what your money went on.</p><p class="src">P05 · I-31</p></blockquote>
+                <blockquote class="s3"><p lang="vi">“Tui gửi nguyên cái bảng luôn, chứ không chỉ nhắn mỗi con số, để ai thắc mắc thì tự dò.”</p><p class="en">I send the whole table, not just the number, so anyone with a question can check it themselves.</p><p class="src">P08 · I-33</p></blockquote>
+                <p><strong>Different view:</strong> P04 simply pays what they're told. P03 only checks that the total seems reasonable.</p>
+                <p><strong>Not known:</strong> whether anyone wants to hide a cost or a total from the group.</p>
+              </article>
+              <article class="card finding-card">
+                <h4>IN-06b · Some people want to see how the total was worked out</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span> · 2 of 8 [P06, P07]</p>
+                <p>Two participants point to the calculation itself. P06 checks the formulas. P07's friend got a different answer from the app and stopped trusting it.</p>
+                <blockquote class="s3"><p lang="vi">“có người tin, có người không tin”</p><p class="en">Some people trust it, some don't.</p><p class="src">P07 · I-32</p></blockquote>
+                <blockquote class="s3"><p lang="vi">“Em rà soát lại file để em biết được là các cái công thức bên trong nó đúng.”</p><p class="en">I go through the file to know the formulas inside are right.</p><p class="src">P06 · I-34</p></blockquote>
+                <p><strong>Different view:</strong> P02 trusts the app completely and doesn't recalculate.</p>
+                <p><strong>Not known:</strong> how common this is. P07's account is second-hand.</p>
+              </article>
+              <h3 class="stage-head s4">Settling up</h3>
+              <article class="card finding-card">
+                <h4>IN-07 · Asking for money is awkward, even when friends pay quickly</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span> · 4 of 8 [P03, P05, P06, P08]</p>
+                <p>Payment is usually quick, but asking can be uncomfortable. In larger groups someone also has to track who has paid.</p>
+                <blockquote class="s4"><p lang="vi">“mình cứ rất ngại đi đòi tiền người ta ấy”</p><p class="en">I feel really awkward asking people for money.</p><p class="src">P05 · I-40</p></blockquote>
+                <blockquote class="s4"><p lang="vi">“Cũng có đứa im im, tui phải hú một câu.”</p><p class="en">Some go quiet, so I have to give them a shout.</p><p class="src">P08 · I-44</p></blockquote>
+                <p><strong>Different view:</strong> P02, P04 and P07 describe people paying without being chased. P01's group accepted that an intern had to wait for payday.</p>
+                <p><strong>Not known:</strong> how it feels to be reminded, and what happens when someone never pays.</p>
+              </article>
+              <article class="card finding-card">
+                <h4>IN-08 · The last step happens outside the tool</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Hypothesis</span> · 3 of 8 [P01, P03, P06]</p>
+                <p>The transfer happens in a banking app, so people may need to ask for a QR code or account number first.</p>
+                <blockquote class="s4"><p lang="vi">“nhiều khi mọi người không để ý nên vẫn phải hỏi”</p><p class="en">People often don't notice it, so they still have to ask.</p><p class="src">P01 · I-49</p></blockquote>
+                <p><strong>Different view:</strong> P02's friends already have each other's details.</p>
+                <p><strong>Not known:</strong> how often this is a problem. <strong>This is a hypothesis:</strong> only P01 describes real friction.</p>
+              </article>
+              <h3 class="stage-head s5">Choosing and trusting a tool</h3>
+              <article class="card finding-card">
+                <h4>IN-09 · A tool only works if the whole group will use it</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span> · 4 of 8 [P01, P02, P05, P06]</p>
+                <p>Three separate things stop a group from sharing a tool: the effort to join (P01, P06), paying for something used a few times a year (P02), and no habit or need (P05).</p>
+                <blockquote class="s5"><p lang="vi">“mọi người đang chưa có thói quen đấy”</p><p class="en">People don't have the habit yet.</p><p class="src">P05 · I-52</p></blockquote>
+                <blockquote class="s5"><p lang="vi">“không muốn trả tiền cho app mà một năm chỉ dùng vài lần”</p><p class="en">I don't want to pay for an app I use a few times a year.</p><p class="src">P02 · I-54</p></blockquote>
+                <p><strong>Different view:</strong> P07's whole group uses one, helped by using it at home. P04 was keen as soon as they heard such apps exist.</p>
+                <p><strong>Not known:</strong> why P05's friends weren't interested. We only have P05's view.</p>
+              </article>
+              <article class="card finding-card">
+                <h4>IN-11 · People guard location and bank details from the app</h4>
+                <p><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Hypothesis</span> · 2 of 8 [P01, P02]</p>
+                <p>Two people didn't want an app or its AI to see their location or bank details.</p>
+                <blockquote class="s5"><p lang="vi">“Nếu lúc nào app cũng truy cập vị trí 24/7 thì thấy không hay, có cảm giác bị xâm phạm.”</p><p class="en">If the app accessed my location 24/7, I wouldn't like it. It would feel intrusive.</p><p class="src">P01 · I-66</p></blockquote>
+                <blockquote class="s5"><p lang="vi">“chị hơi lo là chụp hóa đơn lên liệu có bị lộ thông tin liên quẹt thẻ hay tài khoản ngân hàng đính kèm không”</p><p class="en">I'm a bit worried a receipt photo could reveal card or bank details on it.</p><p class="src">P02 · I-68</p></blockquote>
+                <p><strong>Different view:</strong> P03 was comfortable with both reading bills and location reminders.</p>
+                <p><strong>Not known:</strong> what people would really do. <strong>This is a hypothesis:</strong> they were reacting to an idea we described.</p>
+              </article>
+              <h3>What this means for our assumptions</h3>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Assumption What the interviews suggest table"><table class="compare report-table">
+                <thead><tr><th scope="col">Assumption</th><th scope="col">What the interviews suggest</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Asking for money is the hardest part</th><td><strong>Doubtful.</strong> Adding up was named instead (IN-05, IN-07)</td></tr>
+                  <tr><th scope="row">Costs aren't recorded as they happen</th><td><strong>Mostly supported</strong>, with two clear exceptions (IN-01)</td></tr>
+                  <tr><th scope="row">One or two people pay up front</th><td><strong>Mixed.</strong> Several payers is more common here (IN-10)</td></tr>
+                  <tr><th scope="row">Groups pool money first</th><td><strong>Not supported</strong> for friends (IN-10)</td></tr>
+                  <tr><th scope="row">Friends split equally by default</th><td><strong>Mostly supported</strong>, often only among those who took part (IN-04)</td></tr>
+                  <tr><th scope="row">People want to keep some spending private</th><td><strong>Not answered</strong> (IN-06a)</td></tr>
+                </tbody>
+              </table></div>
+              <h3>Heard from one person only</h3>
+              <p>These are in the <a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/themes.md">theme table</a> and aren't used as findings: smaller shares based on ability to pay [P01], a free plan's daily limit [P02], letting small costs go [P03], splitting by household headcount [P04], joining activities reluctantly [P05], and mixing household and trip costs [P07].</p>
+            </div>
+          </details>
+          <details>
+            <summary>Recommendations <span class="count">For discussion</span></summary>
+            <div class="report-body">
+              <p>AI suggested these, and the team decides. They describe user problems, not features.</p>
+              <h3>Where it hurts most</h3>
+              <ol>
+                <li><strong>Adding up after the trip</strong> (IN-05): the best supported, and named as the most tiring part.</li>
+                <li><strong>Details missing by the time someone adds up</strong> (IN-01, IN-03): this makes the first problem worse.</li>
+                <li><strong>A total with nothing behind it</strong> (IN-06a): leaves members unsure, and asking feels awkward.</li>
+              </ol>
+              <h3>Opportunities to consider</h3>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Opportunity Based on Evidence table"><table class="compare report-table">
+                <thead><tr><th scope="col"><span class="sr-only">Code</span></th><th scope="col">Opportunity</th><th scope="col">Based on</th><th scope="col">Evidence</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">O1</th><td>The person adding up struggles after the trip because costs are scattered and have to be put together by hand</td><td>IN-05, IN-10</td><td>Strong for IN-05</td></tr>
+                  <tr><th scope="row">O2</th><td>People who pay struggle to record costs during the trip because it interrupts what they're doing</td><td>IN-01, IN-02</td><td>Strong for IN-01</td></tr>
+                  <tr><th scope="row">O3</th><td>The person adding up struggles to split a cost correctly because nothing shows who took part</td><td>IN-03, IN-04</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+                  <tr><th scope="row">O4</th><td>Members struggle to understand what they owe because they only see a total</td><td>IN-06a, IN-06b</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+                  <tr><th scope="row">O5</th><td>People who are owed money find it hard to follow up because it feels like pressuring a friend</td><td>IN-07</td><td><span class="strength"><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span></td></tr>
+                </tbody>
+              </table></div>
+              <p><strong>Suggested starting point:</strong> O1 and O2 together. Adding up is where people feel the pain, and late recording is one of its causes. <strong>Trade-off:</strong> groups that already use an app feel O1 much less, so check that the people you're designing for don't use one.</p>
+              <p><strong>Your decision:</strong> <em>To be added</em></p>
+              <h3>Constraint on any solution</h3>
+              <p>A solution that needs the whole group to join has to be worth it for the least interested friend (IN-09).</p>
+              <h3>Research to do before deciding</h3>
+              <ol>
+                <li><strong>Privacy within the group:</strong> ask about a real cost or total someone didn't want others to see (IN-06a).</li>
+                <li><strong>The bookkeeper's time:</strong> ask how long the last adding-up took, step by step (IN-05).</li>
+                <li><strong>Paying back:</strong> ask about the last time someone needed bank details (IN-08), and how it felt to be reminded (IN-07).</li>
+                <li><strong>Location and bank details:</strong> watch what people allow in a prototype, rather than asking (IN-11).</li>
+              </ol>
+            </div>
+          </details>
+          <details>
+            <summary>Limitations <span class="count">Partly written</span></summary>
+            <div class="report-body">
+              <ul>
+                <li><strong>Small sample:</strong> 8 people. Counts show who said something, not how common it is.</li>
+                <li><strong>Mixed groups:</strong> P01 travelled with colleagues and P04 with neighbouring families, but the chosen user group is friends.</li>
+                <li><strong>Close friends only:</strong> most groups know each other well, so late or missing payments may be under-reported (IN-07).</li>
+                <li><strong>Possible double-counting:</strong> P02 and P05 may be describing the same trip <code>[to confirm]</code> (IN-10).</li>
+                <li><strong>Uneven questions:</strong> four interviewers asked different things. Silence on a topic isn't disagreement.</li>
+                <li><strong>Memory:</strong> some examples are years old, such as P03's company trip (IN-02, IN-04).</li>
+                <li><strong>Transcripts:</strong> they were made by AI and haven't all been checked against the audio. English translations are AI drafts.</li>
+                <li><strong>AI analysis:</strong> insights were drafted before the theme table, and human validation is still to come.</li>
+              </ul>
+              <p><strong>What I noticed myself:</strong> <em>To be added</em></p>
+            </div>
+          </details>
+        </div>
+        <p class="more"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/research-report.md">Read the report with its quote index on GitHub</a></p>
+      </div>
     </div>
 </div>
 </main>
@@ -1254,8 +1813,9 @@ showWeek(HUB.currentWeek - 1);
   }
   function showPage(page) {
     pages.forEach((p) => { p.hidden = p !== page; });
+    const parent = page.dataset.parent;
     menu.forEach((a) => {
-      if (a.getAttribute("href") === "#" + page.dataset.page) a.setAttribute("aria-current", "page");
+      if (a.getAttribute("href") === "#" + (parent || page.dataset.page)) a.setAttribute("aria-current", parent ? "true" : "page");
       else a.removeAttribute("aria-current");
     });
     document.title = page.dataset.title;

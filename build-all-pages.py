@@ -1,13 +1,15 @@
-"""Note: Combines index.html, context.html and research.html into all-pages.html.
+"""Note: Combines the hub pages listed in PAGES into all-pages.html.
 
-Edit the three pages (and hub.css) as usual, then run:  python3 build-all-pages.py
+Edit those pages (and hub.css) as usual, then run:  python3 build-all-pages.py
 Don't edit all-pages.html by hand: the next run replaces it.
 """
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-PAGES = [("home", "index.html"), ("context", "context.html"), ("research", "research.html")]
+PAGES = [("home", "index.html"), ("context", "context.html"), ("research", "research.html"),
+         ("desk-research", "desk-research.html"), ("user-interview", "user-interview.html")]
+PARENT = {"desk-research": "research", "user-interview": "research"}  # which menu item to highlight
 
 ROUTER = r"""
 /* Pages and tabs. An address can name a page (#context), a tab (#design-principles) or a section (#journey). */
@@ -26,8 +28,9 @@ ROUTER = r"""
   }
   function showPage(page) {
     pages.forEach((p) => { p.hidden = p !== page; });
+    const parent = page.dataset.parent;
     menu.forEach((a) => {
-      if (a.getAttribute("href") === "#" + page.dataset.page) a.setAttribute("aria-current", "page");
+      if (a.getAttribute("href") === "#" + (parent || page.dataset.page)) a.setAttribute("aria-current", parent ? "true" : "page");
       else a.removeAttribute("aria-current");
     });
     document.title = page.dataset.title;
@@ -90,8 +93,9 @@ home = src["home"]
 mains = []
 for name, _ in PAGES:
     title = one(r"<title>(.*?)</title>", src[name])
+    parent = f' data-parent="{PARENT[name]}"' if name in PARENT else ""
     body = one(r'<main id="main">\n(.*?)</main>', src[name])
-    mains.append(f'<div class="page" data-page="{name}" data-title="{title}"{"" if name == "home" else " hidden"}>\n{body}</div>\n')
+    mains.append(f'<div class="page" data-page="{name}" data-title="{title}"{parent}{"" if name == "home" else " hidden"}>\n{body}</div>\n')
 
 nav = one(r'(<nav class="side-nav".*?</nav>)', home).replace('href="#top"', 'href="#home"')
 home_script = one(r"<script>\n(.*?)</script>", home)
@@ -102,7 +106,7 @@ page = f"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{one(r"<title>(.*?)</title>", home)}</title>
 <meta name="description" content="{one(r'<meta name="description" content="(.*?)">', home)}">
-<!-- Note: Built by build-all-pages.py from index.html, context.html, research.html and hub.css.
+<!-- Note: Built by build-all-pages.py from {", ".join(file for _, file in PAGES)} and hub.css.
   Don't edit this file: change those, then run the script again. -->
 <style>
 {(ROOT / "hub.css").read_text(encoding="utf-8")}</style>
