@@ -108,7 +108,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ submitted
 
 - [ ] Check the insights and their ranking. They were drafted by AI and haven't been validated by the project owner.
 - [ ] Write the `_TBD_` parts of the report: why we did this research, how people were recruited, your decision, and what you noticed yourself.
-- [ ] Confirm whether P02 and P05 describe the same trip.
+- [x] Confirm whether P02 and P05 describe the same trip. They don't (confirmed by the owner on 2026-12-27).
 
 ---
 

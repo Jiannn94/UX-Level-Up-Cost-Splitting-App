@@ -16,7 +16,7 @@
 
 **Assumption U1 needs changing:** we believed one or two people pay up front. That fits P06 and one of P05's trips; the others spread it.
 
-**Possible overlap:** P02 and P05 both describe a recent trip abroad to the same place. If it's the same trip, they count as one source here `[to confirm]`.
+**No overlap:** P02 and P05 both describe a recent trip abroad to the same place, but they were different trips (confirmed by the owner on 2026-12-27), so they count as two sources.
 
 ## Evidence
 

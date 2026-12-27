@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persona: the bookkeeper · Group Trip Expense Splitting</title>
+<meta name="description" content="The primary persona: the friend who adds up the group's costs by hand after a trip.">
+<!-- Note: A persona card made from "Persona 1" in persona.md. Don't write persona content here: edit persona.md and this page follows.
+  Goals appear as "Motivation" and Frustrations as "Pain points". The quote, sources, weak markers, Privacy concerns and Where they differ stay in persona.md only.
+  Opened from a web address, it reads persona.md directly. Double-clicked as a file, it shows the saved copy at the bottom,
+  which build-all-pages.py refreshes. -->
+<style>
+  :root { color-scheme: light; --page: #e6efed; --panel: #f7b93e; --accent: #0b7468; --dot: #f08a5d; --head: #0c4244; --text: #1d2a2a; --muted: #536363; --line: #dbe5e3; --icon-bg: #d9efe9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 48px 24px; background: var(--page); color: var(--text); font: 15.5px/1.45 "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--head); outline-offset: 3px; border-radius: 4px; }
+  main, footer { max-width: 1160px; margin: 0 auto; }
+  p, ul { margin: 0; padding: 0; } ul { list-style: none; }
+  .card { display: grid; grid-template-columns: 35.5% minmax(0, 1fr); background: #fff; border-radius: 44px; overflow: hidden; box-shadow: 0 8px 30px rgb(12 66 68 / .10); }
+  .panel { overflow: hidden; background: var(--panel); display: flex; align-items: flex-end; justify-content: center; }
+  .panel svg { display: block; overflow: visible; width: 100%; height: auto; }
+  .body { padding: 40px 36px 32px 36px; }
+  h1, h2 { color: var(--head); line-height: 1.2; margin: 0; font-weight: 700; }
+  h1 { font-size: 30px; } h2 { font-size: 27px; margin-bottom: 8px; }
+  .role { margin-top: 6px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 32px; margin-top: 24px; }
+  .about li { display: flex; gap: 10px; align-items: flex-start; } .about li + li { margin-top: 6px; }
+  .about svg { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--head); }
+  .lines li { position: relative; padding-left: 16px; } .lines li + li { margin-top: 4px; }
+  .lines li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--dot); }
+  svg.line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 12px 4px; margin-top: 12px; }
+  .icons li { text-align: center; font-size: 13px; line-height: 1.3; }
+  .icons span { display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 6px; border-radius: 50%; background: var(--icon-bg); color: var(--accent); }
+  .icons svg { width: 32px; height: 32px; stroke-width: 1.7; }
+  code { font-size: .92em; }
+  footer { padding: 18px 4px 0; font-size: 14px; color: var(--muted); }
+  @media (max-width: 860px) {
+    body { padding: 16px; }
+    .card { grid-template-columns: 1fr; border-radius: 28px; }
+    .panel svg { width: 250px; }
+    .body { padding: 28px 24px; }
+  }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main id="main"><noscript>This page needs JavaScript. The same content is in <a href="persona.md">persona.md</a>.</noscript></main>
+<footer><span id="source"></span></footer>
+
+<script>
+(() => {
+  const main = document.getElementById("main"), source = document.getElementById("source");
+  const ICONS = {
+    people: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 2.7-6.5 6.5-6.500s6.5 2.5 6.5 6.500M16 5a3.5 3.5 0 0 1 0 6.500M18 14c2.3.7 3.5 2.8 3.5 6"/>',
+    money: '<path d="M12 2.500v19M17 6.500C16 5 14.3 4.5 12 4.500c-3 0-5 1.3-5 3.6 0 5 10.3 2.7 10.3 7.7 0 2.4-2.2 3.7-5.3 3.7-2.6 0-4.5-.8-5.5-2.5"/>',
+    screen: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 21h6"/>',
+    dot: '<circle cx="12" cy="12" r="4"/>',
+    note: '<path d="M5 3h10l4 4v14H5V3Z"/><path d="M9 11h6M9 15h6"/>',
+    sheet: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/>',
+    bank: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+    chat: '<path d="M4 4h16v12H10l-5 4v-4H4V4Z"/>',
+    phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>'
+  };
+  const icon = (n) => `<svg class="line" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+  const pick = (text, rules) => icon((rules.find(([, re]) => re.test(text)) || ["dot"])[0]);
+  const ABOUT = [["screen", /spreadsheet|\bapp\b|phone|tech/i], ["money", /pay|cost|money/i], ["people", /friend|group|travel/i]];
+  const TOOLS = [["sheet", /sheet|excel/i], ["chat", /chat|zalo/i], ["bank", /payment|bank/i], ["note", /note/i], ["phone", /app/i]];
+
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const inline = (s) => esc(s)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => /^(https?:|#|\.{0,2}\/|[\w-]+[./])/.test(u) && !/^\w+script:/i.test(u) ? `<a href="${u}">${t}</a>` : t)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*\w])\*([^*]+)\*/g, "$1<em>$2</em>")
+    .replace(/\[((?:[PT]\d+[a-z]?(?:,\s*)?)+)\]/g, (m, ids) => `<span class="by">(${ids})</span>`);
+
+  const CITE = /\[((?:[PT]\d+[a-z]?(?:,\s*)?)+)\]/g, INS = /\s*\((IN-\d+[a-z]?(?:,\s*IN-\d+[a-z]?)*)\)/g;
+  const cited = (s) => [...s.matchAll(CITE)].flatMap((m) => m[1].split(/,\s*/));
+  const tidy = (s) => s.replace(/\s+([.,;:])/g, "$1").replace(/\s{2,}/g, " ").trim();
+
+  function parse(md) {
+    const lines = md.replace(/\r/g, "").split("\n");
+    const start = lines.findIndex((l) => /^#\s+Persona 1\b/i.test(l));
+    if (start < 0) return null;
+    let end = lines.findIndex((l, i) => i > start && /^#\s/.test(l));
+    if (end < 0) end = lines.length;
+    const sections = [];
+    for (const l of lines.slice(start + 1, end)) {
+      const h = l.match(/^##\s+(.+)/);
+      if (h) sections.push({ title: h[1].trim(), quote: [], items: [], text: [] });
+      else if (!sections.length || !l.trim() || /^---+$/.test(l.trim())) continue;
+      else {
+        const s = sections[sections.length - 1];
+        if (/^>/.test(l)) s.quote.push(l.replace(/^>\s?/, ""));
+        else if (/^\s*[-*]\s+/.test(l)) s.items.push(l.replace(/^\s*[-*]\s+(\[[ x]\]\s+)?/, ""));
+        else if (s.items.length && /^\s+/.test(l)) s.items[s.items.length - 1] += " " + l.trim();
+        else s.text.push(l.trim());
+      }
+    }
+    return { label: lines[start].replace(/^#\s+/, ""), sections, status: (md.match(/^\*\*Status:\*\*\s*(.+)$/m) || [])[1] };
+  }
+
+  /* Card wording: no source codes and no "For P06, …" notes. Those stay in persona.md. */
+  const plain = (s) => tidy(s.replace(INS, "").replace(/\s+For P\d+,[^.]*\.?/g, "").replace(/\*\*weak\*\*\.?/i, "").replace(CITE, "").replace(/`?\[to confirm\]`?/i, "Not known yet.")).replace(/\.$/, "");
+  const short = (s) => inline(plain(s));
+  const lines = (s) => s.text.map((t) => `<p>${inline(plain(t))}.</p>`).join("") + (s.items.length ? `<ul class="lines">${s.items.map((i) => `<li>${short(i)}</li>`).join("")}</ul>` : "");
+  const block = (title, body) => `<section><h2>${title}</h2>${body}</section>`;
+
+  const PORTRAIT = `<svg viewBox="0 0 326 560" aria-hidden="true">
+    <circle cx="163" cy="300" r="150" fill="#fbd27c"/>
+    <g fill="#fff"><path d="M28 92l62-10 14 88-10-4-9 8-11-5-9 8-11-5-10 8-12-4Z"/><path d="M226 60l66 8-10 92-9-7-11 6-10-8-11 6-10-8-13 5Z"/><path d="M134 24h54v72l-9-6-9 6-9-6-9 6-9-6-9 6Z"/></g>
+    <g stroke="#0b7468" stroke-width="5" stroke-linecap="round"><path d="M42 106l36-6M45 122l22-4M48 138l34-5M239 82l38 5M237 98l24 3M235 114l36 4M146 40h30M146 54h18M146 68h30"/></g>
+    <g stroke="#f08a5d" stroke-width="5" stroke-linecap="round"><path d="M80 116l4-1M270 102l5 1M174 54h3"/></g>
+    <path d="M96 262c-8-74 28-104 70-104 46 0 76 34 68 104 10 30 4 58-14 70H110c-18-12-24-40-14-70Z" fill="#23303a"/>
+    <path d="M142 306h44v50c-8 20-36 20-44 0Z" fill="#b9744c"/>
+    <path d="M40 520c0-96 24-146 96-162 14 22 42 22 56 0 70 16 94 66 94 162Z" fill="#0b7468"/>
+    <path d="M130 350c8 44 60 44 68 0Z" fill="#b9744c"/><path d="M132 356c10 30 54 30 64 0l10 4c-10 42-74 42-84 0Z" fill="#0c4244"/>
+    <path d="M114 236c0-38 100-38 100 0v36c0 36-24 58-50 58s-50-22-50-58Z" fill="#d48f63"/>
+    <path d="M108 246c0-52 26-70 58-70 34 0 56 22 54 70-14-6-26-18-32-34-16 18-48 26-80 34Z" fill="#23303a"/>
+    <g fill="none" stroke="#23303a" stroke-width="4" stroke-linecap="round"><path d="M132 250c5-4 12-4 17-1M178 249c5-3 12-3 17 1"/><path d="M151 303c8 5 17 5 25 0"/></g>
+    <circle cx="141" cy="264" r="4.5" fill="#23303a"/><circle cx="187" cy="264" r="4.5" fill="#23303a"/>
+    <path d="M164 266c-3 9-6 14-5 18 2 3 6 3 9 2" fill="none" stroke="#a9653f" stroke-width="4" stroke-linecap="round"/>
+    <g fill="none" stroke="#0c4244" stroke-width="3"><circle cx="141" cy="264" r="16"/><circle cx="187" cy="264" r="16"/><path d="M157 262c4-3 10-3 14 0"/></g>
+    <rect x="-500" y="506" width="1326" height="60" fill="#0c4244"/>
+    <path d="M98 412h134a10 10 0 0 1 10 10v84H88v-84a10 10 0 0 1 10-10Z" fill="#e6efed"/><circle cx="165" cy="458" r="10" fill="#f08a5d"/><rect x="72" y="500" width="186" height="10" rx="5" fill="#b9cdc9"/>
+    <path d="M58 502c-4-22 12-36 32-34 12 2 12 14 2 18l-8 16ZM268 502c4-22-12-36-32-34-12 2-12 14-2 18l8 16Z" fill="#d48f63"/>
+    <path d="M276 470h30v28a8 8 0 0 1-8 8h-14a8 8 0 0 1-8-8Z" fill="#f08a5d"/><path d="M306 476c14-2 14 18 0 18" fill="none" stroke="#f08a5d" stroke-width="5"/>
+  </svg>`;
+
+  function render(md) {
+    const p = parse(md);
+    if (!p) { main.innerHTML = '<p>Couldn\'t find a heading that starts with "# Persona 1" in <a href="persona.md">persona.md</a>.</p>'; return; }
+    const get = (re) => p.sections.find((s) => re.test(s.title));
+    const who = get(/name|role/i) || { quote: [], items: [], text: [] }, intro = who.text.join(" ");
+    const name = ((intro.match(/\*\*(.+?)\*\*/) || [])[1] || p.label).replace(/\.$/, "");
+    const about = get(/about/i), goals = get(/goal|motivation/i), story = get(/story/i), need = get(/need/i), pains = get(/frustration|pain/i), tools = get(/tool/i);
+    // Tools with a short name get an icon; longer remarks stay in persona.md.
+    const named = tools ? tools.items.map((i) => ({ label: plain(i).split(/[,:;(]/)[0].trim() })).filter((t) => t.label.split(/\s+/).length <= 3) : [];
+    const onCard = [
+      about && block("About", `<ul class="about">${about.items.map((i) => `<li>${pick(i, ABOUT)}<span>${short(i)}</span></li>`).join("")}</ul>${about.text.map((t) => `<p>${inline(plain(t))}</p>`).join("")}`),
+      goals && block("Motivation", lines(goals)),
+      story && block("Story", lines(story)),
+      need && block("Core need", lines(need)),
+      pains && block("Pain points", lines(pains)),
+      named.length && block("Tools they use", `<ul class="icons">${named.map((t) => `<li><span>${pick(t.label, TOOLS)}</span>${inline(t.label)}</li>`).join("")}</ul>`)
+    ].filter(Boolean);
+
+    main.innerHTML = `
+    <article class="card">
+      <div class="panel">${PORTRAIT}</div>
+      <div class="body">
+        <h1>${inline(name)}</h1>
+        <p class="role">${inline(plain(intro.replace(/\*\*.+?\*\*/, "")))}</p>
+        <div class="grid">${onCard.join("")}</div>
+      </div>
+    </article>`;
+  }
+
+  let shown = null;
+  const show = (md, note) => { if (md !== shown) { shown = md; render(md); } source.innerHTML = note; };
+  async function refresh() {
+    try {
+      const r = await fetch("persona.md", { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      show(await r.text(), 'Content comes from <a href="persona.md">persona.md</a>. Edit that file and this page follows.');
+    } catch (e) {
+      if (shown === null || location.protocol === "file:")
+        show(document.getElementById("saved-copy").textContent.trim().replace(/<\\\/script/gi, "</" + "script"), 'Showing a saved copy of <a href="persona.md">persona.md</a>. After editing it, run <code>python3 build-all-pages.py</code> and reload.');
+    }
+  }
+  document.addEventListener("DOMContentLoaded", refresh);
+  if (location.protocol !== "file:") {
+    window.addEventListener("focus", refresh);
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) setInterval(refresh, 2000);  // live while editing
+  }
+})();
+</script>
+<script type="text/markdown" id="saved-copy">
+# Persona
+
+> **Note:** 1–2 personas built only from insights, with each trait linked to a source ID. Don't add details nobody said.
+
+**Status:** draft v1 · 2026-12-27, drafted by AI, waiting for the owner to validate
+**Chosen by the owner:** bookkeeper (primary) and member (secondary), from [user-profiles.md](../02-research/user-profiles.md)
+**Markers:** **weak** = one participant only. `[to confirm]` = no evidence yet. No names, ages or jobs, because the research doesn't support any.
+
+The two personas are **roles, not fixed types of people**: P05 has been both.
+
+---
+
+# Persona 1 (primary)
+
+## Name / role
+**The bookkeeper without an app.** Adds up the group's costs by hand after a trip with friends, then gets the money back [P05, P06, P08].
+
+> "Chắc là cái lúc mà làm hàm cuối cùng thôi."
+> *Probably the part at the end, writing the formulas.* (on the most tiring step, I-16) [P06]
+
+## About
+- Travels with friends, in groups of 3 to 7 [P05, P06, P08]
+- Pays most shared costs up front [P05, P06]
+- Uses a spreadsheet for the sums [P06, P08]
+
+## Story
+During the trip, they leave the recording until the evening [P05, P06] or until they're home [P08]. Afterwards they gather every cost, work out each share, send everyone the full breakdown and wait to be paid back [P05, P06, P08].
+
+## Core need
+Gathering the costs and working out each share with less manual work, so that the end of the trip doesn't become a chore [P05, P06, P08] (IN-05)
+
+## Goals
+- Spend less manual effort on the sums. **Weak** [P05]
+- Send numbers that are right [P06] and that others can check for themselves [P05, P08] (IN-05, IN-06a)
+- Record costs when it suits them, not the moment they pay [P05, P06] (IN-01)
+
+## Frustrations
+- Adding up at the end is the most tiring step [P05, P06, P08] (IN-05)
+- Costs shared by different people need separate formulas [P06], or remembering who was there [P08] (IN-03, IN-05)
+- Has to check who has paid and remind them [P06, P08]. For P06, only in groups of five or more (IN-07)
+- Feels awkward asking for money. **Weak** [P05] (IN-07)
+
+## Current tools
+- Phone Notes [P05, P06]
+- Spreadsheet: Google Sheet [P06], Excel [P08]
+- Payment history, to look costs up again [P05, P06]
+- Group chat, for bill photos. **Weak** [P08]
+- Has considered or tried a splitting app and stopped: friends weren't interested [P05]; it was one more app and asked for too much detail [P06] (IN-09)
+
+## Privacy concerns
+- `[to confirm]` No evidence. They send everyone the full breakdown [P05, P06, P08], but weren't asked how they feel about it.
+
+## Where they differ
+- **Attitude to the job:** P06 does it on every trip and is happy with their sheet. P05 did it once and dislikes working with numbers.
+- **Size of the job:** P05 puts the sums at about 15 minutes for four people. P06 and P08 gave no figure.
+- **Who pays:** P05 and P06 paid most or all costs up front. P08 was one of several payers (IN-10).
+
+---
+
+# Persona 2 (secondary)
+
+## Name / role
+**The member who wants to see what they paid for.** Doesn't keep the books, but wants more than a final figure [P02, P05].
+
+> "mình chỉ biết vậy thôi chứ mình không thực sự biết là cái cụ thể cái số tiền mình bỏ ra gồm những khoản gì khoản gì"
+> *You only know the figure. You don't really know what your money went on.* (I-31) [P05]
+
+## Goals
+- See which shared costs the group has, and what makes up their total [P02, P05] (IN-06a)
+- Avoid wasting money on a trip. **Weak** [P05]
+
+## Frustrations
+- Being given one figure with nothing behind it. **Weak** [P05] (IN-06a)
+- Feels awkward asking about it in the group chat, so would ask the payer privately. **Weak** [P05] (IN-06a)
+
+## Current tools
+- A splitting app where the full list is visible: Splitwise [P02], Tricount [P01]
+- Otherwise, whatever the bookkeeper sends [P05]
+
+## Privacy concerns
+- Wants *shared* costs to be open to the group [P02, P05] (IN-06a)
+- `[to confirm]` Whether they'd want any cost or total hidden from friends. Nobody described this, but most weren't asked directly.
+
+## Where they differ
+- **How closely they look:** P01 opens every new cost. P02 only glances, and trusts the app completely.
+- **Not every member cares:** P03 only wants a reasonable total, and P04 pays what they're told.
+
+---
+
+## Before relying on these
+
+- [x] **P08:** a real interview, confirmed by the owner on 2026-12-27. The transcript was written up by AI, so check the wording before quoting P08 directly.
+- [x] **P02 and P05:** different trips, confirmed by the owner on 2026-12-27.
+- [ ] **Insights:** validate IN-01, IN-03, IN-05, IN-06a and IN-07 first, since the personas depend on them most.
+- [ ] **Privacy:** ask at least one bookkeeper and one member directly.
+- [ ] **Persona 2's frustrations:** find a second person, as they all come from P05.
+</script>
+</body>
+</html>

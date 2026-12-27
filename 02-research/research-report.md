@@ -16,7 +16,7 @@
 4. **Friends usually pay back within days, but asking still feels awkward to some** (IN-07).
 5. **We can't yet say whether people want privacy from their own group.** Nobody described hiding a cost, but most weren't asked directly (IN-06a). This matters because privacy is central to the brief.
 
-**Overall confidence: medium.** Two insights are strong, eight are medium, and two are hypotheses.
+**Overall confidence: medium.** One insight is strong, nine are medium, and two are hypotheses.
 
 ---
 
@@ -54,7 +54,7 @@
 2. AI drafted the insights from the transcripts, then recorded the grouping in a [theme table](insights/themes.md) afterwards.
 3. AI challenged each insight with five questions. Several were downgraded, split or reworded as a result.
 4. A script checked that every quote appears word for word in the right person's turn.
-5. The owner validates each insight: **not done yet**.
+5. The owner validates each insight: **started, IN-05 reviewed**.
 
 **How people were recruited, and why these people:** _TBD_
 
@@ -66,7 +66,7 @@ Ranks are AI proposals `[to confirm]`.
 
 | Rank | Insight | Statement | Quotes | Strength |
 |---|---|---|---|---|
-| 1 | [IN-05](insights/IN-05-one-person-carries-the-adding-up.md) | The person who adds up the costs needs the calculation to take less manual work, so that the end of the trip doesn't become a chore for one person. | I-24, I-25, I-16, I-26, I-27, I-71 | Strong |
+| 1 | [IN-05](insights/IN-05-one-person-carries-the-adding-up.md) | The person who adds up the costs without an app needs gathering the costs and working out each share to take less manual work, so that the end of the trip doesn't become a chore. | I-24, I-25, I-16, I-26, I-27, I-71 | Medium |
 | 2 | [IN-01](insights/IN-01-logging-waits-until-later.md) | People who pay for the group need to capture a cost without stopping what they're doing, so that they can stay in the moment and still have a complete record later. | I-01, I-02, I-03, I-04, I-05 | Strong |
 | 3 | [IN-03](insights/IN-03-bills-dont-say-who-took-part.md) | The person adding up needs to know who took part in each cost, so that they can split it correctly without asking everyone again. | I-14, I-15, I-17, I-18 | Medium |
 | 4 | [IN-06a](insights/IN-06a-people-want-to-see-which-costs-theyre-paying-for.md) | Group members need to see which costs make up their total, so that they know what their money went on. | I-31, I-33, I-35, I-36, I-72 | Medium |
@@ -145,7 +145,7 @@ Splitting equally is a choice to avoid fuss. People make an exception when one p
 
 #### [IN-05](insights/IN-05-one-person-carries-the-adding-up.md) · One person carries the adding-up
 
-**Strong** · 6 of 8 [P02, P04, P05, P06, P07, P08]
+**Medium** · 6 of 8 [P02, P04, P05, P06, P07, P08], three of them partial [P02, P04, P07]
 
 Without an app, one person scrolls through chats, copies costs and writes formulas. P05, P06 and P08 each named part of this as the most tiring step.
 
@@ -275,7 +275,7 @@ These are in the [theme table](insights/themes.md) and aren't used as findings: 
 
 ### Where it hurts most
 
-1. **Adding up after the trip** (IN-05): the best supported, and named as the most tiring part.
+1. **Adding up after the trip** (IN-05): named as the most tiring part by three people [P05, P06, P08].
 2. **Details missing by the time someone adds up** (IN-01, IN-03): this makes the first problem worse.
 3. **A total with nothing behind it** (IN-06a): leaves members unsure, and asking feels awkward.
 
@@ -283,7 +283,7 @@ These are in the [theme table](insights/themes.md) and aren't used as findings: 
 
 | | Opportunity | Based on | Evidence |
 |---|---|---|---|
-| O1 | The person adding up struggles after the trip because costs are scattered and have to be put together by hand | IN-05, IN-10 | Strong for IN-05 |
+| O1 | The person adding up struggles after the trip because costs are scattered and have to be put together by hand | IN-05, IN-10 | Medium |
 | O2 | People who pay struggle to record costs during the trip because it interrupts what they're doing | IN-01, IN-02 | Strong for IN-01 |
 | O3 | The person adding up struggles to split a cost correctly because nothing shows who took part | IN-03, IN-04 | Medium |
 | O4 | Members struggle to understand what they owe because they only see a total | IN-06a, IN-06b | Medium |
@@ -313,7 +313,7 @@ A solution that needs the whole group to join has to be worth it for the least i
 - **Small sample:** 8 people. Counts show who said something, not how common it is.
 - **Mixed groups:** P01 travelled with colleagues and P04 with neighbouring families, but the chosen user group is friends.
 - **Close friends only:** most groups know each other well, so late or missing payments may be under-reported (IN-07).
-- **Possible double-counting:** P02 and P05 may be describing the same trip `[to confirm]` (IN-10).
+- **No double-counting:** P02 and P05 went on different trips, confirmed by the owner on 2026-12-27 (IN-10).
 - **Uneven questions:** four interviewers asked different things. Silence on a topic isn't disagreement.
 - **Memory:** some examples are years old, such as P03's company trip (IN-02, IN-04).
 - **Transcripts:** they were made by AI and haven't all been checked against the audio. English translations are AI drafts.
@@ -403,3 +403,4 @@ The raw transcripts are kept privately. Versions with personal details hidden ar
 | I-72 | [P05] | interview-01-2026-12-19 | 167 | IN-06a |
 | I-73 | [P07] | interview-06-2026-12-22 | 113 | IN-06b |
 | I-74 | [P04] | interview-07-2026-12-22 | 127 | IN-09 |
+| I-82 | [P06] | interview-05-2026-12-21 | 176 | IN-05 |

@@ -12,7 +12,7 @@
 | [IN-02](insights/IN-02-costs-without-a-trace-get-lost.md) | 7 | **Costs without a trace get lost.** People who pay in cash or without a receipt need to leave some trace at the time, so that the cost isn't forgotten or pieced together from memory later. | [P03, P06, P07, P08] | [P03, P05] | Medium |
 | [IN-03](insights/IN-03-bills-dont-say-who-took-part.md) | 3 | **Bills don't say who took part.** The person adding up needs to know who took part in each cost, so that they can split it correctly without asking everyone again. | [P01, P03, P08] | [P02] | Medium |
 | [IN-04](insights/IN-04-equal-splits-keep-things-easy-until-the-gap-is-big.md) | 8 | **Equal splits keep things easy, until the gap is big.** Friends sharing costs need a quick equal split by default, with a way to separate big differences, so that nobody has to fuss over small amounts. | [P01, P02, P05, P06] | [P01, P02, P03, P08] | Medium |
-| [IN-05](insights/IN-05-one-person-carries-the-adding-up.md) | 1 | **One person carries the adding-up.** The person who adds up the costs needs the calculation to take less manual work, so that the end of the trip doesn't become a chore for one person. | [P02, P04, P05, P06, P07, P08] | [P01, P05, P06] | Strong |
+| [IN-05](insights/IN-05-one-person-carries-the-adding-up.md) | 1 | **One person carries the adding-up.** The person who adds up the costs without an app needs gathering the costs and working out each share to take less manual work, so that the end of the trip doesn't become a chore. | [P02, P04, P05, P06, P07, P08] | [P01, P05, P06] | Medium |
 | [IN-06a](insights/IN-06a-people-want-to-see-which-costs-theyre-paying-for.md) | 4 | **People want to see which costs they're paying for.** Group members need to see which costs make up their total, so that they know what their money went on. | [P01, P02, P05, P08] | [P03, P04] | Medium |
 | [IN-06b](insights/IN-06b-some-people-want-to-see-how-the-total-was-worked-out.md) | 9 | **Some people want to see how the total was worked out.** People who check the numbers need to see how the total was worked out, so that they can trust it. | [P06, P07] | [P02] | Medium |
 | [IN-07](insights/IN-07-asking-for-money-is-awkward-even-when-friends-pay-quickly.md) | 5 | **Asking for money is awkward, even when friends pay quickly.** The person who is owed money needs people to know what to pay and when, so that they don't have to chase friends personally. | [P03, P05, P06, P08] | [P01, P02, P04, P07] | Medium |
@@ -57,7 +57,7 @@ IN-08 and IN-11 are **hypotheses**, not findings. Ranks are AI proposals `[to co
 
 - Eight people, recruited through the team's own contacts `[to confirm]`. Counts show how many people said something, not how common it is.
 - P04's group was neighbouring families and P01's was colleagues who are close friends. The chosen user group is friends.
-- P02 and P05 may be describing the same trip `[to confirm]`.
+- P02 and P05 went on different trips (confirmed by the owner on 2026-12-27), so they count as two sources.
 - Different interviewers asked different questions, so silence on a topic isn't disagreement.
 - Quotes come from AI transcripts that haven't all been checked against the audio. Translations are AI drafts.
 
@@ -77,3 +77,8 @@ Changes from draft v1, after a review against the Lesson 5 slides:
 - **Reworded:** IN-09, because it mixed three reasons. IN-10, because "fewest payments" leaned towards a solution. IN-11, because "saving effort" had no quote behind it.
 - **Evidence:** one P06 quote moved from IN-03 to IN-05. P07 added to IN-05. The interns' smaller share [P01] added to IN-04 as an opposing view.
 - **Added:** all five challenge questions, rank, impact and confidence in every file, and the theme table.
+
+## Revised · 2026-12-27
+
+- **IN-05:** reworded and lowered from strong to medium, approved by the owner. Reasons are in the [insight file](insights/IN-05-one-person-carries-the-adding-up.md).
+- **P02 and P05:** confirmed as different trips.

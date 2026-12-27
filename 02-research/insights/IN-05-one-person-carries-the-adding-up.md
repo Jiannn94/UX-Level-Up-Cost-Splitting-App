@@ -4,27 +4,27 @@
 
 | Rank | Impact | Confidence | Strength | Source type |
 |---|---|---|---|---|
-| 1 of 12 | High | Medium | Strong | Interview |
+| 1 of 12 | High | Medium | Medium | Interview |
 
 **Rank reason:** Named as the hardest part by P05, P06 and P08. Rank, impact and confidence are AI proposals `[to confirm]`.
 
-**Insight:** The person who adds up the costs needs the calculation to take less manual work, so that the end of the trip doesn't become a chore for one person.
+**Insight:** The person who adds up the costs without an app needs gathering the costs and working out each share to take less manual work, so that the end of the trip doesn't become a chore.
 
-**Participants:** 6 of 8 [P02, P04, P05, P06, P07, P08]
+**Participants:** 6 of 8 [P02, P04, P05, P06, P07, P08]. Clear first-hand support from 3 [P05, P06, P08]; the other three are partial
 **Answers:** RQ2 · assumption P3
-**Status:** draft v2 · 2026-12-26, waiting for the owner to validate
+**Status:** v3 · 2026-12-27, change approved by the owner
 
 ## Evidence
 
 | Quote | Participant | What they said | Translation | What it shows |
 |---|---|---|---|---|
-| I-24 | [P08] | "Về đến nhà tui phải kéo lại nguyên cái group chat, lướt từ ngày đầu tiên." | *Back home I had to scroll through the whole group chat from day one.* | Rebuilds every cost by hand; calls it the hardest part |
+| I-24 | [P08] | "Về đến nhà tui phải kéo lại nguyên cái group chat, lướt từ ngày đầu tiên." | *Back home I had to scroll through the whole group chat from day one.* | Rebuilds every cost by hand; calls it the hardest part. About finding and retyping costs, not calculating |
 | I-25 | [P05] | "Thì em nghĩ cái đấy nó rất là bị thủ công và nó không được smart." | *I think it's very manual and not smart.* | Adds up with a calculator, then divides |
 | I-16 | [P06] | "Chắc là cái lúc mà làm hàm cuối cùng thôi." | *Probably the part at the end, writing the formulas.* | Names it as the most tiring step |
-| I-26 | [P04] | "nhiều khi đưa cũng là làm cả buổi, mất cả ngày" | *Often it takes half a day, or the whole day.* | Second-hand, about the organiser. Neighbouring families, not friends |
-| I-27 | [P02] | "Chị rất ngại đoạn cuối phải ngồi lại tổng kết và chia vì chị không giỏi toán" | *I really dreaded adding up and splitting at the end, because I'm not good at maths.* | Before using an app |
+| I-26 | [P04] | "nhiều khi đưa cũng là làm cả buổi, mất cả ngày" | *Often it takes half a day, or the whole day.* | Second-hand, about the organiser. Neighbouring families, not friends. **Partial** |
+| I-27 | [P02] | "Chị rất ngại đoạn cuối phải ngồi lại tổng kết và chia vì chị không giỏi toán" | *I really dreaded adding up and splitting at the end, because I'm not good at maths.* | Before using an app. Worked out only their own share and asked others to help. **Partial** |
 | I-16 | [P06] | "nó chỉ khó chịu khi mà trong trường hợp đấy là nó bị lẻ người" | *It's only annoying when the number of people is uneven.* | Different people per cost means different formulas. Moved from IN-03 |
-| I-71 | [P07] | "mất thời gian tính thôi" | *It just took time to calculate.* | Spreadsheet on an earlier trip, before the app |
+| I-71 | [P07] | "mất thời gian tính thôi" | *It just took time to calculate.* | Spreadsheet on an earlier trip, before the app. No real problem, and doesn't say who did the sums. **Partial** |
 
 ## Opposing or different views
 
@@ -32,6 +32,7 @@
 |---|---|---|---|---|
 | I-28 | [P01] | "Mỗi lần ghi khoản mới app tự động tính." | *Each time a cost is added, the app works it out.* | With an app, this step disappears |
 | I-29 | [P06] | "em bây giờ em rất là happy với cả cái Google Sheet của em" | *Right now I'm really happy with my Google Sheet.* | The burden is accepted |
+| I-82 | [P06] | "Nó nhanh lắm, bởi vì nó là hàm Excel." | *It's very quick, because it's an Excel formula.* | Quick when everyone shares every cost; slower when people differ |
 | I-30 | [P05] | "Tính toán thì chắc cũng tầm khoảng, tính là khoảng 15 đi cho nó gọi là thoải mái đi." | *The calculation takes about 15, to be generous.* | Minutes, not hours, for 4 people |
 
 ## What the data doesn't tell us
@@ -53,4 +54,10 @@
 
 - [ ] I opened each quote and read it in context
 - [ ] The insight says no more than the quotes do
-- [ ] Keep / change / drop: _TBD_
+- [x] Keep / change / drop: **change**, approved by the owner on 2026-12-27
+
+## Revised · 2026-12-27
+
+- **Wording:** was "The person who adds up the costs needs the calculation to take less manual work, so that the end of the trip doesn't become a chore for one person." Now covers gathering costs, which is what P08 describes, and says it applies without an app.
+- **Strength:** strong → medium. Only P05, P06 and P08 clearly back the need from their own experience, and strong needs four.
+- **Evidence:** P02, P04 and P07 labelled partial. I-82 added as an opposing view.

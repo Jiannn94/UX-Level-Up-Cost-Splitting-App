@@ -2,6 +2,7 @@
 
 Edit those pages (and hub.css) as usual, then run:  python3 build-all-pages.py
 Don't edit all-pages.html by hand: the next run replaces it.
+Also refreshes the saved copy of persona.md inside 03-define/bookkeeper.html.
 """
 import re
 from pathlib import Path
@@ -145,3 +146,13 @@ if repeated:
 
 (ROOT / "all-pages.html").write_text(page, encoding="utf-8")
 print(f"Built all-pages.html ({len(page) // 1024} KB)")
+
+# Keep the bookkeeper page's saved copy the same as persona.md, for when it's opened as a file.
+persona_page = ROOT / "03-define" / "bookkeeper.html"
+persona = (ROOT / "03-define" / "persona.md").read_text(encoding="utf-8").strip().replace("</script", "<\\/script")
+html = persona_page.read_text(encoding="utf-8")
+opening = '<script type="text/markdown" id="saved-copy">\n'
+one(re.escape(opening) + r"(.*?)</script>", html)
+before, after = html.split(opening)
+persona_page.write_text(before + opening + persona + "\n" + after[after.index("</script>"):], encoding="utf-8")
+print("Updated the saved copy in 03-define/bookkeeper.html")
