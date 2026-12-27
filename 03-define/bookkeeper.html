@@ -35,7 +35,7 @@
   .icons span { display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 6px; border-radius: 50%; background: var(--icon-bg); color: var(--accent); }
   .icons svg { width: 32px; height: 32px; stroke-width: 1.7; }
   code { font-size: .92em; }
-  footer { padding: 18px 4px 0; font-size: 14px; color: var(--muted); }
+  footer { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 18px 4px 0; font-size: 14px; color: var(--muted); }
   @media (max-width: 860px) {
     body { padding: 16px; }
     .card { grid-template-columns: 1fr; border-radius: 28px; }
@@ -47,7 +47,7 @@
 </head>
 <body>
 <main id="main"><noscript>This page needs JavaScript. The same content is in <a href="persona.md">persona.md</a>.</noscript></main>
-<footer><span id="source"></span></footer>
+<footer><a href="../research.html">← Research</a><span id="source"></span></footer>
 
 <script>
 (() => {
