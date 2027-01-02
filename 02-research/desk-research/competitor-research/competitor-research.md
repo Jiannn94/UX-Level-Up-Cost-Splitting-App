@@ -143,7 +143,7 @@ This revision adds a SWOT view of the same evidence, document metadata, and one 
 | Users | Not yet chosen `[to confirm]` |
 | Confidence | Medium for official features, low for real use (see Limits) |
 | Visual summary | [competitor-research-board.html](competitor-research-board.html) |
-| Related | [social-listening.md](social-listening.md): what people say on Vietnamese forums and news sites about splitting costs, added 2026-12-19 |
+| Related | [social-listening.md](../social-listening.md): what people say on Vietnamese forums and news sites about splitting costs, added 2026-12-19 |
 
 ### How to read the SWOT
 

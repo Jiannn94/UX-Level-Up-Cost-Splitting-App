@@ -134,4 +134,4 @@ All accessed 2026-12-19.
 | W9 | [IBTimes: AIB research](https://www.ibtimes.co.uk/ireland-money-conversations-cost-aib-research-1825092) | Ireland | AIB (bank) | 1,009 | 2026-10-12 |
 | W10 | [Refinery29: Bank of America study](https://www.refinery29.com/en-us/bank-of-america-study-friendship-money) | US | Bank of America | not stated | 2017 |
 | W11 | [StudyFinds: splitting the dinner bill](https://studyfinds.com/sharing-food-splitting-dinner-bill/) | US | Fogo de Chão (restaurant chain); OnePoll | 2,000 | 2023-03-18 |
-| W12 | [Splitwise UX research (portfolio)](https://www.ashwindesign.com/splitwiseuxresearch) | US | Personal portfolio | 12 international students, roommates | not dated |
+| W12 | [Splitwise UX research (portfolio, archived copy)](https://web.archive.org/web/20260905180632/https://www.ashwindesign.com/splitwiseuxresearch) | US | Personal portfolio | 12 international students, roommates | not dated |
