@@ -84,7 +84,7 @@ def quotes(table):
 
 
 def tag_links(i):
-    return "".join(f'<li><button type="button" class="tag" data-tag="{t}">{t.replace("-", " ")}</button></li>' for t in i["tags"])
+    return "".join(f'<li><button type="button" class="tag" data-tag="{t}">{"AI" if t == "ai" else t.replace("-", " ")}</button></li>' for t in i["tags"])
 
 
 def heard(i):
@@ -144,16 +144,19 @@ for i in every:
     else: insights.append(i)
 
 used = {t for i in insights for t in i["tags"]}
-tag_options = "".join(f'<optgroup label="{g}">' + "".join(f'<option value="{t}">{t.replace("-", " ").capitalize()}</option>' for t in tags if t in used) + "</optgroup>"
+tag_options = "".join(f'<optgroup label="{g}">' + "".join(f'<option value="{t}">{"AI" if t == "ai" else t.replace("-", " ").capitalize()}</option>' for t in tags if t in used) + "</optgroup>"
                       for g, tags in TAG_GROUPS if used & set(tags))
 research = read(HUB / "research.html")
 piece = lambda pattern: re.search(pattern, research, re.S)[0]
 
 STYLE = """
   .hub { padding-top: 32px; padding-bottom: 64px; scroll-margin-top: 64px; }
-  .find { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .find { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr); gap: 12px; }
   .find label { display: block; font-size: 14px; font-weight: 600; }
-  .find input, .find select { display: block; width: 100%; min-height: 48px; margin-top: 4px; padding: 0 12px; font: inherit; font-size: 16px; font-weight: 400; color: var(--text); background: var(--bg); border: 1px solid var(--muted); border-radius: 8px; }
+  .find input, .find select { display: block; width: 100%; min-height: 48px; margin-top: 4px; padding: 0 12px; font: inherit; font-size: 16px; font-weight: 400; color: var(--text); background: var(--bg); border: 1px solid color-mix(in srgb, var(--muted) 70%, var(--bg)); border-radius: 8px; }
+  .find select { appearance: none; -webkit-appearance: none; padding-right: 36px; text-overflow: ellipsis; cursor: pointer; background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center / 16px; }
+  .find input:hover, .find select:hover { border-color: var(--text); }
+  .find select.on { color: var(--accent); font-weight: 600; background-color: var(--accent-soft); border-color: var(--accent); } .find option, .find optgroup { color: var(--text); background: var(--bg); }
   .count-row { display: flex; align-items: center; gap: 16px; min-height: 44px; margin: 12px 0; color: var(--muted); } .count-row p { margin: 0; }
   .clear, .tag { font: inherit; cursor: pointer; } .clear { min-height: 44px; padding: 0 4px; color: var(--accent); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; }
   .insight { display: flex; flex-direction: column; } .insight[hidden] { display: none; }
@@ -171,7 +174,8 @@ STYLE = """
   .quotes li { padding: 14px 0; border-top: 1px solid var(--line); } .quotes p { margin: 0; } .quotes .en { color: var(--muted); font-size: 16px; } .quotes .src { margin-top: 6px; font-size: 14px; }
   .plain { margin: 0; padding-left: 20px; } .plain li + li { margin-top: 6px; } .qa dt { margin-top: 14px; font-weight: 600; } .qa dd { margin: 2px 0 0; color: var(--muted); }
   .js .detail:not(.open), .js .viewing .list { display: none; }
-  @media (max-width: 900px) { .find { grid-template-columns: repeat(3, minmax(0, 1fr)); } .find .wide { grid-column: 1 / -1; } .two { grid-template-columns: 1fr; gap: 28px; } .side { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .side div + div { margin-top: 0; } }
+  @media (max-width: 1000px) { .find { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr); } .find .wide { grid-column: 1 / -1; } }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; gap: 28px; } .side { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .side div + div { margin-top: 0; } }
   @media (max-width: 560px) { .find { grid-template-columns: 1fr 1fr; } .find .full { grid-column: 1 / -1; } .tag { min-height: 36px; } }
 """
 SCRIPT = r"""
@@ -201,6 +205,7 @@ SCRIPT = r"""
     });
     const active = q.value.trim() || type || strength || tag;
     count.textContent = active ? `${n} of ${cards.length} insights` : `${cards.length} insights`;
+    picks.forEach((p) => p.classList.toggle("on", !!p.value));  // highlights the filters in use
     clear.hidden = !active; none.hidden = n > 0;
     if (save) {
       const keep = new URLSearchParams(); if (q.value.trim()) keep.set("q", q.value.trim()); picks.forEach((p) => p.value && keep.set(p.id, p.value));

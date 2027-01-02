@@ -9,9 +9,12 @@
 <link rel="stylesheet" href="hub.css">
 <style>
   .hub { padding-top: 32px; padding-bottom: 64px; scroll-margin-top: 64px; }
-  .find { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .find { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr); gap: 12px; }
   .find label { display: block; font-size: 14px; font-weight: 600; }
-  .find input, .find select { display: block; width: 100%; min-height: 48px; margin-top: 4px; padding: 0 12px; font: inherit; font-size: 16px; font-weight: 400; color: var(--text); background: var(--bg); border: 1px solid var(--muted); border-radius: 8px; }
+  .find input, .find select { display: block; width: 100%; min-height: 48px; margin-top: 4px; padding: 0 12px; font: inherit; font-size: 16px; font-weight: 400; color: var(--text); background: var(--bg); border: 1px solid color-mix(in srgb, var(--muted) 70%, var(--bg)); border-radius: 8px; }
+  .find select { appearance: none; -webkit-appearance: none; padding-right: 36px; text-overflow: ellipsis; cursor: pointer; background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center / 16px; }
+  .find input:hover, .find select:hover { border-color: var(--text); }
+  .find select.on { color: var(--accent); font-weight: 600; background-color: var(--accent-soft); border-color: var(--accent); } .find option, .find optgroup { color: var(--text); background: var(--bg); }
   .count-row { display: flex; align-items: center; gap: 16px; min-height: 44px; margin: 12px 0; color: var(--muted); } .count-row p { margin: 0; }
   .clear, .tag { font: inherit; cursor: pointer; } .clear { min-height: 44px; padding: 0 4px; color: var(--accent); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; }
   .insight { display: flex; flex-direction: column; } .insight[hidden] { display: none; }
@@ -29,7 +32,8 @@
   .quotes li { padding: 14px 0; border-top: 1px solid var(--line); } .quotes p { margin: 0; } .quotes .en { color: var(--muted); font-size: 16px; } .quotes .src { margin-top: 6px; font-size: 14px; }
   .plain { margin: 0; padding-left: 20px; } .plain li + li { margin-top: 6px; } .qa dt { margin-top: 14px; font-weight: 600; } .qa dd { margin: 2px 0 0; color: var(--muted); }
   .js .detail:not(.open), .js .viewing .list { display: none; }
-  @media (max-width: 900px) { .find { grid-template-columns: repeat(3, minmax(0, 1fr)); } .find .wide { grid-column: 1 / -1; } .two { grid-template-columns: 1fr; gap: 28px; } .side { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .side div + div { margin-top: 0; } }
+  @media (max-width: 1000px) { .find { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr); } .find .wide { grid-column: 1 / -1; } }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; gap: 28px; } .side { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .side div + div { margin-top: 0; } }
   @media (max-width: 560px) { .find { grid-template-columns: 1fr 1fr; } .find .full { grid-column: 1 / -1; } .tag { min-height: 36px; } }
 </style>
 </head>
@@ -70,7 +74,7 @@
         <label class="wide full">Search<input id="q" type="search" placeholder="Try “cash” or “tiền mặt”" autocomplete="off"></label>
         <label>Type<select id="type"><option value="">All</option><option>Finding</option><option>Hypothesis</option></select></label>
         <label>Strength<select id="strength"><option value="">All</option><option>Strong</option><option>Medium</option><option>Weak</option></select></label>
-        <label class="full">Tag<select id="tag"><option value="">All</option><optgroup label="Step of the trip"><option value="paying">Paying</option><option value="logging">Logging</option><option value="gathering-costs">Gathering costs</option><option value="splitting">Splitting</option><option value="checking">Checking</option><option value="settling">Settling</option></optgroup><optgroup label="Who it's about"><option value="payer">Payer</option><option value="bookkeeper">Bookkeeper</option><option value="member">Member</option><option value="group">Group</option></optgroup><optgroup label="Topic"><option value="effort">Effort</option><option value="memory">Memory</option><option value="cash">Cash</option><option value="receipts">Receipts</option><option value="who-took-part">Who took part</option><option value="who-pays-whom">Who pays whom</option><option value="fairness">Fairness</option><option value="transparency">Transparency</option><option value="trust">Trust</option><option value="privacy">Privacy</option><option value="awkwardness">Awkwardness</option><option value="reminders">Reminders</option><option value="bank-details">Bank details</option><option value="location">Location</option><option value="tool-adoption">Tool adoption</option><option value="ai">Ai</option></optgroup></select></label>
+        <label class="full">Tag<select id="tag"><option value="">All</option><optgroup label="Step of the trip"><option value="paying">Paying</option><option value="logging">Logging</option><option value="gathering-costs">Gathering costs</option><option value="splitting">Splitting</option><option value="checking">Checking</option><option value="settling">Settling</option></optgroup><optgroup label="Who it's about"><option value="payer">Payer</option><option value="bookkeeper">Bookkeeper</option><option value="member">Member</option><option value="group">Group</option></optgroup><optgroup label="Topic"><option value="effort">Effort</option><option value="memory">Memory</option><option value="cash">Cash</option><option value="receipts">Receipts</option><option value="who-took-part">Who took part</option><option value="who-pays-whom">Who pays whom</option><option value="fairness">Fairness</option><option value="transparency">Transparency</option><option value="trust">Trust</option><option value="privacy">Privacy</option><option value="awkwardness">Awkwardness</option><option value="reminders">Reminders</option><option value="bank-details">Bank details</option><option value="location">Location</option><option value="tool-adoption">Tool adoption</option><option value="ai">AI</option></optgroup></select></label>
       </form>
       <div class="count-row"><p id="count" role="status">12 insights</p><button type="button" class="clear" id="clear" hidden>Clear</button></div>
       <div class="none" id="none" hidden><strong>Nothing found</strong><p>Try another word. If it's still not here, we haven't learned it yet, so it may be worth asking in the next interviews.</p></div>
@@ -145,7 +149,7 @@
           <p class="meta"><span>IN-11</span><span class="badge weak">Weak</span><span class="badge">Hypothesis</span></p>
           <h2><a href="#IN-11">People guard location and bank details from the app</a></h2>
           <p class="say">People using an AI feature for expenses need control over their location and bank details, so that they don't feel watched or exposed.</p>
-          <ul class="tags"><li><button type="button" class="tag" data-tag="member">member</button></li><li><button type="button" class="tag" data-tag="privacy">privacy</button></li><li><button type="button" class="tag" data-tag="bank-details">bank details</button></li><li><button type="button" class="tag" data-tag="location">location</button></li><li><button type="button" class="tag" data-tag="ai">ai</button></li></ul>
+          <ul class="tags"><li><button type="button" class="tag" data-tag="member">member</button></li><li><button type="button" class="tag" data-tag="privacy">privacy</button></li><li><button type="button" class="tag" data-tag="bank-details">bank details</button></li><li><button type="button" class="tag" data-tag="location">location</button></li><li><button type="button" class="tag" data-tag="ai">AI</button></li></ul>
         </li>
       </ul>
       <p class="footnote">Strength shows how many people back an insight from their own experience. It doesn't show how common it is: we spoke to 8 people.</p>
@@ -645,7 +649,7 @@
       <p class="kicker">IN-11</p>
       <h2 id="IN-11-title" tabindex="-1">People guard location and bank details from the app</h2>
       <p class="big">People using an AI feature for expenses need control over their location and bank details, so that they don't feel watched or exposed.</p>
-      <ul class="tags"><li><button type="button" class="tag" data-tag="member">member</button></li><li><button type="button" class="tag" data-tag="privacy">privacy</button></li><li><button type="button" class="tag" data-tag="bank-details">bank details</button></li><li><button type="button" class="tag" data-tag="location">location</button></li><li><button type="button" class="tag" data-tag="ai">ai</button></li></ul>
+      <ul class="tags"><li><button type="button" class="tag" data-tag="member">member</button></li><li><button type="button" class="tag" data-tag="privacy">privacy</button></li><li><button type="button" class="tag" data-tag="bank-details">bank details</button></li><li><button type="button" class="tag" data-tag="location">location</button></li><li><button type="button" class="tag" data-tag="ai">AI</button></li></ul>
       <div class="two">
         <dl class="side"><div><dt>Type</dt><dd>Hypothesis</dd></div><div><dt>Strength</dt><dd>Weak</dd></div><div><dt>Heard from</dt><dd>2 of 8 people</dd></div><div><dt>Helps decide</dt><dd>What privacy has to cover: keeping costs private, or seeing and trusting the numbers</dd></div><div><dt>Source</dt><dd>Interview</dd></div><div><dt>Date</dt><dd>Added 2026-12-26<br>insight last changed 2026-12-26</dd></div><div><dt>Checked</dt><dd>Yes, by the owner on 2027-01-02</dd></div><div><dt>Rank</dt><dd>12 of 12, an AI proposal</dd></div></dl>
         <div class="body">
@@ -716,6 +720,7 @@
     });
     const active = q.value.trim() || type || strength || tag;
     count.textContent = active ? `${n} of ${cards.length} insights` : `${cards.length} insights`;
+    picks.forEach((p) => p.classList.toggle("on", !!p.value));  // highlights the filters in use
     clear.hidden = !active; none.hidden = n > 0;
     if (save) {
       const keep = new URLSearchParams(); if (q.value.trim()) keep.set("q", q.value.trim()); picks.forEach((p) => p.value && keep.set(p.id, p.value));
