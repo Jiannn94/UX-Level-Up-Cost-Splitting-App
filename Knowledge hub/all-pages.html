@@ -431,7 +431,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <h1>Split the trip, <span class="accent">not the friendship.</span></h1>
       <p class="lede">A 6-week UX project designing a simple way for a group on a trip to log shared costs as they happen, split them fairly and settle up quickly, while keeping each person's spending private.</p>
       <div class="progress">
-        <span class="progress-text" id="progress-value">Week 2 of 6</span>
+        <span class="progress-text" id="progress-value">Week 3 of 6</span>
         <ul class="segments" id="segments" aria-hidden="true"></ul>
       </div>
     </div>
@@ -657,7 +657,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     </div>
 
     <div class="wrap link-cards">
-      <ul class="grid grid-3">
+      <ul class="grid grid-2">
         <li class="card link-card">
           <h2><a href="#desk-research">Desk research</a></h2>
           <p>What competitors, published studies and online conversations already tell us about splitting costs.</p>
@@ -669,9 +669,19 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <p class="inside">Research goals · Interview guide · Transcripts · Research report</p>
         </li>
         <li class="card link-card">
-          <h2><a href="03-define/bookkeeper.html">Persona</a></h2>
+          <h2><a href="insight-hub.html">Insight hub</a></h2>
+          <p>Every insight we've checked, in one place. Search here before asking people again.</p>
+          <p class="inside">Search · Filter by type, tag and strength</p>
+        </li>
+        <li class="card link-card">
+          <h2><a href="../03-define/bookkeeper.html">Persona</a></h2>
           <p>The friend who adds up the group's costs by hand after a trip, drawn from the interviews.</p>
           <p class="inside">The bookkeeper without an app</p>
+        </li>
+        <li class="card link-card">
+          <h2><a href="../03-define/journey-map.html">Journey map</a></h2>
+          <p>What the bookkeeper does, feels and struggles with, from paying up front to settling.</p>
+          <p class="inside">Touchpoints · Actions · Pain points · Emotions · Opportunities</p>
         </li>
       </ul>
     </div>
@@ -1819,7 +1829,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 
       <div class="panel" role="tabpanel" id="panel-research-report" aria-labelledby="tab-research-report">
         <h2>Research report</h2>
-        <p class="lead">What 8 interviews tell us about how friends split costs. AI drafted the insights and only IN-05 has been validated so far, so treat every conclusion as provisional.</p>
+        <p class="lead">What 8 interviews tell us about how friends split costs. AI drafted the insights and the project owner has checked all 12. With only 8 people, treat the conclusions as early signs.</p>
         <ul class="stats">
           <li><strong>8</strong><span>people interviewed about a real trip</span></li>
           <li><strong>3 of 8</strong><span>named adding up as the most tiring step</span></li>
@@ -1977,7 +1987,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
                 <li>AI drafted the insights from the transcripts, then recorded the grouping in a <a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/themes.md">theme table</a> afterwards.</li>
                 <li>AI challenged each insight with five questions. Several were downgraded, split or reworded as a result.</li>
                 <li>A script checked that every quote appears word for word in the right person's turn.</li>
-                <li>The owner validates each insight: <strong>started, IN-05 reviewed</strong>.</li>
+                <li>The owner validates each insight: <strong>done, all 12 checked</strong>.</li>
               </ol>
               <p><strong>How people were recruited, and why these people:</strong> <em>To be added</em></p>
             </div>
@@ -2182,7 +2192,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
                 <li><strong>Uneven questions:</strong> four interviewers asked different things. Silence on a topic isn't disagreement.</li>
                 <li><strong>Memory:</strong> some examples are years old, such as P03's company trip (IN-02, IN-04).</li>
                 <li><strong>Transcripts:</strong> they were made by AI and haven't all been checked against the audio. English translations are AI drafts.</li>
-                <li><strong>AI analysis:</strong> insights were drafted before the theme table, and human validation is still to come.</li>
+                <li><strong>AI analysis:</strong> insights were drafted before the theme table. The owner checked them afterwards, but their ranking is still an AI proposal.</li>
               </ul>
               <p><strong>What I noticed myself:</strong> <em>To be added</em></p>
             </div>
@@ -2211,7 +2221,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
    ============================================================ */
 const HUB = {
   repo: "https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App",
-  currentWeek: 2,
+  currentWeek: 3,
   /* tasks: [status, task] */
   stages: [
     { name: "Context", lesson: "Set Up Your AI Workspace",
@@ -2234,16 +2244,18 @@ const HUB = {
         ["done",  "Map the assumptions"],
         ["done",  "Write the research questions"],
         ["done",  "Write the interview guide"],
-        ["done",  "Interview 3 people (P01–P03)"],
-        ["todo",  "Synthesise and draw insights"]
+        ["done",  "Interview 8 people (P01–P08)"],
+        ["done",  "Check the insights (12)"],
+        ["done",  "Build the insight hub"],
+        ["doing", "Finish the research report (drafted)"]
       ] },
     { name: "Define", lesson: "Research you can trust",
       purpose: "Turn insights into a persona, journey map and problem brief.",
       tasks: [
-        ["todo", "Build the persona"],
-        ["todo", "Draw the journey map"],
-        ["todo", "List the opportunities"],
-        ["todo", "Write the problem brief"]
+        ["doing", "Validate the persona (drafted)"],
+        ["doing", "Validate the journey map (drafted)"],
+        ["doing", "Pick an opportunity (maps drafted)"],
+        ["doing", "Finish the problem brief (problem statements drafted)"]
       ] },
     { name: "Ideate", lesson: "Explore ideas",
       purpose: "Three solutions, two concepts, one direction and a user flow.",

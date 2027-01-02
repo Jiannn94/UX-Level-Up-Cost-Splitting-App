@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insight hub · Group Trip Expense Splitting</title>
+<meta name="description" content="Search what we already know before asking again. 12 checked insights from 8 interviews.">
+<!-- Note: Built by build-insight-hub.py from the insight files in 02-research/insights/. Don't edit this file: change those, then run the script again. -->
+<link rel="stylesheet" href="hub.css">
+<style>
+  .hub { padding-top: 32px; padding-bottom: 64px; scroll-margin-top: 64px; }
+  .find { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .find label { display: block; font-size: 14px; font-weight: 600; }
+  .find input, .find select { display: block; width: 100%; min-height: 48px; margin-top: 4px; padding: 0 12px; font: inherit; font-size: 16px; font-weight: 400; color: var(--text); background: var(--bg); border: 1px solid var(--muted); border-radius: 8px; }
+  .count-row { display: flex; align-items: center; gap: 16px; min-height: 44px; margin: 12px 0; color: var(--muted); } .count-row p { margin: 0; }
+  .clear, .tag { font: inherit; cursor: pointer; } .clear { min-height: 44px; padding: 0 4px; color: var(--accent); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+  .insight { display: flex; flex-direction: column; } .insight[hidden] { display: none; }
+  .insight h2 { font-size: 21px; } .insight .say { margin: 8px 0 20px; color: var(--muted); font-size: 16px; line-height: 1.5; }
+  .meta { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-family: var(--mono); font-size: 13px; color: var(--muted); } .meta .badge { font-family: var(--font); }
+  .badge.strong { background: var(--done-soft); color: var(--done); border-color: transparent; } .badge.medium { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: auto 0 0; padding: 0; }
+  .tag { min-height: 32px; padding: 0 12px; font-size: 14px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; } .tag:hover { border-color: var(--accent); color: var(--accent); }
+  .none { padding: 32px 24px; border: 2px dashed var(--line); border-radius: var(--radius); } .none p { margin: 4px 0 0; color: var(--muted); } .none strong { font-size: 19px; }
+  .detail { max-width: 920px; } .detail .kicker { margin-top: 20px; } .detail h2 { font-size: clamp(28px, 4vw, 38px); } .detail h2:focus { outline: none; }
+  .detail .big { max-width: 62ch; margin: 12px 0 20px; font-size: 20px; line-height: 1.5; } .back { margin: 0; } .back a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+  .two { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .side { margin: 0; } .side div + div { margin-top: 16px; } .side dt { font-size: 14px; color: var(--muted); } .side dd { margin: 0; font-size: 16px; line-height: 1.45; }
+  .body > :first-child { margin-top: 0; } .body h3 { margin: 32px 0 12px; } .quotes { list-style: none; margin: 0; padding: 0; }
+  .quotes li { padding: 14px 0; border-top: 1px solid var(--line); } .quotes p { margin: 0; } .quotes .en { color: var(--muted); font-size: 16px; } .quotes .src { margin-top: 6px; font-size: 14px; }
+  .plain { margin: 0; padding-left: 20px; } .plain li + li { margin-top: 6px; } .qa dt { margin-top: 14px; font-weight: 600; } .qa dd { margin: 2px 0 0; color: var(--muted); }
+  .js .detail:not(.open), .js .viewing .list { display: none; }
+  @media (max-width: 900px) { .find { grid-template-columns: repeat(3, minmax(0, 1fr)); } .find .wide { grid-column: 1 / -1; } .two { grid-template-columns: 1fr; gap: 28px; } .side { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .side div + div { margin-top: 0; } }
+  @media (max-width: 560px) { .find { grid-template-columns: 1fr 1fr; } .find .full { grid-column: 1 / -1; } .tag { min-height: 36px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="layout">
+<nav class="side-nav" aria-label="Main menu">
+  <ul class="side-nav-inner">
+    <li><span class="brand"><span class="brand-mark" aria-hidden="true"></span>Knowledge Hub</span></li>
+    <li><a href="index.html">Product intro</a></li>
+    <li><a href="context.html">Context</a></li>
+    <li><a href="research.html" aria-current="true">Research</a></li>
+  </ul>
+</nav>
+
+<div class="content">
+<header class="site-header">
+  <div class="wrap">
+    <a class="btn" href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+      Repo<span class="sr-only"> on GitHub</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+    <div class="page-head">
+      <div class="wrap">
+        <h1>Insight hub</h1>
+        <p class="lede">Search what we already know before asking again. Every insight here has been checked against what people said.</p>
+      </div>
+    </div>
+    <div class="wrap hub">
+      <div class="list" id="all">
+      <form class="find" role="search" onsubmit="return false">
+        <label class="wide full">Search<input id="q" type="search" placeholder="Try “cash” or “tiền mặt”" autocomplete="off"></label>
+        <label>Type<select id="type"><option value="">All</option><option>Finding</option><option>Hypothesis</option></select></label>
+        <label>Strength<select id="strength"><option value="">All</option><option>Strong</option><option>Medium</option><option>Weak</option></select></label>
+        <label class="full">Tag<select id="tag"><option value="">All</option><optgroup label="Step of the trip"><option value="paying">Paying</option><option value="logging">Logging</option><option value="gathering-costs">Gathering costs</option><option value="splitting">Splitting</option><option value="checking">Checking</option><option value="settling">Settling</option></optgroup><optgroup label="Who it's about"><option value="payer">Payer</option><option value="bookkeeper">Bookkeeper</option><option value="member">Member</option><option value="group">Group</option></optgroup><optgroup label="Topic"><option value="effort">Effort</option><option value="memory">Memory</option><option value="cash">Cash</option><option value="receipts">Receipts</option><option value="who-took-part">Who took part</option><option value="who-pays-whom">Who pays whom</option><option value="fairness">Fairness</option><option value="transparency">Transparency</option><option value="trust">Trust</option><option value="privacy">Privacy</option><option value="awkwardness">Awkwardness</option><option value="reminders">Reminders</option><option value="bank-details">Bank details</option><option value="location">Location</option><option value="tool-adoption">Tool adoption</option><option value="ai">Ai</option></optgroup></select></label>
+      </form>
+      <div class="count-row"><p id="count" role="status">12 insights</p><button type="button" class="clear" id="clear" hidden>Clear</button></div>
+      <div class="none" id="none" hidden><strong>Nothing found</strong><p>Try another word. If it's still not here, we haven't learned it yet, so it may be worth asking in the next interviews.</p></div>
+      <ul class="grid grid-2">
+        <li class="card insight" data-type="Finding" data-strength="Medium" data-tags="gathering-costs splitting bookkeeper effort" data-text="IN-05 One person carries the adding-up The person who adds up the costs without an app needs gathering the costs and working out each share to take less manual work, so that the end of the trip doesn&#x27;t become a chore. gathering-costs splitting bookkeeper effort gathering costs splitting bookkeeper effort Which part of settling the design focuses on (RQ2) I-24 [P08] &quot;Về đến nhà tui phải kéo lại nguyên cái group chat, lướt từ ngày đầu tiên.&quot; *Back home I had to scroll through the whole group chat from day one.* Rebuilds every cost by hand; calls it the hardest part. About finding and retyping costs, not calculating I-25 [P05] &quot;Thì em nghĩ cái đấy nó rất là bị thủ công và nó không được smart.&quot; *I think it&#x27;s very manual and not smart.* Adds up with a calculator, then divides I-16 [P06] &quot;Chắc là cái lúc mà làm hàm cuối cùng thôi.&quot; *Probably the part at the end, writing the formulas.* Names it as the most tiring step I-26 [P04] &quot;nhiều khi đưa cũng là làm cả buổi, mất cả ngày&quot; *Often it takes half a day, or the whole day.* Second-hand, about the organiser. Neighbouring families, not friends. **Partial** I-27 [P02] &quot;Chị rất ngại đoạn cuối phải ngồi lại tổng kết và chia vì chị không giỏi toán&quot; *I really dreaded adding up and splitting at the end, because I&#x27;m not good at maths.* Before using an app. Worked out only their own share and asked others to help. **Partial** I-16 [P06] &quot;nó chỉ khó chịu khi mà trong trường hợp đấy là nó bị lẻ người&quot; *It&#x27;s only annoying when the number of people is uneven.* Different people per cost means different formulas. Moved from IN-03 I-71 [P07] &quot;mất thời gian tính thôi&quot; *It just took time to calculate.* Spreadsheet on an earlier trip, before the app. No real problem, and doesn&#x27;t say who did the sums. **Partial** I-28 [P01] &quot;Mỗi lần ghi khoản mới app tự động tính.&quot; *Each time a cost is added, the app works it out.* With an app, this step disappears I-29 [P06] &quot;em bây giờ em rất là happy với cả cái Google Sheet của em&quot; *Right now I&#x27;m really happy with my Google Sheet.* The burden is accepted I-82 [P06] &quot;Nó nhanh lắm, bởi vì nó là hàm Excel.&quot; *It&#x27;s very quick, because it&#x27;s an Excel formula.* Quick when everyone shares every cost; slower when people differ I-30 [P05] &quot;Tính toán thì chắc cũng tầm khoảng, tính là khoảng 15 đi cho nó gọi là thoải mái đi.&quot; *The calculation takes about 15, to be generous.* Minutes, not hours, for 4 people The organiser&#x27;s own view for P04&#x27;s trip. How long P08 and P06 spent. Neither gave a figure.">
+          <p class="meta"><span>IN-05</span><span class="badge medium">Medium</span></p>
+          <h2><a href="#IN-05">One person carries the adding-up</a></h2>
+          <p class="say">The person who adds up the costs without an app needs gathering the costs and working out each share to take less manual work, so that the end of the trip doesn't become a chore.</p>
+          <ul class="tags"><li><button type="button" class="tag" data-tag="gathering-costs">gathering costs</button></li><li><button type="button" class="tag" data-tag="splitting">splitting</button></li><li><button type="button" class="tag" data-tag="bookkeeper">bookkeeper</button></li><li><button type="button" class="tag" data-tag="effort">effort</button></li></ul>
+        </li>
+        <li class="card insight" data-type="Finding" data-strength="Strong" data-tags="logging payer effort memory" data-text="IN-01 Logging waits until later People who pay for the group need to capture a cost without stopping what they&#x27;re doing, so that they can stay in the moment and still have a complete record later. logging payer effort memory logging payer effort memory Whether logging during the trip is in scope, and for whom (RQ3) I-01 [P01] &quot;Thường là nói chuyện rồi chơi nên không nghĩ đến việc đưa lên app.&quot; *Usually we&#x27;re chatting and having fun, so we don&#x27;t think about putting it in the app.* Logging slips during social moments I-02 [P05] &quot;em tránh cái việc là kiểu em vừa chi tiền xong rồi em phải note lại ngay thì em sẽ thấy nó sẽ hơi bị mất thời gian&quot; *I avoid having to note it right after paying, because it feels like it takes up time.* Avoids logging on the spot I-03 [P06] &quot;Em cũng không thích cái cảm giác là phải ghi ngay lập tức, mà em sẽ để những khi nào mà hợp lý, thời gian hợp lý em sẽ ghi sau.&quot; *I don&#x27;t like feeling I have to log it immediately. I&#x27;ll do it later, when it suits.* Avoids logging on the spot I-04 [P07] &quot;Còn những thằng này nó lại để về đi chơi xong rồi về nó mới điền vào cơ.&quot; *The others leave it until they&#x27;re home before they fill it in.* Friends log late (P07 reporting on others) I-05 [P08] &quot;Lúc đấy chả ai nghĩ đến chuyện tính toán gì đâu, cứ để đấy, về tính sau.&quot; *Nobody&#x27;s thinking about the sums at that point. Leave it, work it out later.* Sends a bill photo, leaves the rest I-06 [P02] &quot;Thường chị không quên vì vừa trả tiền xong là chị rút điện thoại ra lưu vào phần Notes ngay lập tức.&quot; *I usually don&#x27;t forget, because as soon as I&#x27;ve paid I take out my phone and save it in Notes.* Logs at once, but in Notes, not the app I-04 [P07] &quot;Em trả phát giây sau em lấy em ghi lại luôn.&quot; *A second after paying, I log it.* Logs at once in the app I-07 [P03] &quot;mọi người cũng tính lại rồi chia nhau ngay tại quán rồi trả luôn ngay tại chỗ đó&quot; *We work it out, split it in the restaurant and pay right there.* Settles on the spot, so there&#x27;s nothing to log I-08 [P06] &quot;nó sẽ nhập trực tiếp vào trong cái file đấy luôn ở trên điện thoại luôn&quot; *They enter it straight into the file, on their phone.* P06&#x27;s travel friend logs right after paying Whether logging late causes errors: most participants say nothing was missed. Whether people would log at once if it took less effort. P06 blames the detail an app asked for, but remembers it only vaguely.">
+          <p class="meta"><span>IN-01</span><span class="badge strong">Strong</span></p>
+          <h2><a href="#IN-01">Logging waits until later</a></h2>
+          <p class="say">People who pay for the group need to capture a cost without stopping what they're doing, so that they can stay in the moment and still have a complete record later.</p>
+          <ul class="tags"><li><button type="button" class="tag" data-tag="logging">logging</button></li><li><button type="button" class="tag" data-tag="payer">payer</button></li><li><button type="button" class="tag" data-tag="effort">effort</button></li><li><button type="button" class="tag" data-tag="memory">memory</button></li></ul>
+        </li>
+        <li class="card insight" data-type="Finding" data-strength="Medium" data-tags="splitting bookkeeper memory receipts who-took-part" data-text="IN-03 Bills don&#x27;t say who took part The person adding up needs to know who took part in each cost, so that they can split it correctly without asking everyone again. splitting bookkeeper memory receipts who-took-part splitting bookkeeper memory receipts who took part Whether logging during the trip is in scope, and for whom (RQ3) · How much splitting detail is needed (RQ5) I-14 [P08] &quot;mà bill thì có món với tiền chứ làm gì ghi ai ăn&quot; *A bill has dishes and prices. It doesn&#x27;t say who ate.* Has to remember or ask the group I-15 [P03] &quot;đôi khi em chụp bill nhưng không nhớ bao nhiêu người đã order trong bill đó, phải đi hỏi lại&quot; *Sometimes I photograph a bill but don&#x27;t remember how many people ordered on it, so I have to go back and ask.* Same problem. Said while discussing an AI idea I-17 [P01] &quot;Người nào không ăn thì khi điền vào app bỏ không tích tên người đó.&quot; *If someone didn&#x27;t eat, we untick their name when logging.* Recording it at logging time avoids the problem I-18 [P08] &quot;sửa một ô là số của mấy người kia cũng nhảy theo&quot; *Fix one cell and the other people&#x27;s numbers change too.* What a wrong guess costs I-19 [P02] &quot;Vì nhóm chị ít người nên hầu như chia đều hết.&quot; *Our group is small, so almost everything is split equally.* Small, stable group: who took part rarely matters Whether this grows with group size, or with people coming and going. P08&#x27;s group did both.">
+          <p class="meta"><span>IN-03</span><span class="badge medium">Medium</span></p>
+          <h2><a href="#IN-03">Bills don't say who took part</a></h2>
+          <p class="say">The person adding up needs to know who took part in each cost, so that they can split it correctly without asking everyone again.</p>
+          <ul class="tags"><li><button type="button" class="tag" data-tag="splitting">splitting</button></li><li><button type="button" class="tag" data-tag="bookkeeper">bookkeeper</button></li><li><button type="button" class="tag" data-tag="memory">memory</button></li><li><button type="button" class="tag" data-tag="receipts">receipts</button></li><li><button type="button" class="tag" data-tag="who-took-part">who took part</button></li></ul>
+        </li>
+        <li class="card insight" data-type="Finding" data-strength="Medium" data-tags="checking member transparency privacy" data-text="IN-06a People want to see which costs they&#x27;re paying for Group members need to see which costs make up their total, so that they know what their money went on. checking member transparency privacy checking member transparency privacy What privacy has to cover: keeping costs private, or seeing and trusting the numbers (RQ1) I-31 [P05] &quot;mình chỉ biết vậy thôi chứ mình không thực sự biết là cái cụ thể cái số tiền mình bỏ ra gồm những khoản gì khoản gì&quot; *You only know the figure. You don&#x27;t really know what your money went on.* A bare total isn&#x27;t enough I-33 [P08] &quot;Tui gửi nguyên cái bảng luôn, chứ không chỉ nhắn mỗi con số, để ai thắc mắc thì tự dò.&quot; *I send the whole table, not just the number, so anyone with a question can check it themselves.* Bookkeeper offers detail up front I-35 [P02] &quot;đi chung chị vẫn muốn nhìn thấy tất cả vì sợ có những khoản tưởng không liên quan mà lại liên quan&quot; *Travelling together, I still want to see everything, in case something I thought didn&#x27;t involve me does.* Wants every cost visible I-36 [P01] &quot;Mỗi lần có khoản mới mình đều vào xem.&quot; *I look every time a new cost is added.* Checks regularly I-72 [P05] &quot;thì em sẽ hỏi riêng cái bạn đã trả chi như vậy ấy&quot; *I&#x27;d ask the person who paid privately.* What they&#x27;d do rather than ask in the group chat I-38 [P04] &quot;kêu đưa nhiêu tiền đưa&quot; *They tell me how much, I pay it.* No interest in the detail I-39 [P03] &quot;em chỉ quan tâm cho em lại số tiền em phải trả lại mà nó hợp lý&quot; *I only care that the amount I have to pay back is reasonable.* A plausible total is enough Whether anyone wanted to hide a cost from the group. **Nobody described this, but most weren&#x27;t asked directly**, so it doesn&#x27;t show that privacy is unimportant. How people feel about others seeing their total.">
+          <p class="meta"><span>IN-06a</span><span class="badge medium">Medium</span></p>
+          <h2><a href="#IN-06a">People want to see which costs they're paying for</a></h2>
+          <p class="say">Group members need to see which costs make up their total, so that they know what their money went on.</p>
+          <ul class="tags"><li><button type="button" class="tag" data-tag="checking">checking</button></li><li><button type="button" class="tag" data-tag="member">member</button></li><li><button type="button" class="tag" data-tag="transparency">transparency</button></li><li><button type="button" class="tag" data-tag="privacy">privacy</button></li></ul>
+        </li>
+        <li class="card insight" data-type="Finding" data-strength="Medium" data-tags="settling payer awkwardness reminders" data-text="IN-07 Asking for money is awkward, even when friends pay quickly The person who is owed money needs people to know what to pay and when, so that they don&#x27;t have to chase friends personally. settling payer awkwardness reminders settling payer awkwardness reminders Which part of settling the design focuses on (RQ2) I-40 [P05] &quot;mình cứ rất ngại đi đòi tiền người ta ấy&quot; *I feel really awkward asking people for money.* Says so even about their own money I-41 [P03] &quot;mình nhắc lại giống như kiểu đòi hay push người ta thì cũng hơi ngại tại cũng là bạn bè mình mà&quot; *Reminding them again feels like demanding or pushing, so it&#x27;s a bit awkward, because they&#x27;re my friends.* Hypothetical: has never had to I-42 [P06] &quot;Còn đông người thì không đảm bảo, thì sẽ phải tự track lại ngân hàng xem là chuyển chưa&quot; *With more people it&#x27;s not guaranteed, so I have to check the bank to see who&#x27;s paid.* Groups of 5 or more I-43 [P06] &quot;mình đóng khung từ đầu trước thì mọi người sẽ follow up dễ hơn&quot; *If I set it out clearly from the start, people follow through more easily.* A clear request reduces chasing I-44 [P08] &quot;Cũng có đứa im im, tui phải hú một câu.&quot; *Some go quiet, so I have to give them a shout.* Real case, 7 people I-45 [P02] &quot;không gặp phải việc bị trễ hay phải đòi tiền&quot; *I haven&#x27;t had late payments or had to ask for money.* Travels only with close friends I-46 [P07] &quot;ba, bốn hôm sau đấy là anh em chuyển hết tiền thôi&quot; *Three or four days later, everyone&#x27;s paid.* Fast I-47 [P04] &quot;mọi người tự giác trả tiền à&quot; *People pay without being asked.* Fast, with a strong organiser I-48 [P01] &quot;bạn intern không đủ tiền ngay thì đợi tầm 1 tuần&quot; *The intern who couldn&#x27;t pay straight away waited about a week.* Late for a reason the group accepted How the people who owe money feel about being reminded. What happens when someone never pays. Nobody described this.">
+          <p class="meta"><span>IN-07</span><span class="badge medium">Medium</span></p>
+          <h2><a href="#IN-07">Asking for money is awkward, even when friends pay quickly</a></h2>
+          <p class="say">The person who is owed money needs people to know what to pay and when, so that they don't have to chase friends personally.</p>
+          <ul class="tags"><li><button type="button" class="tag" data-tag="settling">settling</button></li><li><button type="button" class="tag" data-tag="payer">payer</button></li><li><button type="button" class="tag" data-tag="awkwardness">awkwardness</button></li><li><button type="button" class="tag" data-tag="reminders">reminders</button></li></ul>
+        </li>
+        <li class="card insight" data-type="Finding" data-strength="Medium" data-tags="group tool-adoption effort" data-text="IN-09 A tool only works if the whole group will use it Someone who wants their group to share a tool needs friends to find it worth joining, so that the group doesn&#x27;t fall back on notes and spreadsheets. group tool-adoption effort group tool adoption effort Whether logging during the trip is in scope, and for whom (RQ3) I-52 [P05] &quot;mọi người đang chưa có thói quen đấy&quot; *People don&#x27;t have the habit yet.* Suggested an app; friends weren&#x27;t interested I-53 [P06] &quot;bắt buộc người đi cùng trip sẽ cần phải có app và liên kết với nhau hay sao ấy&quot; *Everyone on the trip had to have the app and be connected, or something like that.* One reason for dropping an app. Vague memory I-54 [P02] &quot;không muốn trả tiền cho app mà một năm chỉ dùng vài lần&quot; *I don&#x27;t want to pay for an app I use a few times a year.* Rare use makes any cost feel high I-55 [P01] &quot;không bắt tạo tài khoản&quot; *It doesn&#x27;t make you create an account.* Why joining was easy I-55 [P01] &quot;mọi người bấm vào link là tham gia được luôn&quot; *People tap the link and they&#x27;re in.* Why joining was easy I-56 [P06] &quot;thì chắc nó cũng phải wow lắm đấy&quot; *It would have to be really impressive.* Easy joining isn&#x27;t enough if the current way works I-57 [P07] &quot;bọn em ai chi gì thì điền vào cái app đấy&quot; *Whoever pays for something enters it in the app.* The whole group uses one, helped by daily use at home I-58 [P03] &quot;em chưa bao giờ sử dụng mấy app ghi lại chi tiêu đi chơi&quot; *I&#x27;ve never used those apps for tracking trip spending.* No felt need: settles on the spot I-74 [P04] &quot;năm sau quăng cho bả để bả đỡ làm kia kìa&quot; *Next year I&#x27;ll pass it to her, so she has less to do.* Keen once they heard an app existed Why P05&#x27;s friends weren&#x27;t interested. We only have P05&#x27;s view. Whether P01&#x27;s and P06&#x27;s memories describe the same app at different times. P06 says others had to have the app; P01 says a link was enough.">
+          <p class="meta"><span>IN-09</span><span class="badge medium">Medium</span></p>
+          <h2><a href="#IN-09">A tool only works if the whole group will use it</a></h2>
+          <p class="say">Someone who wants their group to share a tool needs friends to find it worth joining, so that the group doesn't fall back on notes and spreadsheets.</p>
+          <ul class="tags"><li><button type="button" class="tag" data-tag="group">group</button></li><li><button type="button" class="tag" data-tag="tool-adoption">tool adoption</button></li><li><button type="button" class="tag" data-tag="effort">effort</button></li></ul>
+        </li>
+        <li class="card insight" data-type="Finding" data-strength="Medium" data-tags="logging payer memory cash receipts" data-text="IN-02 Costs without a trace get lost People who pay in cash or without a receipt need to leave some trace at the time, so that the cost isn&#x27;t forgotten or pieced together from memory later. logging payer memory cash receipts logging payer memory cash receipts Whether logging during the trip is in scope, and for whom (RQ3) I-08 [P06] &quot;Nếu mà phải chi tiền mặt thì thường là dễ bị quên&quot; *If you have to pay cash, it&#x27;s usually easy to forget.* Cash is noted immediately; other costs can wait I-09 [P08] &quot;mấy món ăn vặt là hay bị nhất&quot; *Snacks are the ones it happens to most.* Street food has no bill I-09 [P08] &quot;mỗi đứa nhớ một kiểu, phải ngồi nhẩm lại&quot; *Everyone remembers it differently, so we have to work it out again.* Consequence of having no record I-10 [P03] &quot;Thường những cái ghi lại là những cái không có record kiểu hóa đơn hay bill&quot; *The ones we write down are usually those with no record, like a receipt or bill.* Older company trip I-11 [P07] &quot;Nó ghi lịch sử giao dịch ấy. Thì vẫn truy vết được.&quot; *It&#x27;s in the transaction history, so you can still trace it.* Digital payments act as a backup I-12 [P05] &quot;Không bị lần nào bị sót hết.&quot; *Nothing was ever missed.* Pays only by transfer and writes the reason in the message, which fits the insight I-13 [P03] &quot;lần vừa rồi tiền xe với tiền phòng chỉ có hai khoản nên em không quên&quot; *This time there were only two costs, transport and the room, so I didn&#x27;t forget.* Few costs, so nothing to lose How often costs are lost, or how much money is involved. Whether people forget costs without ever noticing. Interviews can&#x27;t show this.">
+          <p class="meta"><span>IN-02</span><span class="badge medium">Medium</span></p>
+          <h2><a href="#IN-02">Costs without a trace get lost</a></h2>
+          <p class="say">People who pay in cash or without a receipt need to leave some trace at the time, so that the cost isn't forgotten or pieced together from memory later.</p>
+          <ul class="tags"><li><button type="button" class="tag" data-tag="logging">logging</button></li><li><button type="button" class="tag" data-tag="payer">payer</button></li><li><button type="button" class="tag" data-tag="memory">memory</button></li><li><button type="button" class="tag" data-tag="cash">cash</button></li><li><button type="button" class="tag" data-tag="receipts">receipts</button></li></ul>
+        </li>
+        <li class="card insight" data-type="Finding" data-strength="Medium" data-tags="splitting group effort fairness" data-text="IN-04 Equal splits keep things easy, until the gap is big Friends sharing costs need a quick equal split by default, with a way to separate big differences, so that nobody has to fuss over small amounts. splitting group effort fairness splitting group effort fairness How much splitting detail is needed (RQ5) I-20 [P05] &quot;nếu mà tính theo chi ly từng người một thì nó sẽ hơi kiểu hơi rườm rà ấy&quot; *Working it out precisely for each person would be a bit of a hassle.* Equal split chosen to avoid hassle I-19 [P02] &quot;Còn lại 99% là chia đều.&quot; *The other 99% is split equally.* Exception: someone who only had a drink I-21 [P06] &quot;Có lúc thì kiểu chênh ít thì bọn em sẽ chia bằng.&quot; *When the difference is small, we split equally.* Equal when the gap is small I-21 [P06] &quot;có lúc nào mà món nào mà chênh quá thì bọn em cũng sẽ chụp lại hóa đơn để note lại cái món đấy là bao nhiêu&quot; *When one dish costs far more, we photograph the bill and note its price.* Separate when the gap is big I-17 [P01] &quot;Vấn đề gọi nhiều gọi ít nhóm mình không để ý.&quot; *Our group doesn&#x27;t pay attention to who orders more or less.* Tolerance. Separate dishes are still entered per person I-22 [P03] &quot;ai ăn cái gì hay hoạt động chi tiêu gì thì sẽ trả đúng cái số đó thôi chứ sẽ không chia đều&quot; *Whoever ate or did something paid that exact amount. It wasn&#x27;t split equally.* Older company trip, not friends I-23 [P02] &quot;vì lý do tế nhị khi socialize nên chị thường bỏ qua chứ không nói gì&quot; *It&#x27;s a delicate thing when socialising, so I usually let it go and say nothing.* Equal splits can hide unfairness. About nights out, not trips I-70 [P01] &quot;phần của 2 bạn intern sẽ ít hơn&quot; *The two interns&#x27; share would be smaller.* Unequal by agreement, based on what people can afford I-14 [P08] &quot;Đứa nào không dính thì tui tô xám ô đó.&quot; *If someone wasn&#x27;t part of it, I grey out their cell.* Split only among those who took part Where &quot;too big a difference&quot; starts. Nobody gave an amount. Whether quieter members feel the same. Only P02 admits to overpaying silently.">
+          <p class="meta"><span>IN-04</span><span class="badge medium">Medium</span></p>
+          <h2><a href="#IN-04">Equal splits keep things easy, until the gap is big</a></h2>
+          <p class="say">Friends sharing costs need a quick equal split by default, with a way to separate big differences, so that nobody has to fuss over small amounts.</p>
+          <ul class="tags"><li><button type="button" class="tag" data-tag="splitting">splitting</button></li><li><button type="button" class="tag" data-tag="group">group</button></li><li><button type="button" class="tag" data-tag="effort">effort</button></li><li><button type="button" class="tag" data-tag="fairness">fairness</button></li></ul>
+        </li>
+        <li class="card insight" data-type="Finding" data-strength="Medium" data-tags="checking member transparency trust" data-text="IN-06b Some people want to see how the total was worked out People who check the numbers need to see how the total was worked out, so that they can trust it. checking member transparency trust checking member transparency trust What privacy has to cover: keeping costs private, or seeing and trusting the numbers (RQ1) I-32 [P07] &quot;có người tin, có người không tin&quot; *Some people trust it, some don&#x27;t.* The app doesn&#x27;t show its calculation I-34 [P06] &quot;Em rà soát lại file để em biết được là các cái công thức bên trong nó đúng.&quot; *I go through the file to know the formulas inside are right.* Checks formulas, trusts the amounts I-73 [P07] &quot;cái cách nó tính từng bước để ra cái con số cuối cùng như nào ấy&quot; *How it works out the final number, step by step.* What the app doesn&#x27;t show I-37 [P02] &quot;tin tưởng 100% vào app chứ không tính toán lại&quot; *I trust the app 100% and don&#x27;t work it out again.* Wants to see, but not to check How common this is. Most participants didn&#x27;t mention the calculation. Whether seeing the steps would restore trust, or just raise more questions.">
+          <p class="meta"><span>IN-06b</span><span class="badge medium">Medium</span></p>
+          <h2><a href="#IN-06b">Some people want to see how the total was worked out</a></h2>
+          <p class="say">People who check the numbers need to see how the total was worked out, so that they can trust it.</p>
+          <ul class="tags"><li><button type="button" class="tag" data-tag="checking">checking</button></li><li><button type="button" class="tag" data-tag="member">member</button></li><li><button type="button" class="tag" data-tag="transparency">transparency</button></li><li><button type="button" class="tag" data-tag="trust">trust</button></li></ul>
+        </li>
+        <li class="card insight" data-type="Finding" data-strength="Medium" data-tags="paying settling group who-pays-whom" data-text="IN-10 Several people pay, so debts cross over Groups where several people pay need a clear answer on who pays whom at the end, so that nobody has to untangle it by hand. paying settling group who-pays-whom paying settling group who pays whom What has to be tracked: debts between people, or one shared pot (RQ4) I-59 [P07] &quot;Thì dòng tiền nó bị kiểu rối vào nhau&quot; *The money flows get tangled up.* When all six pay for things I-44 [P08] &quot;Có 3 người được nhận, 4 người phải trả, nên tui còn phải ngồi ghép&quot; *Three people were owed and four had to pay, so I still had to match them up.* Matched by hand I-60 [P02] &quot;Thường người nào tiện có tiền mặt nhất thì sẽ trả và thay phiên nhau&quot; *Whoever has cash handy pays, and we take turns.* Payers rotate I-61 [P03] &quot;ai tiện cái gì thì sẽ lo cái đó&quot; *Whoever finds it convenient takes care of it.* Payers rotate I-28 [P01] &quot;App tự tối ưu để số lần chuyển khoản giữa các thành viên là ít nhất&quot; *The app keeps the number of transfers between members as low as possible.* An app already solves this I-62 [P05] &quot;không hề gọi là assign một bạn nào là giữ tiền từ đầu đến cuối&quot; *Nobody was assigned to hold the money from start to finish.* Most recent trip; liked that everyone was involved I-63 [P06] &quot;Gần như là 80% là em sẽ chi trước.&quot; *I pay about 80% up front.* One main payer, so settling is simple I-64 [P05] &quot;Là em chi ngay từ đầu đến cuối ạ.&quot; *I paid from start to finish.* One payer on an earlier trip I-65 [P03] &quot;lúc đó mọi người đóng một cái quỹ chung vào&quot; *Everyone put money into a shared fund.* The only pooled money, on an older company trip I-26 [P04] &quot;Hoặc là chị thường là chuyển hết cho chị.&quot; *Or usually everyone transfers to her.* One organiser collects and pays people back Whether people prefer one payer or several. P05 liked sharing it; P02 wants one payer per day next time. Whether netting debts confuses people. P07&#x27;s friend didn&#x27;t like the result.">
+          <p class="meta"><span>IN-10</span><span class="badge medium">Medium</span></p>
+          <h2><a href="#IN-10">Several people pay, so debts cross over</a></h2>
+          <p class="say">Groups where several people pay need a clear answer on who pays whom at the end, so that nobody has to untangle it by hand.</p>
+          <ul class="tags"><li><button type="button" class="tag" data-tag="paying">paying</button></li><li><button type="button" class="tag" data-tag="settling">settling</button></li><li><button type="button" class="tag" data-tag="group">group</button></li><li><button type="button" class="tag" data-tag="who-pays-whom">who pays whom</button></li></ul>
+        </li>
+        <li class="card insight" data-type="Hypothesis" data-strength="Weak" data-tags="settling member bank-details" data-text="IN-08 The last step happens outside the tool People paying a friend back need the bank details and amount ready when they pay, so that they don&#x27;t have to ask for them. settling member bank-details settling member bank details Which part of settling the design focuses on (RQ2) I-49 [P01] &quot;nhiều khi mọi người không để ý nên vẫn phải hỏi&quot; *People often don&#x27;t notice it, so they still have to ask.* A QR image was already in the app I-50 [P03] &quot;có một cái nút bấm vào một cái là mở qua app ngân hàng là được&quot; *One button that opens the banking app would be enough.* Answer to a prompted idea I-51 [P06] &quot;em đưa QR là mọi người chuyển&quot; *I send a QR code and people transfer.* Current workaround: file plus QR I-37 [P02] &quot;vì có sẵn số tài khoản của nhau nên cứ thế chuyển khoản trực tiếp&quot; *We already have each other&#x27;s account numbers, so we just transfer.* No problem among close friends I-50 [P03] &quot;Em lười liên kết lắm nên maybe với em là không.&quot; *I can&#x27;t be bothered to link accounts, so for me, maybe not.* Disagrees with P01 on linking a bank account I-49 [P01] &quot;Liên kết với tài khoản ngân hàng để chuyển tiền trực tiếp trong app luôn&quot; *Link a bank account and transfer right inside the app.* Wants the link P03 doesn&#x27;t How much time or how many mistakes this causes. How it works for payments abroad.">
+          <p class="meta"><span>IN-08</span><span class="badge weak">Weak</span><span class="badge">Hypothesis</span></p>
+          <h2><a href="#IN-08">The last step happens outside the tool</a></h2>
+          <p class="say">People paying a friend back need the bank details and amount ready when they pay, so that they don't have to ask for them.</p>
+          <ul class="tags"><li><button type="button" class="tag" data-tag="settling">settling</button></li><li><button type="button" class="tag" data-tag="member">member</button></li><li><button type="button" class="tag" data-tag="bank-details">bank details</button></li></ul>
+        </li>
+        <li class="card insight" data-type="Hypothesis" data-strength="Weak" data-tags="member privacy bank-details location ai" data-text="IN-11 People guard location and bank details from the app People using an AI feature for expenses need control over their location and bank details, so that they don&#x27;t feel watched or exposed. member privacy bank-details location ai member privacy bank details location ai What privacy has to cover: keeping costs private, or seeing and trusting the numbers (RQ1) I-66 [P01] &quot;Nếu lúc nào app cũng truy cập vị trí 24/7 thì thấy không hay, có cảm giác bị xâm phạm.&quot; *If the app accessed my location 24/7, I wouldn&#x27;t like it. It would feel intrusive.* Location I-67 [P01] &quot;nếu AI đọc được số tài khoản hay gì đó thì không muốn&quot; *I wouldn&#x27;t want AI to be able to read my account number or anything like that.* Bank details I-68 [P02] &quot;Vị trí thời gian thực (location immediately) thì chị không muốn chia sẻ.&quot; *I don&#x27;t want to share my real-time location.* Location I-68 [P02] &quot;chị hơi lo là chụp hóa đơn lên liệu có bị lộ thông tin liên quẹt thẻ hay tài khoản ngân hàng đính kèm không&quot; *I&#x27;m a bit worried a receipt photo could reveal card or bank details on it.* Bank details I-69 [P03] &quot;em không có vấn đề gì với mấy thông tin đó hết&quot; *I have no problem with any of that information.* About what&#x27;s on a bill I-15 [P03] &quot;Em thấy cũng ok. Tức là có remind&quot; *I think that&#x27;s fine. So there&#x27;d be a reminder.* Open to location reminders What people would really do. All of this answers a hypothetical feature the interviewer described. The views of P04–P08, who weren&#x27;t asked.">
+          <p class="meta"><span>IN-11</span><span class="badge weak">Weak</span><span class="badge">Hypothesis</span></p>
+          <h2><a href="#IN-11">People guard location and bank details from the app</a></h2>
+          <p class="say">People using an AI feature for expenses need control over their location and bank details, so that they don't feel watched or exposed.</p>
+          <ul class="tags"><li><button type="button" class="tag" data-tag="member">member</button></li><li><button type="button" class="tag" data-tag="privacy">privacy</button></li><li><button type="button" class="tag" data-tag="bank-details">bank details</button></li><li><button type="button" class="tag" data-tag="location">location</button></li><li><button type="button" class="tag" data-tag="ai">ai</button></li></ul>
+        </li>
+      </ul>
+      <p class="footnote">Strength shows how many people back an insight from their own experience. It doesn't show how common it is: we spoke to 8 people.</p>
+      </div>
+
+    <article class="detail" id="IN-05" aria-labelledby="IN-05-title">
+      <p class="back"><a href="#all">← All insights</a></p>
+      <p class="kicker">IN-05</p>
+      <h2 id="IN-05-title" tabindex="-1">One person carries the adding-up</h2>
+      <p class="big">The person who adds up the costs without an app needs gathering the costs and working out each share to take less manual work, so that the end of the trip doesn't become a chore.</p>
+      <ul class="tags"><li><button type="button" class="tag" data-tag="gathering-costs">gathering costs</button></li><li><button type="button" class="tag" data-tag="splitting">splitting</button></li><li><button type="button" class="tag" data-tag="bookkeeper">bookkeeper</button></li><li><button type="button" class="tag" data-tag="effort">effort</button></li></ul>
+      <div class="two">
+        <dl class="side"><div><dt>Type</dt><dd>Finding</dd></div><div><dt>Strength</dt><dd>Medium</dd></div><div><dt>Heard from</dt><dd>6 of 8 people</dd></div><div><dt>Helps decide</dt><dd>Which part of settling the design focuses on</dd></div><div><dt>Source</dt><dd>Interview</dd></div><div><dt>Date</dt><dd>Added 2026-12-26<br>insight last changed 2026-12-27</dd></div><div><dt>Checked</dt><dd>Yes, by the owner on 2027-01-02</dd></div><div><dt>Rank</dt><dd>1 of 12, an AI proposal</dd></div></dl>
+        <div class="body">
+          
+          <h3>What people said</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“Về đến nhà tui phải kéo lại nguyên cái group chat, lướt từ ngày đầu tiên.”</p>
+            <p class="en">Back home I had to scroll through the whole group chat from day one.</p>
+            <p class="src">P08 · I-24 · Rebuilds every cost by hand; calls it the hardest part. About finding and retyping costs, not calculating</p></li>
+          <li><p class="said" lang="vi">“Thì em nghĩ cái đấy nó rất là bị thủ công và nó không được smart.”</p>
+            <p class="en">I think it's very manual and not smart.</p>
+            <p class="src">P05 · I-25 · Adds up with a calculator, then divides</p></li>
+          <li><p class="said" lang="vi">“Chắc là cái lúc mà làm hàm cuối cùng thôi.”</p>
+            <p class="en">Probably the part at the end, writing the formulas.</p>
+            <p class="src">P06 · I-16 · Names it as the most tiring step</p></li>
+          <li><p class="said" lang="vi">“nhiều khi đưa cũng là làm cả buổi, mất cả ngày”</p>
+            <p class="en">Often it takes half a day, or the whole day.</p>
+            <p class="src">P04 · I-26 · Second-hand, about the organiser. Neighbouring families, not friends. <strong>Partial</strong></p></li>
+          <li><p class="said" lang="vi">“Chị rất ngại đoạn cuối phải ngồi lại tổng kết và chia vì chị không giỏi toán”</p>
+            <p class="en">I really dreaded adding up and splitting at the end, because I'm not good at maths.</p>
+            <p class="src">P02 · I-27 · Before using an app. Worked out only their own share and asked others to help. <strong>Partial</strong></p></li>
+          <li><p class="said" lang="vi">“nó chỉ khó chịu khi mà trong trường hợp đấy là nó bị lẻ người”</p>
+            <p class="en">It's only annoying when the number of people is uneven.</p>
+            <p class="src">P06 · I-16 · Different people per cost means different formulas. Moved from IN-03</p></li>
+          <li><p class="said" lang="vi">“mất thời gian tính thôi”</p>
+            <p class="en">It just took time to calculate.</p>
+            <p class="src">P07 · I-71 · Spreadsheet on an earlier trip, before the app. No real problem, and doesn't say who did the sums. <strong>Partial</strong></p></li></ul>
+          <h3>Different views</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“Mỗi lần ghi khoản mới app tự động tính.”</p>
+            <p class="en">Each time a cost is added, the app works it out.</p>
+            <p class="src">P01 · I-28 · With an app, this step disappears</p></li>
+          <li><p class="said" lang="vi">“em bây giờ em rất là happy với cả cái Google Sheet của em”</p>
+            <p class="en">Right now I'm really happy with my Google Sheet.</p>
+            <p class="src">P06 · I-29 · The burden is accepted</p></li>
+          <li><p class="said" lang="vi">“Nó nhanh lắm, bởi vì nó là hàm Excel.”</p>
+            <p class="en">It's very quick, because it's an Excel formula.</p>
+            <p class="src">P06 · I-82 · Quick when everyone shares every cost; slower when people differ</p></li>
+          <li><p class="said" lang="vi">“Tính toán thì chắc cũng tầm khoảng, tính là khoảng 15 đi cho nó gọi là thoải mái đi.”</p>
+            <p class="en">The calculation takes about 15, to be generous.</p>
+            <p class="src">P05 · I-30 · Minutes, not hours, for 4 people</p></li></ul>
+          <h3>What we don't know</h3>
+          <ul class="plain"><li>The organiser's own view for P04's trip.</li><li>How long P08 and P06 spent. Neither gave a figure.</li></ul>
+          <details class="transcript"><summary>How we challenged it</summary><dl class="qa"><dt>Does the insight overreach the data?</dt><dd>It applies to groups using notes, chat or a spreadsheet. On recent trips with an app, P01, P02 and P07 don't describe it.</dd><dt>Which quote could be wrong?</dt><dd>P04's quote is second-hand and sits next to an unclear part of the recording. P02's is about the time before they used an app.</dd><dt>What else could explain it?</dt><dd>The pain may be rebuilding missing details (IN-02, IN-03) · splitting among different people · disliking maths (P02, P05).</dd><dt>What data was missed?</dt><dd>P03 thinks notes and Excel work fine, but says so as someone who doesn't do the calculation.</dd><dt>What data would disprove it?</dt><dd>Bookkeepers without an app who say adding up is quick and no bother.</dd></dl></details>
+          <p class="src"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-05-one-person-carries-the-adding-up.md">Open the source file</a></p>
+        </div>
+      </div>
+    </article>
+    <article class="detail" id="IN-01" aria-labelledby="IN-01-title">
+      <p class="back"><a href="#all">← All insights</a></p>
+      <p class="kicker">IN-01</p>
+      <h2 id="IN-01-title" tabindex="-1">Logging waits until later</h2>
+      <p class="big">People who pay for the group need to capture a cost without stopping what they're doing, so that they can stay in the moment and still have a complete record later.</p>
+      <ul class="tags"><li><button type="button" class="tag" data-tag="logging">logging</button></li><li><button type="button" class="tag" data-tag="payer">payer</button></li><li><button type="button" class="tag" data-tag="effort">effort</button></li><li><button type="button" class="tag" data-tag="memory">memory</button></li></ul>
+      <div class="two">
+        <dl class="side"><div><dt>Type</dt><dd>Finding</dd></div><div><dt>Strength</dt><dd>Strong</dd></div><div><dt>Heard from</dt><dd>5 of 8 people</dd></div><div><dt>Helps decide</dt><dd>Whether logging during the trip is in scope, and for whom</dd></div><div><dt>Source</dt><dd>Interview</dd></div><div><dt>Date</dt><dd>Added 2026-12-26<br>insight last changed 2026-12-26</dd></div><div><dt>Checked</dt><dd>Yes, by the owner on 2027-01-02</dd></div><div><dt>Rank</dt><dd>2 of 12, an AI proposal</dd></div></dl>
+        <div class="body">
+          <p><strong>Two different reasons:</strong> P01 and P08 are busy enjoying the trip and don't think of it. P05 and P06 decide to wait, because logging on the spot is a nuisance. A solution for one may not help the other.</p>
+          <h3>What people said</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“Thường là nói chuyện rồi chơi nên không nghĩ đến việc đưa lên app.”</p>
+            <p class="en">Usually we're chatting and having fun, so we don't think about putting it in the app.</p>
+            <p class="src">P01 · I-01 · Logging slips during social moments</p></li>
+          <li><p class="said" lang="vi">“em tránh cái việc là kiểu em vừa chi tiền xong rồi em phải note lại ngay thì em sẽ thấy nó sẽ hơi bị mất thời gian”</p>
+            <p class="en">I avoid having to note it right after paying, because it feels like it takes up time.</p>
+            <p class="src">P05 · I-02 · Avoids logging on the spot</p></li>
+          <li><p class="said" lang="vi">“Em cũng không thích cái cảm giác là phải ghi ngay lập tức, mà em sẽ để những khi nào mà hợp lý, thời gian hợp lý em sẽ ghi sau.”</p>
+            <p class="en">I don't like feeling I have to log it immediately. I'll do it later, when it suits.</p>
+            <p class="src">P06 · I-03 · Avoids logging on the spot</p></li>
+          <li><p class="said" lang="vi">“Còn những thằng này nó lại để về đi chơi xong rồi về nó mới điền vào cơ.”</p>
+            <p class="en">The others leave it until they're home before they fill it in.</p>
+            <p class="src">P07 · I-04 · Friends log late (P07 reporting on others)</p></li>
+          <li><p class="said" lang="vi">“Lúc đấy chả ai nghĩ đến chuyện tính toán gì đâu, cứ để đấy, về tính sau.”</p>
+            <p class="en">Nobody's thinking about the sums at that point. Leave it, work it out later.</p>
+            <p class="src">P08 · I-05 · Sends a bill photo, leaves the rest</p></li></ul>
+          <h3>Different views</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“Thường chị không quên vì vừa trả tiền xong là chị rút điện thoại ra lưu vào phần Notes ngay lập tức.”</p>
+            <p class="en">I usually don't forget, because as soon as I've paid I take out my phone and save it in Notes.</p>
+            <p class="src">P02 · I-06 · Logs at once, but in Notes, not the app</p></li>
+          <li><p class="said" lang="vi">“Em trả phát giây sau em lấy em ghi lại luôn.”</p>
+            <p class="en">A second after paying, I log it.</p>
+            <p class="src">P07 · I-04 · Logs at once in the app</p></li>
+          <li><p class="said" lang="vi">“mọi người cũng tính lại rồi chia nhau ngay tại quán rồi trả luôn ngay tại chỗ đó”</p>
+            <p class="en">We work it out, split it in the restaurant and pay right there.</p>
+            <p class="src">P03 · I-07 · Settles on the spot, so there's nothing to log</p></li>
+          <li><p class="said" lang="vi">“nó sẽ nhập trực tiếp vào trong cái file đấy luôn ở trên điện thoại luôn”</p>
+            <p class="en">They enter it straight into the file, on their phone.</p>
+            <p class="src">P06 · I-08 · P06's travel friend logs right after paying</p></li></ul>
+          <h3>What we don't know</h3>
+          <ul class="plain"><li>Whether logging late causes errors: most participants say nothing was missed.</li><li>Whether people would log at once if it took less effort. P06 blames the detail an app asked for, but remembers it only vaguely.</li></ul>
+          <details class="transcript"><summary>How we challenged it</summary><dl class="qa"><dt>Does the insight overreach the data?</dt><dd>"Without stopping what they're doing" is our reading. P05 and P06 say it directly; P01 and P08 describe being distracted.</dd><dt>Which quote could be wrong?</dt><dd>P07's quote about friends logging late is P07's report, not the friends' own words.</dd><dt>What else could explain it?</dt><dd>Waiting may simply suit people · the app or sheet may be too much effort on a phone · they may trust the bank history to remember for them.</dd><dt>What data was missed?</dt><dd>P02 logs in Notes at once but enters it in the app at the end of the day, so even a prompt logger puts off part of the job.</dd><dt>What data would disprove it?</dt><dd>People still waiting until evening when logging takes a couple of seconds.</dd></dl></details>
+          <p class="src"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-01-logging-waits-until-later.md">Open the source file</a></p>
+        </div>
+      </div>
+    </article>
+    <article class="detail" id="IN-03" aria-labelledby="IN-03-title">
+      <p class="back"><a href="#all">← All insights</a></p>
+      <p class="kicker">IN-03</p>
+      <h2 id="IN-03-title" tabindex="-1">Bills don't say who took part</h2>
+      <p class="big">The person adding up needs to know who took part in each cost, so that they can split it correctly without asking everyone again.</p>
+      <ul class="tags"><li><button type="button" class="tag" data-tag="splitting">splitting</button></li><li><button type="button" class="tag" data-tag="bookkeeper">bookkeeper</button></li><li><button type="button" class="tag" data-tag="memory">memory</button></li><li><button type="button" class="tag" data-tag="receipts">receipts</button></li><li><button type="button" class="tag" data-tag="who-took-part">who took part</button></li></ul>
+      <div class="two">
+        <dl class="side"><div><dt>Type</dt><dd>Finding</dd></div><div><dt>Strength</dt><dd>Medium</dd></div><div><dt>Heard from</dt><dd>3 of 8 people</dd></div><div><dt>Helps decide</dt><dd>Whether logging during the trip is in scope, and for whom<br>How much splitting detail is needed</dd></div><div><dt>Source</dt><dd>Interview</dd></div><div><dt>Date</dt><dd>Added 2026-12-26<br>insight last changed 2026-12-26</dd></div><div><dt>Checked</dt><dd>Yes, by the owner on 2027-01-02</dd></div><div><dt>Rank</dt><dd>3 of 12, an AI proposal</dd></div></dl>
+        <div class="body">
+          
+          <h3>What people said</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“mà bill thì có món với tiền chứ làm gì ghi ai ăn”</p>
+            <p class="en">A bill has dishes and prices. It doesn't say who ate.</p>
+            <p class="src">P08 · I-14 · Has to remember or ask the group</p></li>
+          <li><p class="said" lang="vi">“đôi khi em chụp bill nhưng không nhớ bao nhiêu người đã order trong bill đó, phải đi hỏi lại”</p>
+            <p class="en">Sometimes I photograph a bill but don't remember how many people ordered on it, so I have to go back and ask.</p>
+            <p class="src">P03 · I-15 · Same problem. Said while discussing an AI idea</p></li>
+          <li><p class="said" lang="vi">“Người nào không ăn thì khi điền vào app bỏ không tích tên người đó.”</p>
+            <p class="en">If someone didn't eat, we untick their name when logging.</p>
+            <p class="src">P01 · I-17 · Recording it at logging time avoids the problem</p></li>
+          <li><p class="said" lang="vi">“sửa một ô là số của mấy người kia cũng nhảy theo”</p>
+            <p class="en">Fix one cell and the other people's numbers change too.</p>
+            <p class="src">P08 · I-18 · What a wrong guess costs</p></li></ul>
+          <h3>Different views</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“Vì nhóm chị ít người nên hầu như chia đều hết.”</p>
+            <p class="en">Our group is small, so almost everything is split equally.</p>
+            <p class="src">P02 · I-19 · Small, stable group: who took part rarely matters</p></li></ul>
+          <h3>What we don't know</h3>
+          <ul class="plain"><li>Whether this grows with group size, or with people coming and going. P08's group did both.</li></ul>
+          <details class="transcript"><summary>How we challenged it</summary><dl class="qa"><dt>Does the insight overreach the data?</dt><dd>The strongest account is P08's, where the group changed from day to day. P03 travels in a small group.</dd><dt>Which quote could be wrong?</dt><dd>P03 said this while reacting to an AI idea, and may mean meals in general rather than trips.</dd><dt>What else could explain it?</dt><dd>The problem may be waiting too long to add up (IN-01) · groups that change a lot · nobody being asked to write names down.</dd><dt>What data was missed?</dt><dd>P01 says nobody forgot who ate what. Their group records it when logging, which fits the insight.</dd><dt>What data would disprove it?</dt><dd>A group that changes daily and still splits easily from bills alone.</dd></dl></details>
+          <p class="src"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-03-bills-dont-say-who-took-part.md">Open the source file</a></p>
+        </div>
+      </div>
+    </article>
+    <article class="detail" id="IN-06a" aria-labelledby="IN-06a-title">
+      <p class="back"><a href="#all">← All insights</a></p>
+      <p class="kicker">IN-06a</p>
+      <h2 id="IN-06a-title" tabindex="-1">People want to see which costs they're paying for</h2>
+      <p class="big">Group members need to see which costs make up their total, so that they know what their money went on.</p>
+      <ul class="tags"><li><button type="button" class="tag" data-tag="checking">checking</button></li><li><button type="button" class="tag" data-tag="member">member</button></li><li><button type="button" class="tag" data-tag="transparency">transparency</button></li><li><button type="button" class="tag" data-tag="privacy">privacy</button></li></ul>
+      <div class="two">
+        <dl class="side"><div><dt>Type</dt><dd>Finding</dd></div><div><dt>Strength</dt><dd>Medium</dd></div><div><dt>Heard from</dt><dd>4 of 8 people</dd></div><div><dt>Helps decide</dt><dd>What privacy has to cover: keeping costs private, or seeing and trusting the numbers</dd></div><div><dt>Source</dt><dd>Interview</dd></div><div><dt>Date</dt><dd>Added 2026-12-26<br>insight last changed 2026-12-26</dd></div><div><dt>Checked</dt><dd>Yes, by the owner on 2027-01-02</dd></div><div><dt>Rank</dt><dd>4 of 12, an AI proposal</dd></div></dl>
+        <div class="body">
+          <p><strong>Tension with the brief:</strong> the brief asks to keep each person's spending private. This points towards openness about <em>shared</em> costs. It says little about personal ones.</p>
+          <h3>What people said</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“mình chỉ biết vậy thôi chứ mình không thực sự biết là cái cụ thể cái số tiền mình bỏ ra gồm những khoản gì khoản gì”</p>
+            <p class="en">You only know the figure. You don't really know what your money went on.</p>
+            <p class="src">P05 · I-31 · A bare total isn't enough</p></li>
+          <li><p class="said" lang="vi">“Tui gửi nguyên cái bảng luôn, chứ không chỉ nhắn mỗi con số, để ai thắc mắc thì tự dò.”</p>
+            <p class="en">I send the whole table, not just the number, so anyone with a question can check it themselves.</p>
+            <p class="src">P08 · I-33 · Bookkeeper offers detail up front</p></li>
+          <li><p class="said" lang="vi">“đi chung chị vẫn muốn nhìn thấy tất cả vì sợ có những khoản tưởng không liên quan mà lại liên quan”</p>
+            <p class="en">Travelling together, I still want to see everything, in case something I thought didn't involve me does.</p>
+            <p class="src">P02 · I-35 · Wants every cost visible</p></li>
+          <li><p class="said" lang="vi">“Mỗi lần có khoản mới mình đều vào xem.”</p>
+            <p class="en">I look every time a new cost is added.</p>
+            <p class="src">P01 · I-36 · Checks regularly</p></li>
+          <li><p class="said" lang="vi">“thì em sẽ hỏi riêng cái bạn đã trả chi như vậy ấy”</p>
+            <p class="en">I'd ask the person who paid privately.</p>
+            <p class="src">P05 · I-72 · What they'd do rather than ask in the group chat</p></li></ul>
+          <h3>Different views</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“kêu đưa nhiêu tiền đưa”</p>
+            <p class="en">They tell me how much, I pay it.</p>
+            <p class="src">P04 · I-38 · No interest in the detail</p></li>
+          <li><p class="said" lang="vi">“em chỉ quan tâm cho em lại số tiền em phải trả lại mà nó hợp lý”</p>
+            <p class="en">I only care that the amount I have to pay back is reasonable.</p>
+            <p class="src">P03 · I-39 · A plausible total is enough</p></li></ul>
+          <h3>What we don't know</h3>
+          <ul class="plain"><li>Whether anyone wanted to hide a cost from the group. <strong>Nobody described this, but most weren't asked directly</strong>, so it doesn't show that privacy is unimportant.</li><li>How people feel about others seeing their total.</li></ul>
+          <details class="transcript"><summary>How we challenged it</summary><dl class="qa"><dt>Does the insight overreach the data?</dt><dd>P01 shows the habit of looking but doesn't say they need it. P08 sends the detail; we don't know that members asked for it.</dd><dt>Which quote could be wrong?</dt><dd>P02 was answering a question about seeing only their own costs, not raising it themselves.</dd><dt>What else could explain it?</dt><dd>People may want to control their budget (P05) · catch mistakes · or just be curious.</dd><dt>What data was missed?</dt><dd>P01 also said that seeing only their own costs wouldn't make much difference, because everything was shared.</dd><dt>What data would disprove it?</dt><dd>Members who are given the full list and never open it.</dd></dl></details>
+          <p class="src"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-06a-people-want-to-see-which-costs-theyre-paying-for.md">Open the source file</a></p>
+        </div>
+      </div>
+    </article>
+    <article class="detail" id="IN-07" aria-labelledby="IN-07-title">
+      <p class="back"><a href="#all">← All insights</a></p>
+      <p class="kicker">IN-07</p>
+      <h2 id="IN-07-title" tabindex="-1">Asking for money is awkward, even when friends pay quickly</h2>
+      <p class="big">The person who is owed money needs people to know what to pay and when, so that they don't have to chase friends personally.</p>
+      <ul class="tags"><li><button type="button" class="tag" data-tag="settling">settling</button></li><li><button type="button" class="tag" data-tag="payer">payer</button></li><li><button type="button" class="tag" data-tag="awkwardness">awkwardness</button></li><li><button type="button" class="tag" data-tag="reminders">reminders</button></li></ul>
+      <div class="two">
+        <dl class="side"><div><dt>Type</dt><dd>Finding</dd></div><div><dt>Strength</dt><dd>Medium</dd></div><div><dt>Heard from</dt><dd>4 of 8 people</dd></div><div><dt>Helps decide</dt><dd>Which part of settling the design focuses on</dd></div><div><dt>Source</dt><dd>Interview</dd></div><div><dt>Date</dt><dd>Added 2026-12-26<br>insight last changed 2026-12-26</dd></div><div><dt>Checked</dt><dd>Yes, by the owner on 2027-01-02</dd></div><div><dt>Rank</dt><dd>5 of 12, an AI proposal</dd></div></dl>
+        <div class="body">
+          <p><strong>Assumption P3 looks doubtful:</strong> we believed asking was the <em>hardest</em> part. P05, P06 and P08 named adding up instead (IN-05).</p>
+          <h3>What people said</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“mình cứ rất ngại đi đòi tiền người ta ấy”</p>
+            <p class="en">I feel really awkward asking people for money.</p>
+            <p class="src">P05 · I-40 · Says so even about their own money</p></li>
+          <li><p class="said" lang="vi">“mình nhắc lại giống như kiểu đòi hay push người ta thì cũng hơi ngại tại cũng là bạn bè mình mà”</p>
+            <p class="en">Reminding them again feels like demanding or pushing, so it's a bit awkward, because they're my friends.</p>
+            <p class="src">P03 · I-41 · Hypothetical: has never had to</p></li>
+          <li><p class="said" lang="vi">“Còn đông người thì không đảm bảo, thì sẽ phải tự track lại ngân hàng xem là chuyển chưa”</p>
+            <p class="en">With more people it's not guaranteed, so I have to check the bank to see who's paid.</p>
+            <p class="src">P06 · I-42 · Groups of 5 or more</p></li>
+          <li><p class="said" lang="vi">“mình đóng khung từ đầu trước thì mọi người sẽ follow up dễ hơn”</p>
+            <p class="en">If I set it out clearly from the start, people follow through more easily.</p>
+            <p class="src">P06 · I-43 · A clear request reduces chasing</p></li>
+          <li><p class="said" lang="vi">“Cũng có đứa im im, tui phải hú một câu.”</p>
+            <p class="en">Some go quiet, so I have to give them a shout.</p>
+            <p class="src">P08 · I-44 · Real case, 7 people</p></li></ul>
+          <h3>Different views</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“không gặp phải việc bị trễ hay phải đòi tiền”</p>
+            <p class="en">I haven't had late payments or had to ask for money.</p>
+            <p class="src">P02 · I-45 · Travels only with close friends</p></li>
+          <li><p class="said" lang="vi">“ba, bốn hôm sau đấy là anh em chuyển hết tiền thôi”</p>
+            <p class="en">Three or four days later, everyone's paid.</p>
+            <p class="src">P07 · I-46 · Fast</p></li>
+          <li><p class="said" lang="vi">“mọi người tự giác trả tiền à”</p>
+            <p class="en">People pay without being asked.</p>
+            <p class="src">P04 · I-47 · Fast, with a strong organiser</p></li>
+          <li><p class="said" lang="vi">“bạn intern không đủ tiền ngay thì đợi tầm 1 tuần”</p>
+            <p class="en">The intern who couldn't pay straight away waited about a week.</p>
+            <p class="src">P01 · I-48 · Late for a reason the group accepted</p></li></ul>
+          <h3>What we don't know</h3>
+          <ul class="plain"><li>How the people who owe money feel about being reminded.</li><li>What happens when someone never pays. Nobody described this.</li></ul>
+          <details class="transcript"><summary>How we challenged it</summary><dl class="qa"><dt>Does the insight overreach the data?</dt><dd>The awkwardness itself comes from P05 and P03 only. P06 and P08 describe chasing, not feeling awkward.</dd><dt>Which quote could be wrong?</dt><dd>P03's is hypothetical: they've never had to chase anyone. P05's is about asking for money in general, including loans.</dd><dt>What else could explain it?</dt><dd>Late payers may just be busy or waiting for payday (P01) · large groups are harder to track (P06) · it may be personality.</dd><dt>What data was missed?</dt><dd>On P05's own trip, everyone paid without being chased.</dd><dt>What data would disprove it?</dt><dd>People owed money who chase friends directly and don't mind.</dd></dl></details>
+          <p class="src"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-07-asking-for-money-is-awkward-even-when-friends-pay-quickly.md">Open the source file</a></p>
+        </div>
+      </div>
+    </article>
+    <article class="detail" id="IN-09" aria-labelledby="IN-09-title">
+      <p class="back"><a href="#all">← All insights</a></p>
+      <p class="kicker">IN-09</p>
+      <h2 id="IN-09-title" tabindex="-1">A tool only works if the whole group will use it</h2>
+      <p class="big">Someone who wants their group to share a tool needs friends to find it worth joining, so that the group doesn't fall back on notes and spreadsheets.</p>
+      <ul class="tags"><li><button type="button" class="tag" data-tag="group">group</button></li><li><button type="button" class="tag" data-tag="tool-adoption">tool adoption</button></li><li><button type="button" class="tag" data-tag="effort">effort</button></li></ul>
+      <div class="two">
+        <dl class="side"><div><dt>Type</dt><dd>Finding</dd></div><div><dt>Strength</dt><dd>Medium</dd></div><div><dt>Heard from</dt><dd>4 of 8 people</dd></div><div><dt>Helps decide</dt><dd>Whether logging during the trip is in scope, and for whom</dd></div><div><dt>Source</dt><dd>Interview</dd></div><div><dt>Date</dt><dd>Added 2026-12-26<br>insight last changed 2026-12-26</dd></div><div><dt>Checked</dt><dd>Yes, by the owner on 2027-01-02</dd></div><div><dt>Rank</dt><dd>6 of 12, an AI proposal</dd></div></dl>
+        <div class="body">
+          <p><strong>Three barriers, kept apart:</strong> effort to join (P01, P06) · paying for something used a few times a year (P02) · no habit or need (P05).</p>
+          <h3>What people said</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“mọi người đang chưa có thói quen đấy”</p>
+            <p class="en">People don't have the habit yet.</p>
+            <p class="src">P05 · I-52 · Suggested an app; friends weren't interested</p></li>
+          <li><p class="said" lang="vi">“bắt buộc người đi cùng trip sẽ cần phải có app và liên kết với nhau hay sao ấy”</p>
+            <p class="en">Everyone on the trip had to have the app and be connected, or something like that.</p>
+            <p class="src">P06 · I-53 · One reason for dropping an app. Vague memory</p></li>
+          <li><p class="said" lang="vi">“không muốn trả tiền cho app mà một năm chỉ dùng vài lần”</p>
+            <p class="en">I don't want to pay for an app I use a few times a year.</p>
+            <p class="src">P02 · I-54 · Rare use makes any cost feel high</p></li>
+          <li><p class="said" lang="vi">“không bắt tạo tài khoản”</p>
+            <p class="en">It doesn't make you create an account.</p>
+            <p class="src">P01 · I-55 · Why joining was easy</p></li>
+          <li><p class="said" lang="vi">“mọi người bấm vào link là tham gia được luôn”</p>
+            <p class="en">People tap the link and they're in.</p>
+            <p class="src">P01 · I-55 · Why joining was easy</p></li></ul>
+          <h3>Different views</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“thì chắc nó cũng phải wow lắm đấy”</p>
+            <p class="en">It would have to be really impressive.</p>
+            <p class="src">P06 · I-56 · Easy joining isn't enough if the current way works</p></li>
+          <li><p class="said" lang="vi">“bọn em ai chi gì thì điền vào cái app đấy”</p>
+            <p class="en">Whoever pays for something enters it in the app.</p>
+            <p class="src">P07 · I-57 · The whole group uses one, helped by daily use at home</p></li>
+          <li><p class="said" lang="vi">“em chưa bao giờ sử dụng mấy app ghi lại chi tiêu đi chơi”</p>
+            <p class="en">I've never used those apps for tracking trip spending.</p>
+            <p class="src">P03 · I-58 · No felt need: settles on the spot</p></li>
+          <li><p class="said" lang="vi">“năm sau quăng cho bả để bả đỡ làm kia kìa”</p>
+            <p class="en">Next year I'll pass it to her, so she has less to do.</p>
+            <p class="src">P04 · I-74 · Keen once they heard an app existed</p></li></ul>
+          <h3>What we don't know</h3>
+          <ul class="plain"><li>Why P05's friends weren't interested. We only have P05's view.</li><li>Whether P01's and P06's memories describe the same app at different times. P06 says others had to have the app; P01 says a link was enough.</li></ul>
+          <details class="transcript"><summary>How we challenged it</summary><dl class="qa"><dt>Does the insight overreach the data?</dt><dd>"Worth joining" covers three separate barriers. Each one rests on one or two people.</dd><dt>Which quote could be wrong?</dt><dd>P06 remembers the app only vaguely. P05 calls their view of friends' habits just an impression.</dd><dt>What else could explain it?</dt><dd>Friends may have no problem to solve (P03, P05) · the current way is good enough (P06) · they've never heard of such apps (P04).</dd><dt>What data was missed?</dt><dd>P05 found the app good for trips abroad, so the type of trip may matter.</dd><dt>What data would disprove it?</dt><dd>A free app that joins with one tap, which friends still ignore. That would point to habit or need, not effort.</dd></dl></details>
+          <p class="src"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-09-a-tool-only-works-if-the-whole-group-will-use-it.md">Open the source file</a></p>
+        </div>
+      </div>
+    </article>
+    <article class="detail" id="IN-02" aria-labelledby="IN-02-title">
+      <p class="back"><a href="#all">← All insights</a></p>
+      <p class="kicker">IN-02</p>
+      <h2 id="IN-02-title" tabindex="-1">Costs without a trace get lost</h2>
+      <p class="big">People who pay in cash or without a receipt need to leave some trace at the time, so that the cost isn't forgotten or pieced together from memory later.</p>
+      <ul class="tags"><li><button type="button" class="tag" data-tag="logging">logging</button></li><li><button type="button" class="tag" data-tag="payer">payer</button></li><li><button type="button" class="tag" data-tag="memory">memory</button></li><li><button type="button" class="tag" data-tag="cash">cash</button></li><li><button type="button" class="tag" data-tag="receipts">receipts</button></li></ul>
+      <div class="two">
+        <dl class="side"><div><dt>Type</dt><dd>Finding</dd></div><div><dt>Strength</dt><dd>Medium</dd></div><div><dt>Heard from</dt><dd>4 of 8 people</dd></div><div><dt>Helps decide</dt><dd>Whether logging during the trip is in scope, and for whom</dd></div><div><dt>Source</dt><dd>Interview</dd></div><div><dt>Date</dt><dd>Added 2026-12-26<br>insight last changed 2026-12-26</dd></div><div><dt>Checked</dt><dd>Yes, by the owner on 2027-01-02</dd></div><div><dt>Rank</dt><dd>7 of 12, an AI proposal</dd></div></dl>
+        <div class="body">
+          
+          <h3>What people said</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“Nếu mà phải chi tiền mặt thì thường là dễ bị quên”</p>
+            <p class="en">If you have to pay cash, it's usually easy to forget.</p>
+            <p class="src">P06 · I-08 · Cash is noted immediately; other costs can wait</p></li>
+          <li><p class="said" lang="vi">“mấy món ăn vặt là hay bị nhất”</p>
+            <p class="en">Snacks are the ones it happens to most.</p>
+            <p class="src">P08 · I-09 · Street food has no bill</p></li>
+          <li><p class="said" lang="vi">“mỗi đứa nhớ một kiểu, phải ngồi nhẩm lại”</p>
+            <p class="en">Everyone remembers it differently, so we have to work it out again.</p>
+            <p class="src">P08 · I-09 · Consequence of having no record</p></li>
+          <li><p class="said" lang="vi">“Thường những cái ghi lại là những cái không có record kiểu hóa đơn hay bill”</p>
+            <p class="en">The ones we write down are usually those with no record, like a receipt or bill.</p>
+            <p class="src">P03 · I-10 · Older company trip</p></li>
+          <li><p class="said" lang="vi">“Nó ghi lịch sử giao dịch ấy. Thì vẫn truy vết được.”</p>
+            <p class="en">It's in the transaction history, so you can still trace it.</p>
+            <p class="src">P07 · I-11 · Digital payments act as a backup</p></li></ul>
+          <h3>Different views</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“Không bị lần nào bị sót hết.”</p>
+            <p class="en">Nothing was ever missed.</p>
+            <p class="src">P05 · I-12 · Pays only by transfer and writes the reason in the message, which fits the insight</p></li>
+          <li><p class="said" lang="vi">“lần vừa rồi tiền xe với tiền phòng chỉ có hai khoản nên em không quên”</p>
+            <p class="en">This time there were only two costs, transport and the room, so I didn't forget.</p>
+            <p class="src">P03 · I-13 · Few costs, so nothing to lose</p></li></ul>
+          <h3>What we don't know</h3>
+          <ul class="plain"><li>How often costs are lost, or how much money is involved.</li><li>Whether people forget costs without ever noticing. Interviews can't show this.</li></ul>
+          <details class="transcript"><summary>How we challenged it</summary><dl class="qa"><dt>Does the insight overreach the data?</dt><dd>Yes, partly. Only P08 describes a cost being forgotten. P06 and P03 describe habits that prevent it.</dd><dt>Which quote could be wrong?</dt><dd>P03's quote is from a company trip about three years ago that they remember vaguely. P07's is about tracing payments, not forgetting them.</dd><dt>What else could explain it?</dt><dd>Small amounts may be forgotten because they don't matter much · group snacks have no clear payer · people were busy talking.</dd><dt>What data was missed?</dt><dd>P07 also says that whoever forgets simply covers the cost, so in that group a lost cost isn't a group problem.</dd><dt>What data would disprove it?</dt><dd>Groups that pay mostly in cash and rarely lose track of anything.</dd></dl></details>
+          <p class="src"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-02-costs-without-a-trace-get-lost.md">Open the source file</a></p>
+        </div>
+      </div>
+    </article>
+    <article class="detail" id="IN-04" aria-labelledby="IN-04-title">
+      <p class="back"><a href="#all">← All insights</a></p>
+      <p class="kicker">IN-04</p>
+      <h2 id="IN-04-title" tabindex="-1">Equal splits keep things easy, until the gap is big</h2>
+      <p class="big">Friends sharing costs need a quick equal split by default, with a way to separate big differences, so that nobody has to fuss over small amounts.</p>
+      <ul class="tags"><li><button type="button" class="tag" data-tag="splitting">splitting</button></li><li><button type="button" class="tag" data-tag="group">group</button></li><li><button type="button" class="tag" data-tag="effort">effort</button></li><li><button type="button" class="tag" data-tag="fairness">fairness</button></li></ul>
+      <div class="two">
+        <dl class="side"><div><dt>Type</dt><dd>Finding</dd></div><div><dt>Strength</dt><dd>Medium</dd></div><div><dt>Heard from</dt><dd>4 of 8 people</dd></div><div><dt>Helps decide</dt><dd>How much splitting detail is needed</dd></div><div><dt>Source</dt><dd>Interview</dd></div><div><dt>Date</dt><dd>Added 2026-12-26<br>insight last changed 2026-12-26</dd></div><div><dt>Checked</dt><dd>Yes, by the owner on 2027-01-02</dd></div><div><dt>Rank</dt><dd>8 of 12, an AI proposal</dd></div></dl>
+        <div class="body">
+          
+          <h3>What people said</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“nếu mà tính theo chi ly từng người một thì nó sẽ hơi kiểu hơi rườm rà ấy”</p>
+            <p class="en">Working it out precisely for each person would be a bit of a hassle.</p>
+            <p class="src">P05 · I-20 · Equal split chosen to avoid hassle</p></li>
+          <li><p class="said" lang="vi">“Còn lại 99% là chia đều.”</p>
+            <p class="en">The other 99% is split equally.</p>
+            <p class="src">P02 · I-19 · Exception: someone who only had a drink</p></li>
+          <li><p class="said" lang="vi">“Có lúc thì kiểu chênh ít thì bọn em sẽ chia bằng.”</p>
+            <p class="en">When the difference is small, we split equally.</p>
+            <p class="src">P06 · I-21 · Equal when the gap is small</p></li>
+          <li><p class="said" lang="vi">“có lúc nào mà món nào mà chênh quá thì bọn em cũng sẽ chụp lại hóa đơn để note lại cái món đấy là bao nhiêu”</p>
+            <p class="en">When one dish costs far more, we photograph the bill and note its price.</p>
+            <p class="src">P06 · I-21 · Separate when the gap is big</p></li>
+          <li><p class="said" lang="vi">“Vấn đề gọi nhiều gọi ít nhóm mình không để ý.”</p>
+            <p class="en">Our group doesn't pay attention to who orders more or less.</p>
+            <p class="src">P01 · I-17 · Tolerance. Separate dishes are still entered per person</p></li></ul>
+          <h3>Different views</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“ai ăn cái gì hay hoạt động chi tiêu gì thì sẽ trả đúng cái số đó thôi chứ sẽ không chia đều”</p>
+            <p class="en">Whoever ate or did something paid that exact amount. It wasn't split equally.</p>
+            <p class="src">P03 · I-22 · Older company trip, not friends</p></li>
+          <li><p class="said" lang="vi">“vì lý do tế nhị khi socialize nên chị thường bỏ qua chứ không nói gì”</p>
+            <p class="en">It's a delicate thing when socialising, so I usually let it go and say nothing.</p>
+            <p class="src">P02 · I-23 · Equal splits can hide unfairness. About nights out, not trips</p></li>
+          <li><p class="said" lang="vi">“phần của 2 bạn intern sẽ ít hơn”</p>
+            <p class="en">The two interns' share would be smaller.</p>
+            <p class="src">P01 · I-70 · Unequal by agreement, based on what people can afford</p></li>
+          <li><p class="said" lang="vi">“Đứa nào không dính thì tui tô xám ô đó.”</p>
+            <p class="en">If someone wasn't part of it, I grey out their cell.</p>
+            <p class="src">P08 · I-14 · Split only among those who took part</p></li></ul>
+          <h3>What we don't know</h3>
+          <ul class="plain"><li>Where "too big a difference" starts. Nobody gave an amount.</li><li>Whether quieter members feel the same. Only P02 admits to overpaying silently.</li></ul>
+          <details class="transcript"><summary>How we challenged it</summary><dl class="qa"><dt>Does the insight overreach the data?</dt><dd>"Equal" often means equal among those who took part (P01, P06, P08), not the whole group.</dd><dt>Which quote could be wrong?</dt><dd>P01's quote is about shared dishes. When people order separately, P01's group enters each dish.</dd><dt>What else could explain it?</dt><dd>Equal may win because it's easier to calculate · because groups are small and close · because raising a difference is awkward (P02).</dd><dt>What data was missed?</dt><dd>P01's group agreed on smaller shares for the interns before the trip. This was missing from the first draft. P04's families split by headcount.</dd><dt>What data would disprove it?</dt><dd>Friends who regularly split by exact use and don't find it a hassle.</dd></dl></details>
+          <p class="src"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-04-equal-splits-keep-things-easy-until-the-gap-is-big.md">Open the source file</a></p>
+        </div>
+      </div>
+    </article>
+    <article class="detail" id="IN-06b" aria-labelledby="IN-06b-title">
+      <p class="back"><a href="#all">← All insights</a></p>
+      <p class="kicker">IN-06b</p>
+      <h2 id="IN-06b-title" tabindex="-1">Some people want to see how the total was worked out</h2>
+      <p class="big">People who check the numbers need to see how the total was worked out, so that they can trust it.</p>
+      <ul class="tags"><li><button type="button" class="tag" data-tag="checking">checking</button></li><li><button type="button" class="tag" data-tag="member">member</button></li><li><button type="button" class="tag" data-tag="transparency">transparency</button></li><li><button type="button" class="tag" data-tag="trust">trust</button></li></ul>
+      <div class="two">
+        <dl class="side"><div><dt>Type</dt><dd>Finding</dd></div><div><dt>Strength</dt><dd>Medium</dd></div><div><dt>Heard from</dt><dd>2 of 8 people</dd></div><div><dt>Helps decide</dt><dd>What privacy has to cover: keeping costs private, or seeing and trusting the numbers</dd></div><div><dt>Source</dt><dd>Interview</dd></div><div><dt>Date</dt><dd>Added 2026-12-26<br>insight last changed 2026-12-26</dd></div><div><dt>Checked</dt><dd>Yes, by the owner on 2027-01-02</dd></div><div><dt>Rank</dt><dd>9 of 12, an AI proposal</dd></div></dl>
+        <div class="body">
+          
+          <h3>What people said</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“có người tin, có người không tin”</p>
+            <p class="en">Some people trust it, some don't.</p>
+            <p class="src">P07 · I-32 · The app doesn't show its calculation</p></li>
+          <li><p class="said" lang="vi">“Em rà soát lại file để em biết được là các cái công thức bên trong nó đúng.”</p>
+            <p class="en">I go through the file to know the formulas inside are right.</p>
+            <p class="src">P06 · I-34 · Checks formulas, trusts the amounts</p></li>
+          <li><p class="said" lang="vi">“cái cách nó tính từng bước để ra cái con số cuối cùng như nào ấy”</p>
+            <p class="en">How it works out the final number, step by step.</p>
+            <p class="src">P07 · I-73 · What the app doesn't show</p></li></ul>
+          <h3>Different views</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“tin tưởng 100% vào app chứ không tính toán lại”</p>
+            <p class="en">I trust the app 100% and don't work it out again.</p>
+            <p class="src">P02 · I-37 · Wants to see, but not to check</p></li></ul>
+          <h3>What we don't know</h3>
+          <ul class="plain"><li>How common this is. Most participants didn't mention the calculation.</li><li>Whether seeing the steps would restore trust, or just raise more questions.</li></ul>
+          <details class="transcript"><summary>How we challenged it</summary><dl class="qa"><dt>Does the insight overreach the data?</dt><dd>Only two people, and one is reporting a friend's distrust. "Some people" in the title reflects that.</dd><dt>Which quote could be wrong?</dt><dd>P07's "some trust it, some don't" is based on one friend.</dd><dt>What else could explain it?</dt><dd>The friend may have made a mistake · mixing household and trip costs made it confusing (P07) · netting debts looks odd even when it's right.</dd><dt>What data was missed?</dt><dd>P06 trusts the amounts people enter and only checks the formulas, so the doubt isn't about friends' honesty.</dd><dt>What data would disprove it?</dt><dd>People who see every step and still don't trust the result.</dd></dl></details>
+          <p class="src"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-06b-some-people-want-to-see-how-the-total-was-worked-out.md">Open the source file</a></p>
+        </div>
+      </div>
+    </article>
+    <article class="detail" id="IN-10" aria-labelledby="IN-10-title">
+      <p class="back"><a href="#all">← All insights</a></p>
+      <p class="kicker">IN-10</p>
+      <h2 id="IN-10-title" tabindex="-1">Several people pay, so debts cross over</h2>
+      <p class="big">Groups where several people pay need a clear answer on who pays whom at the end, so that nobody has to untangle it by hand.</p>
+      <ul class="tags"><li><button type="button" class="tag" data-tag="paying">paying</button></li><li><button type="button" class="tag" data-tag="settling">settling</button></li><li><button type="button" class="tag" data-tag="group">group</button></li><li><button type="button" class="tag" data-tag="who-pays-whom">who pays whom</button></li></ul>
+      <div class="two">
+        <dl class="side"><div><dt>Type</dt><dd>Finding</dd></div><div><dt>Strength</dt><dd>Medium</dd></div><div><dt>Heard from</dt><dd>6 of 8 people</dd></div><div><dt>Helps decide</dt><dd>What has to be tracked: debts between people, or one shared pot</dd></div><div><dt>Source</dt><dd>Interview</dd></div><div><dt>Date</dt><dd>Added 2026-12-26<br>insight last changed 2026-12-26</dd></div><div><dt>Checked</dt><dd>Yes, by the owner on 2027-01-02</dd></div><div><dt>Rank</dt><dd>10 of 12, an AI proposal</dd></div></dl>
+        <div class="body">
+          <p><strong>Assumption U1 needs changing:</strong> we believed one or two people pay up front. That fits P06 and one of P05's trips; the others spread it.</p><p><strong>No overlap:</strong> P02 and P05 both describe a recent trip abroad to the same place, but they were different trips (confirmed by the owner on 2026-12-27), so they count as two sources.</p>
+          <h3>What people said</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“Thì dòng tiền nó bị kiểu rối vào nhau”</p>
+            <p class="en">The money flows get tangled up.</p>
+            <p class="src">P07 · I-59 · When all six pay for things</p></li>
+          <li><p class="said" lang="vi">“Có 3 người được nhận, 4 người phải trả, nên tui còn phải ngồi ghép”</p>
+            <p class="en">Three people were owed and four had to pay, so I still had to match them up.</p>
+            <p class="src">P08 · I-44 · Matched by hand</p></li>
+          <li><p class="said" lang="vi">“Thường người nào tiện có tiền mặt nhất thì sẽ trả và thay phiên nhau”</p>
+            <p class="en">Whoever has cash handy pays, and we take turns.</p>
+            <p class="src">P02 · I-60 · Payers rotate</p></li>
+          <li><p class="said" lang="vi">“ai tiện cái gì thì sẽ lo cái đó”</p>
+            <p class="en">Whoever finds it convenient takes care of it.</p>
+            <p class="src">P03 · I-61 · Payers rotate</p></li>
+          <li><p class="said" lang="vi">“App tự tối ưu để số lần chuyển khoản giữa các thành viên là ít nhất”</p>
+            <p class="en">The app keeps the number of transfers between members as low as possible.</p>
+            <p class="src">P01 · I-28 · An app already solves this</p></li>
+          <li><p class="said" lang="vi">“không hề gọi là assign một bạn nào là giữ tiền từ đầu đến cuối”</p>
+            <p class="en">Nobody was assigned to hold the money from start to finish.</p>
+            <p class="src">P05 · I-62 · Most recent trip; liked that everyone was involved</p></li></ul>
+          <h3>Different views</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“Gần như là 80% là em sẽ chi trước.”</p>
+            <p class="en">I pay about 80% up front.</p>
+            <p class="src">P06 · I-63 · One main payer, so settling is simple</p></li>
+          <li><p class="said" lang="vi">“Là em chi ngay từ đầu đến cuối ạ.”</p>
+            <p class="en">I paid from start to finish.</p>
+            <p class="src">P05 · I-64 · One payer on an earlier trip</p></li>
+          <li><p class="said" lang="vi">“lúc đó mọi người đóng một cái quỹ chung vào”</p>
+            <p class="en">Everyone put money into a shared fund.</p>
+            <p class="src">P03 · I-65 · The only pooled money, on an older company trip</p></li>
+          <li><p class="said" lang="vi">“Hoặc là chị thường là chuyển hết cho chị.”</p>
+            <p class="en">Or usually everyone transfers to her.</p>
+            <p class="src">P04 · I-26 · One organiser collects and pays people back</p></li></ul>
+          <h3>What we don't know</h3>
+          <ul class="plain"><li>Whether people prefer one payer or several. P05 liked sharing it; P02 wants one payer per day next time.</li><li>Whether netting debts confuses people. P07's friend didn't like the result.</li></ul>
+          <details class="transcript"><summary>How we challenged it</summary><dl class="qa"><dt>Does the insight overreach the data?</dt><dd>That several people pay is well supported. The <em>need</em> rests on P07 and P08; P01 only describes how their app solves it.</dd><dt>Which quote could be wrong?</dt><dd>P07's six-payer case is an example they gave, and they say the app handles it.</dd><dt>What else could explain it?</dt><dd>The trouble may be matching by hand, not the number of payers (P08) · or not understanding the result (P07's friend).</dd><dt>What data was missed?</dt><dd>P03 pays back on the spot, so several payers cause no tangle there.</dd><dt>What data would disprove it?</dt><dd>Groups with several payers and no app who settle easily.</dd></dl></details>
+          <p class="src"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-10-several-people-pay-so-debts-cross-over.md">Open the source file</a></p>
+        </div>
+      </div>
+    </article>
+    <article class="detail" id="IN-08" aria-labelledby="IN-08-title">
+      <p class="back"><a href="#all">← All insights</a></p>
+      <p class="kicker">IN-08</p>
+      <h2 id="IN-08-title" tabindex="-1">The last step happens outside the tool</h2>
+      <p class="big">People paying a friend back need the bank details and amount ready when they pay, so that they don't have to ask for them.</p>
+      <ul class="tags"><li><button type="button" class="tag" data-tag="settling">settling</button></li><li><button type="button" class="tag" data-tag="member">member</button></li><li><button type="button" class="tag" data-tag="bank-details">bank details</button></li></ul>
+      <div class="two">
+        <dl class="side"><div><dt>Type</dt><dd>Hypothesis</dd></div><div><dt>Strength</dt><dd>Weak</dd></div><div><dt>Heard from</dt><dd>3 of 8 people</dd></div><div><dt>Helps decide</dt><dd>Which part of settling the design focuses on</dd></div><div><dt>Source</dt><dd>Interview</dd></div><div><dt>Date</dt><dd>Added 2026-12-26<br>insight last changed 2026-12-26</dd></div><div><dt>Checked</dt><dd>Yes, by the owner on 2027-01-02</dd></div><div><dt>Rank</dt><dd>11 of 12, an AI proposal</dd></div></dl>
+        <div class="body">
+          <p><strong>Hypothesis, not a finding.</strong> Test it in the next interviews.</p>
+          <h3>What people said</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“nhiều khi mọi người không để ý nên vẫn phải hỏi”</p>
+            <p class="en">People often don't notice it, so they still have to ask.</p>
+            <p class="src">P01 · I-49 · A QR image was already in the app</p></li>
+          <li><p class="said" lang="vi">“có một cái nút bấm vào một cái là mở qua app ngân hàng là được”</p>
+            <p class="en">One button that opens the banking app would be enough.</p>
+            <p class="src">P03 · I-50 · Answer to a prompted idea</p></li>
+          <li><p class="said" lang="vi">“em đưa QR là mọi người chuyển”</p>
+            <p class="en">I send a QR code and people transfer.</p>
+            <p class="src">P06 · I-51 · Current workaround: file plus QR</p></li></ul>
+          <h3>Different views</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“vì có sẵn số tài khoản của nhau nên cứ thế chuyển khoản trực tiếp”</p>
+            <p class="en">We already have each other's account numbers, so we just transfer.</p>
+            <p class="src">P02 · I-37 · No problem among close friends</p></li>
+          <li><p class="said" lang="vi">“Em lười liên kết lắm nên maybe với em là không.”</p>
+            <p class="en">I can't be bothered to link accounts, so for me, maybe not.</p>
+            <p class="src">P03 · I-50 · Disagrees with P01 on linking a bank account</p></li>
+          <li><p class="said" lang="vi">“Liên kết với tài khoản ngân hàng để chuyển tiền trực tiếp trong app luôn”</p>
+            <p class="en">Link a bank account and transfer right inside the app.</p>
+            <p class="src">P01 · I-49 · Wants the link P03 doesn't</p></li></ul>
+          <h3>What we don't know</h3>
+          <ul class="plain"><li>How much time or how many mistakes this causes.</li><li>How it works for payments abroad.</li></ul>
+          <details class="transcript"><summary>How we challenged it</summary><dl class="qa"><dt>Does the insight overreach the data?</dt><dd>Yes. Only P01 describes real friction. Treat this as a hypothesis.</dd><dt>Which quote could be wrong?</dt><dd>P03's quote is a reaction to an idea we described. P06's shows a workaround that works.</dd><dt>What else could explain it?</dt><dd>P01's app hid the QR image · people prefer asking in chat · close friends already have each other's details (P02).</dd><dt>What data was missed?</dt><dd>P03 says Zalo already opens the banking app from an account number, so part of this may be solved.</dd><dt>What data would disprove it?</dt><dd>Groups with no saved bank details who still pay each other without asking.</dd></dl></details>
+          <p class="src"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-08-the-last-step-happens-outside-the-tool.md">Open the source file</a></p>
+        </div>
+      </div>
+    </article>
+    <article class="detail" id="IN-11" aria-labelledby="IN-11-title">
+      <p class="back"><a href="#all">← All insights</a></p>
+      <p class="kicker">IN-11</p>
+      <h2 id="IN-11-title" tabindex="-1">People guard location and bank details from the app</h2>
+      <p class="big">People using an AI feature for expenses need control over their location and bank details, so that they don't feel watched or exposed.</p>
+      <ul class="tags"><li><button type="button" class="tag" data-tag="member">member</button></li><li><button type="button" class="tag" data-tag="privacy">privacy</button></li><li><button type="button" class="tag" data-tag="bank-details">bank details</button></li><li><button type="button" class="tag" data-tag="location">location</button></li><li><button type="button" class="tag" data-tag="ai">ai</button></li></ul>
+      <div class="two">
+        <dl class="side"><div><dt>Type</dt><dd>Hypothesis</dd></div><div><dt>Strength</dt><dd>Weak</dd></div><div><dt>Heard from</dt><dd>2 of 8 people</dd></div><div><dt>Helps decide</dt><dd>What privacy has to cover: keeping costs private, or seeing and trusting the numbers</dd></div><div><dt>Source</dt><dd>Interview</dd></div><div><dt>Date</dt><dd>Added 2026-12-26<br>insight last changed 2026-12-26</dd></div><div><dt>Checked</dt><dd>Yes, by the owner on 2027-01-02</dd></div><div><dt>Rank</dt><dd>12 of 12, an AI proposal</dd></div></dl>
+        <div class="body">
+          <p><strong>Hypothesis, not a finding.</strong> Test it with real behaviour, such as which permissions people turn on.</p>
+          <h3>What people said</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“Nếu lúc nào app cũng truy cập vị trí 24/7 thì thấy không hay, có cảm giác bị xâm phạm.”</p>
+            <p class="en">If the app accessed my location 24/7, I wouldn't like it. It would feel intrusive.</p>
+            <p class="src">P01 · I-66 · Location</p></li>
+          <li><p class="said" lang="vi">“nếu AI đọc được số tài khoản hay gì đó thì không muốn”</p>
+            <p class="en">I wouldn't want AI to be able to read my account number or anything like that.</p>
+            <p class="src">P01 · I-67 · Bank details</p></li>
+          <li><p class="said" lang="vi">“Vị trí thời gian thực (location immediately) thì chị không muốn chia sẻ.”</p>
+            <p class="en">I don't want to share my real-time location.</p>
+            <p class="src">P02 · I-68 · Location</p></li>
+          <li><p class="said" lang="vi">“chị hơi lo là chụp hóa đơn lên liệu có bị lộ thông tin liên quẹt thẻ hay tài khoản ngân hàng đính kèm không”</p>
+            <p class="en">I'm a bit worried a receipt photo could reveal card or bank details on it.</p>
+            <p class="src">P02 · I-68 · Bank details</p></li></ul>
+          <h3>Different views</h3>
+          <ul class="quotes">
+          <li><p class="said" lang="vi">“em không có vấn đề gì với mấy thông tin đó hết”</p>
+            <p class="en">I have no problem with any of that information.</p>
+            <p class="src">P03 · I-69 · About what's on a bill</p></li>
+          <li><p class="said" lang="vi">“Em thấy cũng ok. Tức là có remind”</p>
+            <p class="en">I think that's fine. So there'd be a reminder.</p>
+            <p class="src">P03 · I-15 · Open to location reminders</p></li></ul>
+          <h3>What we don't know</h3>
+          <ul class="plain"><li>What people would really do. All of this answers a hypothetical feature the interviewer described.</li><li>The views of P04–P08, who weren't asked.</li></ul>
+          <details class="transcript"><summary>How we challenged it</summary><dl class="qa"><dt>Does the insight overreach the data?</dt><dd>Yes. Two people reacting to a feature the interviewer described. No past behaviour behind it.</dd><dt>Which quote could be wrong?</dt><dd>P01 was asked about "24/7" tracking, which invites a no. P03 got a softer version and said yes.</dd><dt>What else could explain it?</dt><dd>Dislike of tracking in general (P02) · distrust of AI in particular · not seeing why the app needs it.</dd><dt>What data was missed?</dt><dd>P01 would welcome a bank link, just not one that lets AI read the account number.</dd><dt>What data would disprove it?</dt><dd>People who say no to location in an interview but switch it on in a real app.</dd></dl></details>
+          <p class="src"><a href="https://github.com/Jiannn94/UX-Level-Up-Cost-Splitting-App/blob/main/02-research/insights/IN-11-people-guard-location-and-bank-details-from-the-app.md">Open the source file</a></p>
+        </div>
+      </div>
+    </article>
+    </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Group Trip Expense Splitting · UX Level Up</span>
+  </div>
+</footer>
+</div>
+</div>
+<script>
+(() => {
+  const hub = document.querySelector(".hub"), cards = [...document.querySelectorAll(".insight")];
+  const q = document.getElementById("q"), picks = ["type", "strength", "tag"].map((id) => document.getElementById(id));
+  const count = document.getElementById("count"), clear = document.getElementById("clear"), none = document.getElementById("none");
+  document.documentElement.classList.add("js");
+  /* "tien mat" finds "tiền mặt", but accents that are typed have to match. Words match from their start. */
+  const exact = (s) => " " + s.toLowerCase().normalize("NFC").replace(/[’‘]/g, "'").replace(/[^\p{L}\p{N}'-]+/gu, " ").trim();
+  const simple = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+  const texts = cards.map((c) => { const t = exact(c.dataset.text); return [t, simple(t)]; });
+  /* The whole phrase first. If no insight has it, every word on its own. */
+  function search(text) {
+    const phrase = exact(text), which = simple(phrase) === phrase ? 1 : 0;
+    if (!phrase.trim()) return texts.map(() => true);
+    const whole = texts.map((t) => t[which].includes(phrase));
+    return whole.includes(true) ? whole : texts.map((t) => phrase.trim().split(" ").every((w) => t[which].includes(" " + w)));
+  }
+
+  function filter(save = true) {
+    const found = search(q.value), [type, strength, tag] = picks.map((p) => p.value);
+    let n = 0;
+    cards.forEach((c, i) => {
+      const on = found[i] && (!type || c.dataset.type === type) && (!strength || c.dataset.strength === strength) && (!tag || c.dataset.tags.split(" ").includes(tag));
+      c.hidden = !on; n += on;
+    });
+    const active = q.value.trim() || type || strength || tag;
+    count.textContent = active ? `${n} of ${cards.length} insights` : `${cards.length} insights`;
+    clear.hidden = !active; none.hidden = n > 0;
+    if (save) {
+      const keep = new URLSearchParams(); if (q.value.trim()) keep.set("q", q.value.trim()); picks.forEach((p) => p.value && keep.set(p.id, p.value));
+      try { history.replaceState(null, "", location.pathname + (String(keep) && "?" + keep) + location.hash); } catch (e) { /* some file previews block this */ }
+    }
+  }
+  function show(move) {
+    const id = location.hash.slice(1).toLowerCase(), open = [...document.querySelectorAll(".detail")].find((d) => d.id.toLowerCase() === id);
+    document.querySelectorAll(".detail").forEach((d) => d.classList.toggle("open", d === open));
+    hub.classList.toggle("viewing", !!open);
+    document.title = (open ? open.querySelector("h2").textContent + " · " : "") + "Insight hub · Group Trip Expense Splitting";
+    if (open) { hub.scrollIntoView({ behavior: "instant", block: "start" }); if (move) open.querySelector("h2").focus({ preventScroll: true }); }
+    else if (move) hub.scrollIntoView({ behavior: "instant", block: "start" });
+  }
+  q.addEventListener("input", () => filter()); picks.forEach((p) => p.addEventListener("change", () => filter()));
+  clear.addEventListener("click", () => { q.value = ""; picks.forEach((p) => { p.value = ""; }); filter(); q.focus(); });
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest(".tag"); if (!t) return;
+    q.value = ""; picks[0].value = picks[1].value = ""; picks[2].value = t.dataset.tag;
+    if (hub.classList.contains("viewing")) { location.hash = "all"; }
+    filter(); picks[2].focus();
+  });
+  window.addEventListener("hashchange", () => show(true));
+  const start = new URLSearchParams(location.search);
+  q.value = start.get("q") || ""; picks.forEach((p) => { const v = start.get(p.id); if ([...p.options].some((o) => o.value === v)) p.value = v; });
+  filter(false); show(false);
+})();
+</script>
+</body>
+</html>

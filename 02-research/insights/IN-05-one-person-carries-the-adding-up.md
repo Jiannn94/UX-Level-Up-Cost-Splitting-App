@@ -2,6 +2,17 @@
 
 > **Note:** One insight per file. Drafted by AI from the transcripts; the owner validates it. Quote codes are explained in [quote-index.md](quote-index.md), and themes in [themes.md](themes.md).
 
+| Field | Value |
+|---|---|
+| ID | IN-05 |
+| Type | Finding |
+| Decision | Which part of settling the design focuses on (RQ2) |
+| Tags | gathering-costs, splitting, bookkeeper, effort |
+| Sources | I-24, I-25, I-16, I-26, I-27, I-71 |
+| Opposing sources | I-28, I-29, I-82, I-30 |
+| Date | Added 2026-12-26 · insight last changed 2026-12-27 |
+| Checked | Yes, by the owner on 2027-01-02 |
+
 | Rank | Impact | Confidence | Strength | Source type |
 |---|---|---|---|---|
 | 1 of 12 | High | Medium | Medium | Interview |
@@ -12,7 +23,7 @@
 
 **Participants:** 6 of 8 [P02, P04, P05, P06, P07, P08]. Clear first-hand support from 3 [P05, P06, P08]; the other three are partial
 **Answers:** RQ2 · assumption P3
-**Status:** v3 · 2026-12-27, change approved by the owner
+**Status:** v3 · 2026-12-27, checked by the owner on 2027-01-02
 
 ## Evidence
 
@@ -52,9 +63,9 @@
 
 ## Validation (owner)
 
-- [ ] I opened each quote and read it in context
-- [ ] The insight says no more than the quotes do
-- [x] Keep / change / drop: **change**, approved by the owner on 2026-12-27
+- [x] I opened each quote and read it in context
+- [x] The insight says no more than the quotes do
+- [x] Keep / change / drop: **change**, approved by the owner on 2026-12-27. The new wording was checked and kept on 2027-01-02
 
 ## Revised · 2026-12-27
 

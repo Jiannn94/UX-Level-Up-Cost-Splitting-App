@@ -2,6 +2,17 @@
 
 > **Note:** One insight per file. Drafted by AI from the transcripts; the owner validates it. Quote codes are explained in [quote-index.md](quote-index.md), and themes in [themes.md](themes.md).
 
+| Field | Value |
+|---|---|
+| ID | IN-04 |
+| Type | Finding |
+| Decision | How much splitting detail is needed (RQ5) |
+| Tags | splitting, group, effort, fairness |
+| Sources | I-20, I-19, I-21, I-17 |
+| Opposing sources | I-22, I-23, I-70, I-14 |
+| Date | Added 2026-12-26 · insight last changed 2026-12-26 |
+| Checked | Yes, by the owner on 2027-01-02 |
+
 | Rank | Impact | Confidence | Strength | Source type |
 |---|---|---|---|---|
 | 8 of 12 | Medium | Medium | Medium | Interview |
@@ -12,7 +23,7 @@
 
 **Participants:** 4 of 8 [P01, P02, P05, P06]
 **Answers:** RQ5 · assumptions U3, U4, P5
-**Status:** draft v2 · 2026-12-26, waiting for the owner to validate
+**Status:** v2 · 2026-12-26, checked by the owner on 2027-01-02
 
 ## Evidence
 
@@ -50,6 +61,6 @@
 
 ## Validation (owner)
 
-- [ ] I opened each quote and read it in context
-- [ ] The insight says no more than the quotes do
-- [ ] Keep / change / drop: _TBD_
+- [x] I opened each quote and read it in context
+- [x] The insight says no more than the quotes do
+- [x] Keep / change / drop: **keep**, by the owner on 2027-01-02

@@ -3,7 +3,7 @@
 > **Note:** Groups the 12 insights by need, then lists the types of user behind them, as input for `03-define/persona.md`. These are candidates, not personas: the owner picks which to develop.
 
 **Status:** draft v1 · 2026-12-27, drafted by AI, waiting for the owner to validate
-**Built from:** the [insight files](insights/), [themes.md](insights/themes.md) and the anonymised transcripts for P01–P08. The insights themselves haven't been validated yet.
+**Built from:** the [insight files](insights/), [themes.md](insights/themes.md) and the anonymised transcripts for P01–P08. The owner checked the insights on 2027-01-02.
 
 ---
 
@@ -132,13 +132,13 @@ Two things separate people most: **whether they do the adding-up**, and **whethe
 
 ## 6. Check before writing the persona
 
-1. **P08's source.** The [User interview page](../user-interview.html) says this interview was written up by AI, with no recording mentioned. The insight files don't say so. If it can't be confirmed as a real interview:
+1. **P08's source.** The [User interview page](../Knowledge%20hub/user-interview.html) says this interview was written up by AI, with no recording mentioned. The insight files don't say so. If it can't be confirmed as a real interview:
    - Profile 1 still stands on P05 and P06, but loses the "rebuilding from chat" story.
    - IN-05 drops from 6 to 5 participants and IN-01 from 5 to 4.
    - IN-03 loses its strongest account.
    - IN-02 loses its only real case of a forgotten cost.
 2. **P02 and P05 may be describing the same trip.** Together they carry Profile 2.
-3. **The insights aren't validated.** A persona built now would inherit any mistakes.
+3. **The insights:** resolved. They weren't validated when this was written; the owner checked all 12 on 2027-01-02.
 4. **Privacy is empty in Profile 1 and thin in the others.** Ask at least one bookkeeper and one member directly.
 
 ---

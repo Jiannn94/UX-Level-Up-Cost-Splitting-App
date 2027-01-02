@@ -3,7 +3,7 @@
 > **Note:** For the Product and Design team. It gathers the insights in [insights/](insights/) into one report. Every claim cites an insight ID (IN), and every quote has a code (I) listed in the appendix.
 
 **Version:** draft v1 · 2026-12-26
-**Status:** drafted by AI. **The insights haven't been validated by the owner yet**, so treat every conclusion as provisional.
+**Status:** drafted by AI. **The owner checked all 12 insights on 2027-01-02.** With only 8 people, treat the conclusions as early signs.
 **Sources:** 8 interviews. Desk research isn't used as evidence here.
 
 ---
@@ -54,7 +54,7 @@
 2. AI drafted the insights from the transcripts, then recorded the grouping in a [theme table](insights/themes.md) afterwards.
 3. AI challenged each insight with five questions. Several were downgraded, split or reworded as a result.
 4. A script checked that every quote appears word for word in the right person's turn.
-5. The owner validates each insight: **started, IN-05 reviewed**.
+5. The owner validates each insight: **done, all 12 checked**.
 
 **How people were recruited, and why these people:** _TBD_
 
@@ -317,7 +317,7 @@ A solution that needs the whole group to join has to be worth it for the least i
 - **Uneven questions:** four interviewers asked different things. Silence on a topic isn't disagreement.
 - **Memory:** some examples are years old, such as P03's company trip (IN-02, IN-04).
 - **Transcripts:** they were made by AI and haven't all been checked against the audio. English translations are AI drafts.
-- **AI analysis:** insights were drafted before the theme table, and human validation is still to come.
+- **AI analysis:** insights were drafted before the theme table. The owner checked them afterwards, but their ranking is still an AI proposal.
 
 **What I noticed myself:** _TBD_
 
@@ -325,7 +325,7 @@ A solution that needs the whole group to join has to be worth it for the least i
 
 ## Appendix · Quote index
 
-The raw transcripts are kept privately. Versions with personal details hidden are on the [User interview page](../user-interview.html). "Line" is the line in the transcript file. The [full index](insights/quote-index.md) also covers quotes not used in an insight.
+The raw transcripts are kept privately. Versions with personal details hidden are on the [User interview page](../Knowledge%20hub/user-interview.html). "Line" is the line in the transcript file. The [full index](insights/quote-index.md) also covers quotes not used in an insight.
 
 | Code | Participant | Transcript | Line | Used in |
 |---|---|---|---|---|

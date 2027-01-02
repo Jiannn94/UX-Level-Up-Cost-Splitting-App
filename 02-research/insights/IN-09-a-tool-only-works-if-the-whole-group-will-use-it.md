@@ -2,6 +2,17 @@
 
 > **Note:** One insight per file. Drafted by AI from the transcripts; the owner validates it. Quote codes are explained in [quote-index.md](quote-index.md), and themes in [themes.md](themes.md).
 
+| Field | Value |
+|---|---|
+| ID | IN-09 |
+| Type | Finding |
+| Decision | Whether logging during the trip is in scope, and for whom (RQ3) |
+| Tags | group, tool-adoption, effort |
+| Sources | I-52, I-53, I-54, I-55 |
+| Opposing sources | I-56, I-57, I-58, I-74 |
+| Date | Added 2026-12-26 · insight last changed 2026-12-26 |
+| Checked | Yes, by the owner on 2027-01-02 |
+
 | Rank | Impact | Confidence | Strength | Source type |
 |---|---|---|---|---|
 | 6 of 12 | High | Medium | Medium | Interview |
@@ -12,7 +23,7 @@
 
 **Participants:** 4 of 8 [P01, P02, P05, P06]
 **Answers:** RQ3 · assumption S3
-**Status:** draft v2 · 2026-12-26, waiting for the owner to validate
+**Status:** v2 · 2026-12-26, checked by the owner on 2027-01-02
 
 **Three barriers, kept apart:** effort to join (P01, P06) · paying for something used a few times a year (P02) · no habit or need (P05).
 
@@ -52,6 +63,6 @@
 
 ## Validation (owner)
 
-- [ ] I opened each quote and read it in context
-- [ ] The insight says no more than the quotes do
-- [ ] Keep / change / drop: _TBD_
+- [x] I opened each quote and read it in context
+- [x] The insight says no more than the quotes do
+- [x] Keep / change / drop: **keep**, by the owner on 2027-01-02

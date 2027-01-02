@@ -2,6 +2,17 @@
 
 > **Note:** One insight per file. Drafted by AI from the transcripts; the owner validates it. Quote codes are explained in [quote-index.md](quote-index.md), and themes in [themes.md](themes.md).
 
+| Field | Value |
+|---|---|
+| ID | IN-07 |
+| Type | Finding |
+| Decision | Which part of settling the design focuses on (RQ2) |
+| Tags | settling, payer, awkwardness, reminders |
+| Sources | I-40, I-41, I-42, I-43, I-44 |
+| Opposing sources | I-45, I-46, I-47, I-48 |
+| Date | Added 2026-12-26 · insight last changed 2026-12-26 |
+| Checked | Yes, by the owner on 2027-01-02 |
+
 | Rank | Impact | Confidence | Strength | Source type |
 |---|---|---|---|---|
 | 5 of 12 | Medium | Medium | Medium | Interview |
@@ -12,7 +23,7 @@
 
 **Participants:** 4 of 8 [P03, P05, P06, P08]
 **Answers:** RQ2 · assumptions P3, P11
-**Status:** draft v2 · 2026-12-26, waiting for the owner to validate
+**Status:** v2 · 2026-12-26, checked by the owner on 2027-01-02
 
 **Assumption P3 looks doubtful:** we believed asking was the *hardest* part. P05, P06 and P08 named adding up instead (IN-05).
 
@@ -52,6 +63,6 @@
 
 ## Validation (owner)
 
-- [ ] I opened each quote and read it in context
-- [ ] The insight says no more than the quotes do
-- [ ] Keep / change / drop: _TBD_
+- [x] I opened each quote and read it in context
+- [x] The insight says no more than the quotes do
+- [x] Keep / change / drop: **keep**, by the owner on 2027-01-02

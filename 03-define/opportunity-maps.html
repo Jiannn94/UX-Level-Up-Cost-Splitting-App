@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opportunity maps: three problems · Group Trip Expense Splitting</title>
+<meta name="description" content="Three opportunity maps: adding up, recording costs late, and knowing who took part.">
+<!-- Note: Drawn from opportunity-maps.md. Don't write content here: edit that file and this page follows.
+  Each "## PS…" section becomes a tab: Problem, Outcome, the needs table as a tree, and the scores table.
+  Participant codes, Weak and † are left out here. Insight codes (IN-xx) and "assumption" stay on each smaller need.
+  The look follows bookkeeper.html, journey-map.html and opportunities.html. Change the colours in all four.
+  Double-clicked as a file, it shows the saved copy at the bottom, which build-all-pages.py refreshes. -->
+<style>
+  :root { color-scheme: light; --page: #eef1f0; --strong: #33746b; --tint: #eff9f6; --note: #a0e4d8; --text: #15211f; --muted: #4d5b58; --line: #8fb5ad; --gap: 16px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px 24px; background: var(--page); color: var(--text); font: 16px/1.45 "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--strong); }
+  :focus-visible { outline: 3px solid var(--text); outline-offset: 3px; border-radius: 4px; }
+  main, footer { max-width: 1320px; margin: 0 auto; }
+  h1, h2, h3, p, ul { margin: 0; padding: 0; } ul { list-style: none; }
+  .sheet { background: #fff; border-radius: 20px; padding: 32px 32px 36px; box-shadow: 0 8px 30px rgb(21 33 31 / .08); }
+  .who { display: flex; align-items: center; gap: 28px; background: var(--tint); color: var(--strong); padding: 24px 28px; border-radius: 6px; margin-bottom: 28px; }
+  .who svg { flex: none; width: 112px; height: 112px; }
+  h1 { font-size: 30px; line-height: 1.2; } .who p { margin-top: 4px; font-size: 17px; }
+
+  .label { font-size: 14px; color: var(--muted); }
+  .outcome { max-width: 760px; margin: 0 auto; padding: 20px 28px 22px; border-radius: 3px; background: var(--strong); color: #fff; text-align: center; }
+  .outcome h2 { font-size: 21px; line-height: 1.3; } .outcome .label { color: #fff; }
+  .outcome p { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgb(255 255 255 / .35); font-size: 15px; }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .tabs button { flex: 1 1 220px; padding: 12px 16px; border: 2px solid var(--line); border-radius: 6px; background: #fff; color: var(--text); font: inherit; font-weight: 600; line-height: 1.3; text-align: left; cursor: pointer; }
+  .tabs button:hover { background: var(--tint); }
+  .tabs button[aria-selected="true"] { background: var(--note); border-color: var(--strong); }
+  .tabs span { display: block; font-size: 14px; font-weight: 400; }
+
+  /* Tree lines: down from the problem, across, then down into each branch. */
+  .tree { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-template-rows: auto auto; column-gap: var(--gap); padding-top: 24px; }
+  .tree::before { content: ""; position: absolute; top: 0; left: 50%; height: 24px; border-left: 2px solid var(--line); margin-left: -1px; }
+  .branch { position: relative; display: grid; grid-row: span 2; grid-template-rows: subgrid; padding-top: 24px; }
+  .branch::before { content: ""; position: absolute; top: 0; left: 50%; height: 24px; border-left: 2px solid var(--line); margin-left: -1px; }
+  .branch::after { content: ""; position: absolute; top: 0; left: calc(var(--gap) / -2); right: calc(var(--gap) / -2); border-top: 2px solid var(--line); }
+  .branch:first-child::after { left: calc(50% - 1px); } .branch:last-child::after { right: calc(50% - 1px); }
+  .need { background: var(--tint); padding: 14px 16px 16px; border-radius: 6px; }
+  .need .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; min-height: 26px; margin-bottom: 4px; }
+  .need h3 { font-size: 18px; line-height: 1.3; color: var(--strong); }
+  .need p { margin-top: 8px; font-size: 15px; line-height: 1.4; }
+  .mark { padding: 2px 10px; border-radius: 99px; background: var(--text); color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .small { padding-left: 18px; }
+  .small li { position: relative; margin-top: 14px; padding: 12px; background: var(--note); font-size: 14.5px; line-height: 1.35; border-radius: 2px; box-shadow: 0 2px 3px rgb(21 33 31 / .12); }
+  .small li::before { content: ""; position: absolute; left: -12px; width: 12px; top: -14px; height: calc(50% + 14px); border: solid var(--line); border-width: 0 0 2px 2px; }
+  .small li:not(:last-child)::after { content: ""; position: absolute; left: -12px; top: 0; bottom: -14px; border-left: 2px solid var(--line); }
+  .small .code { display: block; margin-top: 4px; font-size: 13px; }
+  .small .guess { background: #fff; outline: 2px dashed var(--line); outline-offset: -2px; box-shadow: none; }
+
+  .scores { margin-top: 36px; } .scores h2, .why h2 { font-size: 18px; color: var(--strong); }
+  .wide { overflow-x: auto; margin-top: 8px; }
+  table { width: 100%; min-width: 660px; border-collapse: collapse; font-size: 15px; }
+  th, td { padding: 10px 12px 10px 0; text-align: left; vertical-align: top; border-bottom: 1px solid #d5e8e3; }
+  thead th { font-size: 14px; font-weight: 400; color: var(--muted); border-bottom: 2px solid var(--strong); } tbody th { font-weight: 600; }
+  .why { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 32px; margin-top: 24px; } .why p { margin-top: 4px; font-size: 15px; }
+  footer { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 18px 4px 0; font-size: 14px; color: var(--muted); }
+
+  @media (max-width: 1000px) {
+    .outcome { max-width: none; text-align: left; }
+    .tree { display: block; padding: 0 0 0 26px; } .tree::before { display: none; }
+    .branch { display: block; padding-top: 20px; }
+    .branch::before { top: 0; bottom: 0; left: -16px; height: auto; margin: 0; }
+    .branch:last-child::before { bottom: auto; height: 48px; }
+    .branch::after, .branch:first-child::after, .branch:last-child::after { top: 46px; left: -16px; right: auto; width: 16px; }
+  }
+  @media (max-width: 560px) {
+    body { padding: 12px; } .sheet { padding: 14px 14px 22px; border-radius: 14px; }
+    .who { gap: 16px; padding: 18px 14px; margin-bottom: 16px; } .who svg { width: 84px; height: 84px; }
+    h1 { font-size: 23px; } .who p { font-size: 15px; }
+    .tabs { flex-direction: column; margin-bottom: 16px; } .tabs button { flex: none; }
+    .outcome { padding: 16px; } .outcome h2 { font-size: 18px; }
+    .tree { padding-left: 18px; } .branch::before { left: -12px; }
+    .branch::after, .branch:first-child::after, .branch:last-child::after { left: -12px; width: 12px; }
+    .why { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main id="main"><noscript>This page needs JavaScript. The same content is in <a href="opportunity-maps.md">opportunity-maps.md</a>.</noscript></main>
+<footer><a href="../Knowledge%20hub/research.html">← Research</a><a href="journey-map.html">Journey map</a><a href="opportunities.html">Earlier map: working out shares</a><span id="source"></span></footer>
+
+<script>
+(() => {
+  const FILE = "opportunity-maps.md";
+  const main = document.getElementById("main"), source = document.getElementById("source");
+  const PORTRAIT = `<svg viewBox="0 0 120 120" aria-hidden="true">
+    <circle cx="60" cy="60" r="60" fill="#fff"/>
+    <g transform="rotate(-4 60 60)" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M61 19c-22-1-35 14-36 35-1 13-1 23-6 31 7 5 17 5 24 1h36c8 4 17 3 23-2-5-8-4-18-5-31-2-21-15-33-36-34Z" fill="#111"/>
+      <path d="M37 52c0 0-1 9 0 17 2 15 14 28 25 28s22-12 24-27c1-8 0-18 0-18-8-3-14-9-17-17-6 9-18 16-32 17Z" fill="#fff"/>
+      <g fill="none"><circle cx="51" cy="65" r="8.500"/><circle cx="75" cy="65" r="8.500"/><path d="M59.500 64c2-1.800 5-1.800 7 0M42.500 64l-5-1.500M83.500 64l3-1"/><path d="M46 52.500c3-1.800 6-1.800 9-.8M71 51.700c3-1 6-.8 9 1M63.500 68l-2 8.500h4M57 85.500c4 2 8 2 12 0"/></g>
+      <g fill="#111" stroke="none"><ellipse cx="51.500" cy="65" rx="2" ry="2.600"/><ellipse cx="74.500" cy="65" rx="2" ry="2.600"/></g>
+    </g>
+  </svg>`;
+
+
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  /* Page wording: no participant codes, no Weak, no †. Those stay in the md. */
+  const plain = (s) => (s || "")
+    .replace(/`?\[to confirm\]`?/gi, "Your call")
+    .replace(/,?\s*\*\*weak\*\*/gi, "")
+    .replace(/\s*\[(?:P\d+(?:,\s*)?)+\]†?/g, "")
+    .replace(/\s*\((?:IN-\d+[a-z]?(?:,\s*)?)+\)/g, "")
+    .replace(/†/g, "").trim();
+  const text = (s) => esc(plain(s));
+  /* In running text a code is the subject of the sentence, so it can't just be dropped. */
+  const people = (s) => esc((s || "").replace(/\bP0(\d)/g, "Participant $1"));
+  const cells = (l) => l.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+
+  function read(md) {
+    return md.replace(/\r/g, "").split(/^## /m).slice(1).filter((s) => /^PS\d/.test(s)).map((s) => {
+      const lines = s.split("\n"), [, id, name] = lines[0].match(/^(PS\d+)\s*·\s*(.+)$/);
+      const field = (f) => (s.match(new RegExp(`^\\*\\*${f}:\\*\\*\\s*(.+)$`, "m")) || [])[1] || "";
+      const tables = s.split(/\n\s*\n/).map((b) => b.split("\n").filter((l) => /^\|/.test(l) && !/^[\s|:-]+$/.test(l)).map(cells)).filter((t) => t.length > 1);
+      return { id, name, field, needs: tables[0].slice(1), head: tables[1][0], scores: tables[1].slice(1) };
+    });
+  }
+
+  let open = (location.hash.slice(1) || "").toUpperCase();
+  function panel(m) {
+    const start = m.field("Suggested start"), need = Object.fromEntries(m.needs.map((r) => [r[0], r[1]]));
+    const branch = ([id, title, because, small]) => `<li class="branch">
+      <div class="need"><div class="row"><span class="label">Need ${esc(id)}</span>${start === id ? '<span class="mark">Suggested start</span>' : ""}</div>
+        <h3>${text(title)}</h3><p><b>Because</b> ${text(because).replace(/^(They|They're|When|Different|Cash|Some|Noting|A|By|Not)\b/, (w) => w.toLowerCase())}</p></div>
+      <ul class="small">${small.split(/<br>/).map((t) => {
+        const guess = /\(assumption\)/.test(t), code = guess ? "Assumption" : (t.match(/IN-\d+[a-z]?/g) || []).join(", ");
+        return `<li${guess ? ' class="guess"' : ""}>${text(t.replace("(assumption)", ""))}<span class="code">${code}</span></li>`; }).join("")}</ul>
+    </li>`;
+    return `<section role="tabpanel" id="panel-${m.id}" aria-labelledby="tab-${m.id}" ${m.id === open ? "" : "hidden"}>
+      <div class="outcome"><span class="label">Problem</span><h2>${text(m.field("Problem"))}</h2><p><b>Outcome:</b> ${text(m.field("Outcome"))}</p></div>
+      <ul class="tree" style="--n:${m.needs.length}">${m.needs.map(branch).join("")}</ul>
+      <div class="scores"><h2>Which need matters most?</h2><div class="wide" tabindex="0" role="region" aria-label="Scores for each need"><table>
+        <thead><tr><th scope="col">Need</th>${m.head.slice(1).map((h) => `<th scope="col">${h === "Brief" ? "Fit with the brief" : text(h)}</th>`).join("")}</tr></thead>
+        <tbody>${m.scores.map((r) => `<tr><th scope="row">${esc(r[0])} ${text(need[r[0]])}</th>${r.slice(1).map((c) => `<td>${text(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>
+      <div class="why"><div><h2>Why start with ${esc(start)}</h2><p>${people(m.field("Why"))}</p></div><div><h2>What speaks against it</h2><p>${people(m.field("Against it"))}</p></div></div>
+    </section>`;
+  }
+  function render(md) {
+    const maps = read(md);
+    if (!maps.length) { main.innerHTML = `<p>Couldn't find any maps in <a href="${FILE}">${FILE}</a>.</p>`; return; }
+    if (!maps.some((m) => m.id === open)) open = maps[0].id;
+    main.innerHTML = `<article class="sheet">
+      <div class="who">${PORTRAIT}<div><h1>Opportunity maps</h1><p>One for each problem</p></div></div>
+      <div class="tabs" role="tablist" aria-label="Problems">${maps.map((m) => `<button role="tab" id="tab-${m.id}" aria-controls="panel-${m.id}"><span>${m.id}</span>${text(m.name)}</button>`).join("")}</div>
+      ${maps.map(panel).join("")}</article>`;
+    select(open);
+  }
+  function select(id, focus) {
+    open = id;
+    main.querySelectorAll("[role=tab]").forEach((t) => { const on = t.id === "tab-" + id; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    main.querySelectorAll("[role=tabpanel]").forEach((p) => { p.hidden = p.id !== "panel-" + id; });
+  }
+  const choose = (tab, focus) => { const id = tab.id.slice(4); select(id, focus); try { history.replaceState(null, "", "#" + id.toLowerCase()); } catch (e) { /* some file previews block this */ } };
+  main.addEventListener("click", (e) => { const t = e.target.closest("[role=tab]"); if (t) choose(t); });
+  main.addEventListener("keydown", (e) => {
+    const tabs = [...main.querySelectorAll("[role=tab]")], i = tabs.indexOf(e.target), last = tabs.length - 1;
+    const to = i < 0 ? undefined : { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i ? i - 1 : last, Home: 0, End: last }[e.key];
+    if (to !== undefined) { e.preventDefault(); choose(tabs[to], true); }
+  });
+
+  let shown = null;
+  const show = (md, note) => { if (md !== shown) { shown = md; render(md); } source.innerHTML = note; };
+  async function refresh() {
+    try {
+      const r = await fetch(FILE, { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      show(await r.text(), `A draft. Scores and order are our proposals. Sources are in <a href="${FILE}">${FILE}</a>.`);
+    } catch (e) {
+      if (shown === null || location.protocol === "file:")
+        show(document.getElementById("saved-copy").textContent.trim().replace(/<\\\/script/gi, "</" + "script"), `Showing a saved copy of <a href="${FILE}">${FILE}</a>. After editing it, run <code>python3 "Knowledge hub/build-all-pages.py"</code> and reload.`);
+    }
+  }
+  document.addEventListener("DOMContentLoaded", refresh);
+  if (location.protocol !== "file:") {
+    window.addEventListener("focus", refresh);
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) setInterval(refresh, 2000);  // live while editing
+  }
+})();
+</script>
+<script type="text/markdown" id="saved-copy">
+# Opportunity maps
+
+> **Note:** One map per problem: the problem at the root, needs as branches, smaller needs below. Compare the needs, then pick one to design for.
+
+**Status:** draft v1 · 2027-01-02, drafted by AI, waiting for the owner to validate
+**Problems:** PS1, PS2 and PS3, from [problem-brief.md](problem-brief.md)
+**Method:** Lesson 5 slides, "Problem to opportunities"
+
+**How to read it**
+- Every branch is a **need**, not a solution, and could be met in more than one way. Ideas belong in [solutions.md](../04-ideate/solutions.md), in week 4.
+- Each need traces to an insight (IN-xx). One without a source is marked **assumption**.
+- **†** = said in the transcript, but has no quote code yet.
+- **Importance** = how much it hurts. **Confidence** = how far the evidence can be trusted. **Brief** = High when one of the brief's scenarios describes it, Medium when it only fits the general problem.
+- Scores and order are AI drafts `[to confirm]`. The **Pick** column is the owner's.
+
+The page [opportunity-maps.html](opportunity-maps.html) shows the same maps without participant codes.
+
+## PS1 · Adding up falls on one person
+
+**Problem:** Bookkeepers without an app gather every cost and work out each share by hand after a trip [P05, P06, P08]
+**Outcome:** Gathering costs and working out shares takes less manual work, so the end of the trip doesn't become a chore (IN-05)
+
+| # | Need | Because | Smaller needs |
+|---|---|---|---|
+| 1.1 | Split uneven costs as easily as equal ones | Different people share different costs, so one sum doesn't fit them all [P06, P08] | Split a cost among only the people who shared it [P06, P08] (IN-05)<br>Separate one dish that costs far more, without fussing over small gaps [P06] (IN-04) |
+| 1.2 | Have every cost in one place before adding up | They rebuild the list from the group chat, one bill at a time [P08] | Find each cost without going through the whole chat [P08] (IN-05)<br>Know what a bill was for when nobody wrote it down [P08]† (IN-05) |
+| 1.3 | Be sure the shares are right before people pay | When the total doesn't balance, they have to hunt for the mistake [P06]† | Find where a mistake is [P06]† (IN-05)<br>Know whose share changes when one cost is corrected [P08] (IN-03) |
+| 1.4 | Do less of the adding up by hand | They total everything and divide it themselves [P05] | Get each person's total without working it out by hand [P05] (IN-05)<br>Work out everyone's share without being good at maths [P02] (IN-05) |
+
+| # | Heard from | Importance | Confidence | Brief | Pick |
+|---|---|---|---|---|---|
+| 1.1 | 2 of 8 [P06, P08] | High | Medium | High | `[to confirm]` |
+| 1.2 | 1 of 8 [P08], **weak** | High | Low | Medium | `[to confirm]` |
+| 1.3 | 2 of 8 [P06, P08] | Medium | Medium | Medium | `[to confirm]` |
+| 1.4 | 2 of 8 [P05, P02] | Medium | Low | Medium | `[to confirm]` |
+
+**Suggested start:** 1.1
+**Why:** P06 named the formulas as the most tiring step, and uneven groups as the annoying part. Two bookkeepers describe it.
+**Against it:** P08 says gathering costs (1.2) is the hardest part. P06 is happy with their sheet, and P05 always splits equally.
+
+## PS2 · Costs are recorded late
+
+**Problem:** People who pay for the group put off recording costs until the evening [P01, P05, P06] or after the trip [P08]
+**Outcome:** People who pay stay in the moment and still have a complete record later (IN-01)
+
+| # | Need | Because | Smaller needs |
+|---|---|---|---|
+| 2.1 | Record a cost without it feeling like a task | Noting it right after paying feels like it takes up time [P05] | Record a cost without losing time [P05] (IN-01)<br>Choose when to record it, rather than having to do it at once [P06] (IN-01) |
+| 2.2 | Keep a trace of costs that come without a bill | Cash is easy to forget, and everyone remembers small costs differently [P06, P08] | Keep track of what was paid in cash [P06] (IN-02)<br>Keep track of snacks and other small costs with no bill [P08] (IN-02) |
+| 2.3 | Keep enjoying the trip without losing track of costs | They're chatting and having fun, so recording doesn't cross their mind [P01, P08] | Remember the cost once the moment has passed [P01, P08] (IN-01)<br>Be reminded without the trip being interrupted (assumption) |
+| 2.4 | Know the list is complete before adding up | Some friends only add their costs once they're home [P07] | Have everyone's costs in before the sums start [P01, P07]† (IN-01)<br>Agree on what a forgotten cost was and who paid it [P08] (IN-02) |
+
+| # | Heard from | Importance | Confidence | Brief | Pick |
+|---|---|---|---|---|---|
+| 2.1 | 2 of 8 [P05, P06] | High | Medium | High | `[to confirm]` |
+| 2.2 | 2 of 8 [P06, P08] | Medium | Low | High | `[to confirm]` |
+| 2.3 | 2 of 8 [P01, P08] | High | Low | Medium | `[to confirm]` |
+| 2.4 | 3 of 8 [P01, P07, P08] | Medium | Low | Medium | `[to confirm]` |
+
+**Suggested start:** 2.1
+**Why:** P05 and P06 say directly that recording on the spot is a nuisance, and the brief asks for it to take a few seconds.
+**Against it:** We don't know that recording late causes mistakes. P05 says nothing was ever missed. It may not help P01 and P08, who don't think of it at all (2.3).
+
+## PS3 · Bills don't say who took part
+
+**Problem:** People adding up the costs can't tell from a bill who shared it when they split it later [P03, P08]
+**Outcome:** The person adding up can split each cost correctly without asking everyone again (IN-03)
+
+| # | Need | Because | Smaller needs |
+|---|---|---|---|
+| 3.1 | Know who shared each cost | A bill shows dishes and prices, not who ate [P08] | Know who shared what on one bill [P03, P08] (IN-03)<br>Know who was there that day, when people come and go [P08]† (IN-03) |
+| 3.2 | Settle who took part while it's still fresh | By the time they split it, they can't remember how many people were on the bill [P03] | Capture who took part when the cost is recorded [P01] (IN-03)<br>Not depend on one person's memory [P08]† (IN-03) |
+| 3.3 | Leave people out of costs they didn't share | Not everyone eats or joins in every time [P01, P08] | Leave out someone who didn't take part [P01, P08] (IN-03)<br>Treat someone who only had a drink differently [P02] (IN-04) |
+| 3.4 | Fill a gap without asking the whole group | When they can't remember, they have to go back and ask [P03, P08] | Ask only the people who were there (assumption)<br>Get a clear answer quickly (assumption) |
+
+| # | Heard from | Importance | Confidence | Brief | Pick |
+|---|---|---|---|---|---|
+| 3.1 | 2 of 8 [P03, P08] | High | Medium | High | `[to confirm]` |
+| 3.2 | 3 of 8 [P01, P03, P08] | Medium | Medium | Medium | `[to confirm]` |
+| 3.3 | 3 of 8 [P01, P02, P08] | Medium | Medium | High | `[to confirm]` |
+| 3.4 | 2 of 8 [P03, P08] | Medium | Low | Medium | `[to confirm]` |
+
+**Suggested start:** 3.1
+**Why:** It's the same need as O1.2, which the owner chose on 2026-12-27. The other three needs on this map depend on it.
+**Against it:** Only P08 describes it on a trip with friends. P03 said it while reacting to an AI idea, and P02's small group splits almost everything equally.
+
+## Where the maps overlap
+
+- **1.1 and 3.1:** nobody can split an uneven cost without knowing who shared it, so 3.1 comes first.
+- **2.1 and 3.2:** both happen when a cost is recorded.
+- **1.2 and 2.4:** both are about having a complete list before adding up.
+
+## How this fits the earlier map
+
+[opportunities.md](opportunities.md) covers one stage of the journey, working out shares. It stays as it is, and so does the owner's choice there.
+
+| Earlier | Here |
+|---|---|
+| O1.1 | 1.1 |
+| O1.2, chosen | 3.1, with 3.4 |
+| O1.3 | 1.3 |
+| O1.4 | 1.4 |
+
+## Before relying on this
+
+- [ ] **Pick:** the owner picks one need to take forward and adds the reason.
+- [ ] **Market fit:** the slides also score it. It's left out because we have no evidence for it here.
+- [ ] **Assumptions:** 2.3 and 3.4 include smaller needs nobody mentioned. Ask about them in the next interviews.
+- [ ] **Weak spots:** 1.2 rests on P08 alone, and P02's part of 1.4 is from before they used an app.
+</script>
+</body>
+</html>

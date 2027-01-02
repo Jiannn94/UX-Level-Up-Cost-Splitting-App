@@ -2,6 +2,17 @@
 
 > **Note:** One insight per file. Drafted by AI from the transcripts; the owner validates it. Quote codes are explained in [quote-index.md](quote-index.md), and themes in [themes.md](themes.md).
 
+| Field | Value |
+|---|---|
+| ID | IN-06a |
+| Type | Finding |
+| Decision | What privacy has to cover: keeping costs private, or seeing and trusting the numbers (RQ1) |
+| Tags | checking, member, transparency, privacy |
+| Sources | I-31, I-33, I-35, I-36, I-72 |
+| Opposing sources | I-38, I-39 |
+| Date | Added 2026-12-26 · insight last changed 2026-12-26 |
+| Checked | Yes, by the owner on 2027-01-02 |
+
 | Rank | Impact | Confidence | Strength | Source type |
 |---|---|---|---|---|
 | 4 of 12 | High | Medium | Medium | Interview |
@@ -12,7 +23,7 @@
 
 **Participants:** 4 of 8 [P01, P02, P05, P08]
 **Answers:** RQ1 · assumptions P4, U8
-**Status:** draft v2 · 2026-12-26, waiting for the owner to validate
+**Status:** v2 · 2026-12-26, checked by the owner on 2027-01-02
 
 **Split from:** IN-06 on 2026-12-26, because it held two needs. IN-06 is retired and won't be reused.
 
@@ -52,6 +63,6 @@
 
 ## Validation (owner)
 
-- [ ] I opened each quote and read it in context
-- [ ] The insight says no more than the quotes do
-- [ ] Keep / change / drop: _TBD_
+- [x] I opened each quote and read it in context
+- [x] The insight says no more than the quotes do
+- [x] Keep / change / drop: **keep**, by the owner on 2027-01-02

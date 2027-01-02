@@ -2,6 +2,17 @@
 
 > **Note:** One insight per file. Drafted by AI from the transcripts; the owner validates it. Quote codes are explained in [quote-index.md](quote-index.md), and themes in [themes.md](themes.md).
 
+| Field | Value |
+|---|---|
+| ID | IN-02 |
+| Type | Finding |
+| Decision | Whether logging during the trip is in scope, and for whom (RQ3) |
+| Tags | logging, payer, memory, cash, receipts |
+| Sources | I-08, I-09, I-10, I-11 |
+| Opposing sources | I-12, I-13 |
+| Date | Added 2026-12-26 · insight last changed 2026-12-26 |
+| Checked | Yes, by the owner on 2027-01-02 |
+
 | Rank | Impact | Confidence | Strength | Source type |
 |---|---|---|---|---|
 | 7 of 12 | Medium | Low | Medium | Interview |
@@ -12,7 +23,7 @@
 
 **Participants:** 4 of 8 [P03, P06, P07, P08]
 **Answers:** RQ3 · assumption P1
-**Status:** draft v2 · 2026-12-26, waiting for the owner to validate
+**Status:** v2 · 2026-12-26, checked by the owner on 2027-01-02
 
 ## Evidence
 
@@ -48,6 +59,6 @@
 
 ## Validation (owner)
 
-- [ ] I opened each quote and read it in context
-- [ ] The insight says no more than the quotes do
-- [ ] Keep / change / drop: _TBD_
+- [x] I opened each quote and read it in context
+- [x] The insight says no more than the quotes do
+- [x] Keep / change / drop: **keep**, by the owner on 2027-01-02

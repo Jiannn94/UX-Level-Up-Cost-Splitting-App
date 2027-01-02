@@ -2,6 +2,17 @@
 
 > **Note:** One insight per file. Drafted by AI from the transcripts; the owner validates it. Quote codes are explained in [quote-index.md](quote-index.md), and themes in [themes.md](themes.md).
 
+| Field | Value |
+|---|---|
+| ID | IN-10 |
+| Type | Finding |
+| Decision | What has to be tracked: debts between people, or one shared pot (RQ4) |
+| Tags | paying, settling, group, who-pays-whom |
+| Sources | I-59, I-44, I-60, I-61, I-28, I-62 |
+| Opposing sources | I-63, I-64, I-65, I-26 |
+| Date | Added 2026-12-26 · insight last changed 2026-12-26 |
+| Checked | Yes, by the owner on 2027-01-02 |
+
 | Rank | Impact | Confidence | Strength | Source type |
 |---|---|---|---|---|
 | 10 of 12 | High | Medium | Medium | Interview |
@@ -12,7 +23,7 @@
 
 **Participants:** 6 of 8 [P01, P02, P03, P05, P07, P08]
 **Answers:** RQ4 · assumptions U1, U10
-**Status:** draft v2 · 2026-12-26, waiting for the owner to validate
+**Status:** v2 · 2026-12-26, checked by the owner on 2027-01-02
 
 **Assumption U1 needs changing:** we believed one or two people pay up front. That fits P06 and one of P05's trips; the others spread it.
 
@@ -55,6 +66,6 @@
 
 ## Validation (owner)
 
-- [ ] I opened each quote and read it in context
-- [ ] The insight says no more than the quotes do
-- [ ] Keep / change / drop: _TBD_
+- [x] I opened each quote and read it in context
+- [x] The insight says no more than the quotes do
+- [x] Keep / change / drop: **keep**, by the owner on 2027-01-02

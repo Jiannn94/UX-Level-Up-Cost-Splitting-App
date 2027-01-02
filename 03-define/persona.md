@@ -40,6 +40,13 @@ Gathering the costs and working out each share with less manual work, so that th
 - Has to check who has paid and remind them [P06, P08]. For P06, only in groups of five or more (IN-07)
 - Feels awkward asking for money. **Weak** [P05] (IN-07)
 
+## Tasks and tactics
+- Records costs in the evening, or once they're home [P05, P06, P08]
+- Looks costs up again in payment history [P05, P06]
+- Works out each share in a spreadsheet [P06, P08]
+- Sends everyone the full breakdown [P05, P06, P08]
+- Checks who has paid and reminds them [P06, P08]
+
 ## Current tools
 - Phone Notes [P05, P06]
 - Spreadsheet: Google Sheet [P06], Excel [P08]
@@ -91,6 +98,6 @@ Gathering the costs and working out each share with less manual work, so that th
 
 - [x] **P08:** a real interview, confirmed by the owner on 2026-12-27. The transcript was written up by AI, so check the wording before quoting P08 directly.
 - [x] **P02 and P05:** different trips, confirmed by the owner on 2026-12-27.
-- [ ] **Insights:** validate IN-01, IN-03, IN-05, IN-06a and IN-07 first, since the personas depend on them most.
+- [x] **Insights:** the owner checked all 12 on 2027-01-02.
 - [ ] **Privacy:** ask at least one bookkeeper and one member directly.
 - [ ] **Persona 2's frustrations:** find a second person, as they all come from P05.

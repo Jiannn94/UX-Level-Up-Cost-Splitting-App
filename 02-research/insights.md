@@ -2,7 +2,7 @@
 
 > **Note:** One sentence per insight plus its evidence, e.g. "Bookkeepers stop logging after day 2 [P01, P03]". An insight with a single source should be labelled weak. Note contradictions too.
 
-**Version:** draft v2 · 2026-12-26, drafted by AI, not yet validated by the owner
+**Version:** v2 · 2026-12-26, drafted by AI, checked by the owner on 2027-01-02
 **Built from:** 8 interviews (P01–P08). Each insight has its own file in [insights/](insights/), and quotes are listed in [quote-index.md](insights/quote-index.md). The grouping behind them is in [themes.md](insights/themes.md).
 **Strength:** strong = 4 or more participants whose own experience backs the need itself · medium = 2–3 such participants, or more whose evidence is partial, mild or hypothetical · weak = 1 participant with real experience of it, or only reactions to an idea
 

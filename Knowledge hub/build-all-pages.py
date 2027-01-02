@@ -1,13 +1,15 @@
 """Note: Combines the hub pages listed in PAGES into all-pages.html.
 
-Edit those pages (and hub.css) as usual, then run:  python3 build-all-pages.py
+Edit those pages (and hub.css) as usual, then run this from the project folder:  python3 "Knowledge hub/build-all-pages.py"
 Don't edit all-pages.html by hand: the next run replaces it.
-Also refreshes the saved copy of persona.md inside 03-define/bookkeeper.html.
+Also refreshes the saved copies of persona.md, journey-map.md, opportunities.md and opportunity-maps.md inside their pages in 03-define/, and runs build-insight-hub.py.
 """
 import re
+import runpy
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+HUB = Path(__file__).resolve().parent  # the Knowledge hub folder
+ROOT = HUB.parent  # the project folder
 PAGES = [("home", "index.html"), ("context", "context.html"), ("research", "research.html"),
          ("desk-research", "desk-research.html"), ("user-interview", "user-interview.html")]
 PARENT = {"desk-research": "research", "user-interview": "research"}  # which menu item to highlight
@@ -90,7 +92,7 @@ def local_links(text):
     return text
 
 
-src = {name: (ROOT / file).read_text(encoding="utf-8") for name, file in PAGES}
+src = {name: (HUB / file).read_text(encoding="utf-8") for name, file in PAGES}
 home = src["home"]
 
 mains = []
@@ -112,7 +114,7 @@ page = f"""<!DOCTYPE html>
 <!-- Note: Built by build-all-pages.py from {", ".join(file for _, file in PAGES)} and hub.css.
   Don't edit this file: change those, then run the script again. -->
 <style>
-{(ROOT / "hub.css").read_text(encoding="utf-8")}</style>
+{(HUB / "hub.css").read_text(encoding="utf-8")}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -144,15 +146,20 @@ repeated = {i for i in ids if ids.count(i) > 1}
 if repeated:
     raise SystemExit(f"These ids are used on more than one page: {sorted(repeated)}")
 
-(ROOT / "all-pages.html").write_text(page, encoding="utf-8")
+(HUB / "all-pages.html").write_text(page, encoding="utf-8")
 print(f"Built all-pages.html ({len(page) // 1024} KB)")
 
-# Keep the bookkeeper page's saved copy the same as persona.md, for when it's opened as a file.
-persona_page = ROOT / "03-define" / "bookkeeper.html"
-persona = (ROOT / "03-define" / "persona.md").read_text(encoding="utf-8").strip().replace("</script", "<\\/script")
-html = persona_page.read_text(encoding="utf-8")
-opening = '<script type="text/markdown" id="saved-copy">\n'
-one(re.escape(opening) + r"(.*?)</script>", html)
-before, after = html.split(opening)
-persona_page.write_text(before + opening + persona + "\n" + after[after.index("</script>"):], encoding="utf-8")
-print("Updated the saved copy in 03-define/bookkeeper.html")
+# Keep each page's saved copy the same as its .md file, for when it's opened as a file.
+for page_name, md_name in [("bookkeeper.html", "persona.md"), ("journey-map.html", "journey-map.md"),
+                           ("opportunities.html", "opportunities.md"), ("opportunity-maps.html", "opportunity-maps.md")]:
+    md_page = ROOT / "03-define" / page_name
+    md = (ROOT / "03-define" / md_name).read_text(encoding="utf-8").strip().replace("</script", "<\\/script")
+    html = md_page.read_text(encoding="utf-8")
+    opening = '<script type="text/markdown" id="saved-copy">\n'
+    one(re.escape(opening) + r"(.*?)</script>", html)
+    before, after = html.split(opening)
+    md_page.write_text(before + opening + md + "\n" + after[after.index("</script>"):], encoding="utf-8")
+    print(f"Updated the saved copy in 03-define/{page_name}")
+
+# The insight hub is its own page, built from the insight files.
+runpy.run_path(str(HUB / "build-insight-hub.py"))

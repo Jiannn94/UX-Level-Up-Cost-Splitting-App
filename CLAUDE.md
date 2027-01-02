@@ -9,7 +9,7 @@ A 6-week UX course project: helping a group split shared costs on a trip (loggin
 Friends (owner's decision, 2026-12-19). Reason: [to confirm]. Proto-personas: `02-research/desk-research/proto-personas.md`.
 
 ## Current week
-Week 2: Research
+Week 3: Define
 
 ## Folder map
 - `01-context/` brief, context, product draft, data rules
@@ -18,6 +18,7 @@ Week 2: Research
 - `04-ideate/` solutions, sketches, decision, user flow
 - `05-prototype/` browser prototype + design system + rules
 - `06-test/` audit, test sessions (T01…), findings, changes
+- `Knowledge hub/` the live site's pages, shared style and build script (root `index.html` only redirects here)
 - `handoff/` package for whoever builds the product
 
 ## Rules
@@ -35,6 +36,7 @@ Week 2: Research
 - One participant only → label the insight **weak**.
 - Record contradictions between participants; don't average them out.
 - Never invent quotes, participants, numbers or test results.
+- Search the insights before planning new research. Add or merge insights only by following `02-research/insights/hub-rules.md`.
 
 ### 3. Decisions belong to the owner
 - Don't decide these alone: user group, scope, solution form, chosen concept, rounding rules, foreign currency.

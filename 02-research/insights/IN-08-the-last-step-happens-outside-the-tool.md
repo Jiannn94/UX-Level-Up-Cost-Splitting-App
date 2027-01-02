@@ -2,6 +2,17 @@
 
 > **Note:** One insight per file. Drafted by AI from the transcripts; the owner validates it. Quote codes are explained in [quote-index.md](quote-index.md), and themes in [themes.md](themes.md).
 
+| Field | Value |
+|---|---|
+| ID | IN-08 |
+| Type | Hypothesis |
+| Decision | Which part of settling the design focuses on (RQ2) |
+| Tags | settling, member, bank-details |
+| Sources | I-49, I-50, I-51 |
+| Opposing sources | I-37, I-50, I-49 |
+| Date | Added 2026-12-26 · insight last changed 2026-12-26 |
+| Checked | Yes, by the owner on 2027-01-02 |
+
 | Rank | Impact | Confidence | Strength | Source type |
 |---|---|---|---|---|
 | 11 of 12 | Medium | Low | Weak | Interview |
@@ -12,7 +23,7 @@
 
 **Participants:** 3 of 8 [P01, P03, P06]
 **Answers:** RQ2 · assumption P6
-**Status:** draft v2 · 2026-12-26, waiting for the owner to validate
+**Status:** v2 · 2026-12-26, checked by the owner on 2027-01-02
 
 **Hypothesis, not a finding.** Test it in the next interviews.
 
@@ -49,6 +60,6 @@
 
 ## Validation (owner)
 
-- [ ] I opened each quote and read it in context
-- [ ] The insight says no more than the quotes do
-- [ ] Keep / change / drop: _TBD_
+- [x] I opened each quote and read it in context
+- [x] The insight says no more than the quotes do
+- [x] Keep / change / drop: **keep**, by the owner on 2027-01-02

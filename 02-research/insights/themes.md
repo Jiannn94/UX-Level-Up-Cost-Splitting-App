@@ -40,6 +40,16 @@ Kept here rather than forced into a group.
 | I-80 | [P01] | "Vẫn ghi vào app vì không phải bao cả nhóm mà chỉ bao riêng một người" | *Still logged, because it was a treat for one person, not the whole group.* | Treats are logged. Contradicts P02 below |
 | I-81 | [P02] | "trả tiền xong thì chị bỏ qua luôn chứ không ghi vào app" | *Once I've paid, I leave it and don't log it.* | Treats aren't logged. Two people doing opposite things, so no shared pattern |
 
+## Tags
+
+Every insight file uses only these tags, so a search finds all the related ones. Drafted by AI on 2027-01-02 `[to confirm]`. Add a new tag here before using it.
+
+| Group | Tags |
+|---|---|
+| Step of the trip | paying, logging, gathering-costs, splitting, checking, settling |
+| Who it's about | payer, bookkeeper, member, group |
+| Topic | effort, memory, cash, receipts, who-took-part, who-pays-whom, fairness, transparency, trust, privacy, awkwardness, reminders, bank-details, location, tool-adoption, ai |
+
 ## Checks
 
 - **At least two people per theme?** Yes.

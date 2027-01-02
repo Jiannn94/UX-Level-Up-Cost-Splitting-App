@@ -2,6 +2,17 @@
 
 > **Note:** One insight per file. Drafted by AI from the transcripts; the owner validates it. Quote codes are explained in [quote-index.md](quote-index.md), and themes in [themes.md](themes.md).
 
+| Field | Value |
+|---|---|
+| ID | IN-01 |
+| Type | Finding |
+| Decision | Whether logging during the trip is in scope, and for whom (RQ3) |
+| Tags | logging, payer, effort, memory |
+| Sources | I-01, I-02, I-03, I-04, I-05 |
+| Opposing sources | I-06, I-04, I-07, I-08 |
+| Date | Added 2026-12-26 · insight last changed 2026-12-26 |
+| Checked | Yes, by the owner on 2027-01-02 |
+
 | Rank | Impact | Confidence | Strength | Source type |
 |---|---|---|---|---|
 | 2 of 12 | High | Medium | Strong | Interview |
@@ -12,7 +23,7 @@
 
 **Participants:** 5 of 8 [P01, P05, P06, P07, P08]
 **Answers:** RQ3 · assumption P1
-**Status:** draft v2 · 2026-12-26, waiting for the owner to validate
+**Status:** v2 · 2026-12-26, checked by the owner on 2027-01-02
 
 **Two different reasons:** P01 and P08 are busy enjoying the trip and don't think of it. P05 and P06 decide to wait, because logging on the spot is a nuisance. A solution for one may not help the other.
 
@@ -52,6 +63,6 @@
 
 ## Validation (owner)
 
-- [ ] I opened each quote and read it in context
-- [ ] The insight says no more than the quotes do
-- [ ] Keep / change / drop: _TBD_
+- [x] I opened each quote and read it in context
+- [x] The insight says no more than the quotes do
+- [x] Keep / change / drop: **keep**, by the owner on 2027-01-02
