@@ -245,7 +245,7 @@ page = f"""<!DOCTYPE html>
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="layout">
-{piece(r'<nav class="side-nav".*?</nav>').replace('aria-current="page"', 'aria-current="true"')}
+{piece(r'<nav class="side-nav".*?</nav>').replace(' aria-current="page"', '').replace('href="insight-hub.html"', 'href="insight-hub.html" aria-current="page"')}
 
 <div class="content">
 {piece(r'<header class="site-header">.*?</header>')}

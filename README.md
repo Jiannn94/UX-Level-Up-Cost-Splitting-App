@@ -85,8 +85,7 @@ Full background: [brief.md](01-context/brief.md) · [project-context.md](01-cont
 - `CLAUDE.md`: context Claude reads every session.
 - `index.html`: sends visitors from the live page's address to `Knowledge hub/index.html`. Edit that one, not this.
 - `context.html`, `research.html`, `desk-research.html`, `user-interview.html`, `all-pages.html`: keep old links working by sending visitors to the same page in `Knowledge hub/`.
-- `404.html`: sends old page addresses (such as `/research.html`) to the same page in `Knowledge hub/`.
-- `Knowledge hub/index.html`: the live page's home. It links to `context.html` and `research.html`, which leads to `desk-research.html`, `user-interview.html` and `insight-hub.html`.
+- `Knowledge hub/index.html`: the live page's home. Its menu links to `context.html`, `research.html` (which leads to `desk-research.html` and `user-interview.html`) and `insight-hub.html`.
 - `03-define/*.html`: visual versions of the [bookkeeper persona](03-define/bookkeeper.html), [journey map](03-define/journey-map.html), [first opportunity map](03-define/opportunities.html) and [three problem maps](03-define/opportunity-maps.html).
 - `Knowledge hub/insight-hub.html`: the [insight hub](<Knowledge hub/insight-hub.html>), where checked insights can be searched and filtered. Built by `build-insight-hub.py`, which `build-all-pages.py` also runs. To add insights, follow [hub-rules.md](02-research/insights/hub-rules.md).
 - `Knowledge hub/hub.css`: the shared style for the hub pages.
